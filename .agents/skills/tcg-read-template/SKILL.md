@@ -1,17 +1,17 @@
 ---
 name: tcg-read-template
-description: "Phân tích bố cục toàn bộ file template (mọi loại file) trong folder temp và lưu cấu trúc vào template.md"
+description: "Phân tích bố cục toàn bộ file template trong ./claude_docs/tcg/temp/ và lưu vào ./claude_docs/tcg/template.md"
 ---
 
 # TCG Read Template
 
-Thực hiện quy trình phân tích template slide TCG:
-
-1. **Đọc ngữ cảnh đầu vào:**
-   - Liệt kê và đọc **toàn bộ file** (mọi định dạng) trong thư mục `./claude_docs/tcg/temp/` (không chỉ riêng `template.pptx`; bỏ qua file tạm `~$...`, file script `.py`, các thư mục con như `preview`) (với `.pptx` sử dụng thư viện `python-pptx` qua terminal để kiểm tra danh sách Slide Layouts, Placeholders, kích thước, font chữ, màu sắc và cấu trúc từng slide mẫu)[cite: 1].
-
-2. **Xử lý:**
-   - Phân tích chi tiết bố cục (layout), vị trí các khung chứa văn bản/hình ảnh và mục đích sử dụng của từng slide trong từng file template[cite: 1]. Với file khác `.pptx`: `.xlsx` dùng `openpyxl`, `.docx` dùng `python-docx`, `.md`/`.txt`/`.csv`/`.json` đọc trực tiếp, ảnh thì xem và mô tả bố cục/màu sắc/font; định dạng không đọc được thì ghi chú lại trong báo cáo. Nếu thư mục `temp` không có file nào thì báo lại người dùng và dừng.
-
-3. **Đầu ra:**
-   - Lưu toàn bộ nội dung phân tích bố cục và cấu trúc file template vào `./claude_docs/tcg/template.md`[cite: 1]. Nếu có nhiều file, gộp vào cùng `template.md`, mỗi file là một phần mở đầu bằng tiêu đề `# Template: <tên file>`.
+1. **Chạy script phân tích trực tiếp ra file** (không dump toàn bộ chi tiết ra terminal):
+   ```powershell
+   python .agents/skills/tcg-read-template/scripts/parse_templates.py
+   ```
+   - Script tự động xử lý `.pptx`, `.xlsx`, `.docx`, `.md`, `.txt`, `.csv`, `.json` trong `./claude_docs/tcg/temp/` (bỏ qua `~$*`, `.*`, `.py`, thư mục con), ghi thẳng kết quả vào `./claude_docs/tcg/template.md`.
+2. **Xử lý ảnh template (nếu có):**
+   - Chỉ khi `images_to_inspect` khác rỗng, đọc các file ảnh đó với `MediaResolution: "low"` (hoặc `"medium"` nếu cần đọc chữ nhỏ) rồi cập nhật mô tả bố cục/màu sắc/font vào phần tương ứng trong `./claude_docs/tcg/template.md`.
+3. **Báo cáo:**
+   - Nếu `EMPTY` hoặc `ERROR`: báo cho người dùng và dừng.
+   - Nếu thành công: báo cáo tóm tắt số file template đã phân tích và file bỏ qua (nếu có).

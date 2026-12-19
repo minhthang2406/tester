@@ -1,0 +1,2541 @@
+{
+ "file": "22_ma_tran_phan_quyen",
+ "ma": "PQ",
+ "module": "Phân quyền",
+ "chuc_nang": "Ma trận phân quyền",
+ "nguon": [
+  "docs/ma_tran_phan_quyen.xlsx (v1 - 12/10/2026)",
+  "pdr/ma_tran_phan_quyen.md",
+  "SRS Vai trò 1.1, 3.1, 3.4, 4.1",
+  "SRS chung - Bố cục"
+ ],
+ "tom_tat": "Kiểm tra ma trận phân quyền theo góc nhìn từng vai trò: cấu hình quyền của vai trò mặc định, hành vi của từng ô (vai trò × quyền nhân viên #1-#22), tổng số quyền, các ràng buộc trong ma trận, vai trò tùy chỉnh, nhiều vai trò, hiệu lực khi đổi quyền và chức năng mặc định. Bổ sung cho nhóm \"Phân quyền\" trong 21 file chức năng (góc nhìn từng màn hình).",
+ "gia_dinh": [
+  "Vai trò CSKH, IT vận hành được kiểm trên cấu hình khởi tạo theo ma trận (trước khi bị chỉnh sửa).",
+  "Tài khoản test: sa.test01/sa.test02 (Super Admin), it.test01 (IT vận hành), cskh.test01 (CSKH), nv.pqXX (vai trò tùy chỉnh), domain @momora.vn.",
+  "Ô có quyền: kiểm nút/menu hiển thị và mở được chức năng (bấm Hủy, không thay đổi dữ liệu). Ô không có quyền nhưng vào được màn: kiểm nút/menu ẩn. Ô không có quyền và không vào được màn: kiểm chặn ở API.",
+  "Quyền #16-#22 (Camera, Gán camera) chưa có SRS: tên màn/nút giả định theo ma trận và Figma.",
+  "Quyền #23-#29 (App Khách hàng) ngoài phạm vi Web, không viết testcase trong file này.",
+  "Tài khoản nhiều vai trò có quyền bằng hợp các quyền của các vai trò (Q-23)."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-02",
+  "Q-03",
+  "Q-04",
+  "Q-05",
+  "Q-07",
+  "Q-09",
+  "Q-21",
+  "Q-22",
+  "Q-23",
+  "Q-24",
+  "Q-29",
+  "Q-30",
+  "Q-53",
+  "Q-56"
+ ],
+ "testcases": [
+  {
+   "nhom": "Phân quyền - Cấu hình Super Admin",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò Super Admin ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý TK nhân viên\" của vai trò Super Admin khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Super Admin\"",
+    "Quan sát nhóm quyền \"Quản lý TK nhân viên\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox quyền \"Khóa / Mở khóa tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xóa tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Quản lý TK nhân viên\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #1-#5 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình Super Admin",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò Super Admin ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý TK khách hàng\" của vai trò Super Admin khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Super Admin\"",
+    "Quan sát nhóm quyền \"Quản lý TK khách hàng\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm tài khoản khách hàng (chính, người thân)\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Khóa / Mở khóa tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xóa tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Quản lý TK khách hàng\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6-#10 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình Super Admin",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò Super Admin ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý vai trò\" của vai trò Super Admin khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Super Admin\"",
+    "Quan sát nhóm quyền \"Quản lý vai trò\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách vai trò\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm vai trò\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa mô tả vai trò\" ở trạng thái được chọn",
+    "Checkbox quyền \"Phân quyền cho vai trò\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xóa vai trò\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Quản lý vai trò\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #11-#15 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình Super Admin",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò Super Admin ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý camera\" của vai trò Super Admin khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Super Admin\"",
+    "Quan sát nhóm quyền \"Quản lý camera\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xem trực tiếp camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa thông tin camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xem sơ đồ camera\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Quản lý camera\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #16-#20 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình Super Admin",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò Super Admin ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Gán camera\" của vai trò Super Admin khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Super Admin\"",
+    "Quan sát nhóm quyền \"Gán camera\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem cấu hình gán camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Cấu hình xem camera (gán / gỡ camera, khung giờ, thời hạn)\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Gán camera\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #21-#22 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình IT vận hành",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò IT vận hành ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý TK nhân viên\" của vai trò IT vận hành khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"IT vận hành\"",
+    "Quan sát nhóm quyền \"Quản lý TK nhân viên\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox quyền \"Khóa / Mở khóa tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xóa tài khoản nhân viên\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Quản lý TK nhân viên\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #1-#5 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình IT vận hành",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò IT vận hành ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý TK khách hàng\" của vai trò IT vận hành khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"IT vận hành\"",
+    "Quan sát nhóm quyền \"Quản lý TK khách hàng\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm tài khoản khách hàng (chính, người thân)\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Khóa / Mở khóa tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xóa tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Quản lý TK khách hàng\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6-#10 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình IT vận hành",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò IT vận hành ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý vai trò\" của vai trò IT vận hành khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"IT vận hành\"",
+    "Quan sát nhóm quyền \"Quản lý vai trò\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách vai trò\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm vai trò\" ở trạng thái không chọn",
+    "Checkbox quyền \"Chỉnh sửa mô tả vai trò\" ở trạng thái không chọn",
+    "Checkbox quyền \"Phân quyền cho vai trò\" ở trạng thái không chọn",
+    "Checkbox quyền \"Xóa vai trò\" ở trạng thái không chọn",
+    "Checkbox nhóm \"Quản lý vai trò\" ở trạng thái chọn một phần"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #11-#15 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình IT vận hành",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò IT vận hành ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý camera\" của vai trò IT vận hành khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"IT vận hành\"",
+    "Quan sát nhóm quyền \"Quản lý camera\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xem trực tiếp camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa thông tin camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xem sơ đồ camera\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Quản lý camera\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #16-#20 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình IT vận hành",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò IT vận hành ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Gán camera\" của vai trò IT vận hành khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"IT vận hành\"",
+    "Quan sát nhóm quyền \"Gán camera\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem cấu hình gán camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Cấu hình xem camera (gán / gỡ camera, khung giờ, thời hạn)\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Gán camera\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #21-#22 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình CSKH",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò CSKH ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý TK nhân viên\" của vai trò CSKH khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"CSKH\"",
+    "Quan sát nhóm quyền \"Quản lý TK nhân viên\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết tài khoản nhân viên\" ở trạng thái không chọn",
+    "Checkbox quyền \"Thêm tài khoản nhân viên\" ở trạng thái không chọn",
+    "Checkbox quyền \"Chỉnh sửa tài khoản nhân viên\" ở trạng thái không chọn",
+    "Checkbox quyền \"Khóa / Mở khóa tài khoản nhân viên\" ở trạng thái không chọn",
+    "Checkbox quyền \"Xóa tài khoản nhân viên\" ở trạng thái không chọn",
+    "Checkbox nhóm \"Quản lý TK nhân viên\" ở trạng thái không chọn"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #1-#5 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình CSKH",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò CSKH ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý TK khách hàng\" của vai trò CSKH khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"CSKH\"",
+    "Quan sát nhóm quyền \"Quản lý TK khách hàng\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm tài khoản khách hàng (chính, người thân)\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Khóa / Mở khóa tài khoản khách hàng\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xóa tài khoản khách hàng\" ở trạng thái không chọn",
+    "Checkbox nhóm \"Quản lý TK khách hàng\" ở trạng thái chọn một phần"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6-#10 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình CSKH",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò CSKH ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý vai trò\" của vai trò CSKH khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"CSKH\"",
+    "Quan sát nhóm quyền \"Quản lý vai trò\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách vai trò\" ở trạng thái không chọn",
+    "Checkbox quyền \"Thêm vai trò\" ở trạng thái không chọn",
+    "Checkbox quyền \"Chỉnh sửa mô tả vai trò\" ở trạng thái không chọn",
+    "Checkbox quyền \"Phân quyền cho vai trò\" ở trạng thái không chọn",
+    "Checkbox quyền \"Xóa vai trò\" ở trạng thái không chọn",
+    "Checkbox nhóm \"Quản lý vai trò\" ở trạng thái không chọn"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. ",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #11-#15 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình CSKH",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò CSKH ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Quản lý camera\" của vai trò CSKH khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"CSKH\"",
+    "Quan sát nhóm quyền \"Quản lý camera\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem danh sách và chi tiết camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xem trực tiếp camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Chỉnh sửa thông tin camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Xem sơ đồ camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Thêm camera\" ở trạng thái không chọn",
+    "Checkbox nhóm \"Quản lý camera\" ở trạng thái chọn một phần"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #16-#20 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - Cấu hình CSKH",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Vai trò CSKH ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cấu hình nhóm quyền \"Gán camera\" của vai trò CSKH khớp ma trận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"CSKH\"",
+    "Quan sát nhóm quyền \"Gán camera\" trong Danh sách quyền"
+   ],
+   "ket_qua": [
+    "Checkbox quyền \"Xem cấu hình gán camera\" ở trạng thái được chọn",
+    "Checkbox quyền \"Cấu hình xem camera (gán / gỡ camera, khung giờ, thời hạn)\" ở trạng thái được chọn",
+    "Checkbox nhóm \"Gán camera\" ở trạng thái chọn tất cả"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị danh sách quyền khác ma trận. Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #21-#22 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Quan sát nhóm menu Quản lý tài khoản trên Sidebar",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Tài khoản nhân viên\" trong nhóm \"Quản lý tài khoản\"",
+    "Click menu mở màn hình \"Danh sách nhân viên\" có dữ liệu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #1 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Thêm tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click nút \"Thêm tài khoản\"",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Nút \"Thêm tài khoản\" hiển thị trên màn Danh sách nhân viên",
+    "Click nút mở drawer \"Thêm tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #2 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Chỉnh sửa tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng tài khoản nv.hoatdong01@momora.vn",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Icon Chỉnh sửa hiển thị trên các dòng tài khoản",
+    "Click icon mở drawer \"Chỉnh sửa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #3 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Khóa / Mở khóa tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Khóa tại dòng tài khoản nv.hoatdong01@momora.vn (Hoạt động)",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Icon Khóa hiển thị ở dòng Hoạt động, icon Mở khóa hiển thị ở dòng Đã khóa",
+    "Click icon Khóa mở popup \"Khóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #4 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xóa tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng tài khoản nv.khoa01@momora.vn (Đã khóa)",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Icon Xóa hiển thị ở dòng Đã khóa",
+    "Click icon mở popup \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #5 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Quan sát nhóm menu Quản lý tài khoản trên Sidebar",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Xem chi tiết tại dòng TK chính \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Tài khoản khách hàng\" trong nhóm \"Quản lý tài khoản\"",
+    "Click menu mở màn hình \"Danh sách khách hàng\" có dữ liệu",
+    "Click icon Xem chi tiết mở màn Chi tiết tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Thêm tài khoản khách hàng (chính, người thân)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Nút \"Thêm tài khoản người thân\" hiển thị trên màn Danh sách khách hàng",
+    "Click nút mở drawer \"Thêm tài khoản người thân\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #7 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Chỉnh sửa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Trần Thị Mẹ Test\" (Hoạt động)",
+    "Click \"Chỉnh sửa\"",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ có mục \"Chỉnh sửa\"",
+    "Click \"Chỉnh sửa\" mở drawer \"Chỉnh sửa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #8 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Khóa / Mở khóa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Trần Thị Mẹ Test\" (Hoạt động)",
+    "Click \"Khóa tài khoản\"",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ của dòng Hoạt động có mục \"Khóa tài khoản\"",
+    "Click mục mở popup \"Khóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #9 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xóa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Hoàng Thị Khóa Test\" (Đã khóa)",
+    "Click \"Xóa tài khoản\"",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ của dòng Đã khóa có mục \"Xóa tài khoản\"",
+    "Click mục mở popup \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xem danh sách vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Quan sát Sidebar",
+    "Click menu Quản lý vai trò trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Quản lý vai trò\"",
+    "Click menu mở màn hình \"Quản lý vai trò\" có danh sách vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #11 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Thêm vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click nút \"Thêm vai trò\"",
+    "Click \"Hủy\" để quay lại"
+   ],
+   "ket_qua": [
+    "Nút \"Thêm vai trò\" hiển thị trên màn Quản lý vai trò",
+    "Click nút mở màn / drawer Thêm vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #12 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Chỉnh sửa mô tả vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Vai trò Kiểm thử 01\"",
+    "Click \"Chỉnh sửa\"",
+    "Quan sát trường Mô tả vai trò",
+    "Click \"Hủy\""
+   ],
+   "ket_qua": [
+    "Màn Chi tiết vai trò có nút \"Chỉnh sửa\"",
+    "Ở chế độ chỉnh sửa, trường Mô tả vai trò cho phép nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #13 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Phân quyền cho vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Vai trò Kiểm thử 01\"",
+    "Click \"Chỉnh sửa\"",
+    "Tick / bỏ tick 1 checkbox quyền bất kỳ",
+    "Click \"Hủy\""
+   ],
+   "ket_qua": [
+    "Ở chế độ chỉnh sửa, các checkbox quyền và checkbox nhóm cho phép tick / bỏ tick"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #14 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xóa vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Xóa tại dòng \"Vai trò Kiểm thử 01\"",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Icon Xóa hiển thị ở dòng vai trò tùy chỉnh",
+    "Click icon mở popup \"Xóa vai trò\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #15 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xem danh sách và chi tiết camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Quan sát Sidebar",
+    "Click menu Quản lý camera trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Quản lý camera\"",
+    "Click menu mở màn hình Danh sách camera",
+    "Link \"Xem tất cả\" ở Trang chủ điều hướng tới Danh sách camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #16 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xem trực tiếp camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Xem chi tiết tại dòng TK chính \"Trần Thị Mẹ Test\" (đã gán camera đang hiệu lực)",
+    "Tại khối Thông tin bé, click \"Xem cam\""
+   ],
+   "ket_qua": [
+    "Link \"Xem cam\" hiển thị tại trường Camera kết nối",
+    "Click \"Xem cam\" mở popup xem live camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #17 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Thêm camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Quan sát nút \"Thêm camera\""
+   ],
+   "ket_qua": [
+    "Nút \"Thêm camera\" hiển thị trên màn Danh sách camera",
+    "Click nút mở form Thêm camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #18 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Chỉnh sửa thông tin camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Mở thao tác Chỉnh sửa của camera \"Cam 01 - Baby Room\"",
+    "Đóng form, không lưu"
+   ],
+   "ket_qua": [
+    "Thao tác Chỉnh sửa camera hiển thị",
+    "Mở form Chỉnh sửa camera, trường Trạng thái chỉ cho chọn Active / Bảo trì"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #19 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xem sơ đồ camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Mở chức năng Sơ đồ camera / Sơ đồ vị trí nôi"
+   ],
+   "ket_qua": [
+    "Mở được màn Sơ đồ camera hiển thị vị trí các camera / nôi"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #20 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Xem cấu hình gán camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Tại Trang chủ, click icon Gán tài khoản tại cột Tác vụ của camera \"Cam 01 - Baby Room\""
+   ],
+   "ket_qua": [
+    "Icon Gán tài khoản hiển thị tại cột Tác vụ của Danh sách camera",
+    "Click icon mở màn cấu hình gán camera, hiển thị TK chính được gán, khung giờ, thời hạn (nếu có)"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #21 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - Super Admin",
+   "tien_dieu_kien": "Cấu hình vai trò Super Admin đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản sa.test01@momora.vn gán duy nhất vai trò Super Admin, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò Super Admin có quyền \"Cấu hình xem camera (gán / gỡ camera, khung giờ, thời hạn)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Tại Trang chủ, click icon ⋮ tại cột Tác vụ của camera \"Cam 01 - Baby Room\" (đã gán)",
+    "Quan sát các mục trong menu",
+    "Click icon Gán tài khoản của camera chưa gán, quan sát các trường cấu hình"
+   ],
+   "ket_qua": [
+    "Menu ⋮ có mục \"Đổi cam\" và \"Gỡ cam\"",
+    "Màn gán camera cho phép chọn TK chính, khung giờ, thời hạn và lưu"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #22 (cột Super Admin)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Quan sát nhóm menu Quản lý tài khoản trên Sidebar",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Tài khoản nhân viên\" trong nhóm \"Quản lý tài khoản\"",
+    "Click menu mở màn hình \"Danh sách nhân viên\" có dữ liệu"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 1.1 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #1 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Thêm tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click nút \"Thêm tài khoản\"",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Nút \"Thêm tài khoản\" hiển thị trên màn Danh sách nhân viên",
+    "Click nút mở drawer \"Thêm tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 1.2 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #2 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Chỉnh sửa tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng tài khoản nv.hoatdong01@momora.vn",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Icon Chỉnh sửa hiển thị trên các dòng tài khoản",
+    "Click icon mở drawer \"Chỉnh sửa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 1.3 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #3 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Khóa / Mở khóa tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Khóa tại dòng tài khoản nv.hoatdong01@momora.vn (Hoạt động)",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Icon Khóa hiển thị ở dòng Hoạt động, icon Mở khóa hiển thị ở dòng Đã khóa",
+    "Click icon Khóa mở popup \"Khóa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 1.4-1.5 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #4 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xóa tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng tài khoản nv.khoa01@momora.vn (Đã khóa)",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Icon Xóa hiển thị ở dòng Đã khóa",
+    "Click icon mở popup \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 1.6 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #5 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Quan sát nhóm menu Quản lý tài khoản trên Sidebar",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Xem chi tiết tại dòng TK chính \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Tài khoản khách hàng\" trong nhóm \"Quản lý tài khoản\"",
+    "Click menu mở màn hình \"Danh sách khách hàng\" có dữ liệu",
+    "Click icon Xem chi tiết mở màn Chi tiết tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Thêm tài khoản khách hàng (chính, người thân)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Nút \"Thêm tài khoản người thân\" hiển thị trên màn Danh sách khách hàng",
+    "Click nút mở drawer \"Thêm tài khoản người thân\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 2.3 chỉ ghi Super Admin, CSKH",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #7 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Chỉnh sửa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Trần Thị Mẹ Test\" (Hoạt động)",
+    "Click \"Chỉnh sửa\"",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ có mục \"Chỉnh sửa\"",
+    "Click \"Chỉnh sửa\" mở drawer \"Chỉnh sửa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 2.4 chỉ ghi Super Admin, CSKH",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #8 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Khóa / Mở khóa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Trần Thị Mẹ Test\" (Hoạt động)",
+    "Click \"Khóa tài khoản\"",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ của dòng Hoạt động có mục \"Khóa tài khoản\"",
+    "Click mục mở popup \"Khóa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 2.5-2.6 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #9 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xóa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Hoàng Thị Khóa Test\" (Đã khóa)",
+    "Click \"Xóa tài khoản\"",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ của dòng Đã khóa có mục \"Xóa tài khoản\"",
+    "Click mục mở popup \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS QLTK 2.7 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xem danh sách vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Quan sát Sidebar",
+    "Click menu Quản lý vai trò trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Quản lý vai trò\"",
+    "Click menu mở màn hình \"Quản lý vai trò\" có danh sách vai trò"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho IT vận hành, SRS Vai trò 1.1 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #11 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành không có quyền \"Thêm vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý vai trò trên Sidebar"
+   ],
+   "ket_qua": [
+    "Nút \"Thêm vai trò\" không hiển thị trên màn Quản lý vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #12 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành không có quyền \"Chỉnh sửa mô tả vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Không vào được chế độ chỉnh sửa (không có nút \"Chỉnh sửa\" / icon Sửa), trường Mô tả chỉ hiển thị"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #13 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành không có quyền \"Phân quyền cho vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Các checkbox quyền ở trạng thái chỉ đọc, không tick / bỏ tick được"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #14 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành không có quyền \"Xóa vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý vai trò trên Sidebar"
+   ],
+   "ket_qua": [
+    "Icon / mục \"Xóa vai trò\" không hiển thị ở danh sách và màn Chi tiết vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #15 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xem danh sách và chi tiết camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Quan sát Sidebar",
+    "Click menu Quản lý camera trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Quản lý camera\"",
+    "Click menu mở màn hình Danh sách camera",
+    "Link \"Xem tất cả\" ở Trang chủ điều hướng tới Danh sách camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #16 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xem trực tiếp camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Xem chi tiết tại dòng TK chính \"Trần Thị Mẹ Test\" (đã gán camera đang hiệu lực)",
+    "Tại khối Thông tin bé, click \"Xem cam\""
+   ],
+   "ket_qua": [
+    "Link \"Xem cam\" hiển thị tại trường Camera kết nối",
+    "Click \"Xem cam\" mở popup xem live camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #17 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Thêm camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Quan sát nút \"Thêm camera\""
+   ],
+   "ket_qua": [
+    "Nút \"Thêm camera\" hiển thị trên màn Danh sách camera",
+    "Click nút mở form Thêm camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #18 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Chỉnh sửa thông tin camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Mở thao tác Chỉnh sửa của camera \"Cam 01 - Baby Room\"",
+    "Đóng form, không lưu"
+   ],
+   "ket_qua": [
+    "Thao tác Chỉnh sửa camera hiển thị",
+    "Mở form Chỉnh sửa camera, trường Trạng thái chỉ cho chọn Active / Bảo trì"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #19 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xem sơ đồ camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Mở chức năng Sơ đồ camera / Sơ đồ vị trí nôi"
+   ],
+   "ket_qua": [
+    "Mở được màn Sơ đồ camera hiển thị vị trí các camera / nôi"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #20 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Xem cấu hình gán camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Tại Trang chủ, click icon Gán tài khoản tại cột Tác vụ của camera \"Cam 01 - Baby Room\""
+   ],
+   "ket_qua": [
+    "Icon Gán tài khoản hiển thị tại cột Tác vụ của Danh sách camera",
+    "Click icon mở màn cấu hình gán camera, hiển thị TK chính được gán, khung giờ, thời hạn (nếu có)"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #21 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - IT vận hành",
+   "tien_dieu_kien": "Cấu hình vai trò IT vận hành đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản it.test01@momora.vn gán duy nhất vai trò IT vận hành, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò IT vận hành có quyền \"Cấu hình xem camera (gán / gỡ camera, khung giờ, thời hạn)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Tại Trang chủ, click icon ⋮ tại cột Tác vụ của camera \"Cam 01 - Baby Room\" (đã gán)",
+    "Quan sát các mục trong menu",
+    "Click icon Gán tài khoản của camera chưa gán, quan sát các trường cấu hình"
+   ],
+   "ket_qua": [
+    "Menu ⋮ có mục \"Đổi cam\" và \"Gỡ cam\"",
+    "Màn gán camera cho phép chọn TK chính, khung giờ, thời hạn và lưu"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #22 (cột IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không có quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Quan sát nhóm menu Quản lý tài khoản trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar không hiển thị menu \"Tài khoản nhân viên\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #1 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không thực hiện được \"Thêm tài khoản nhân viên\" qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Lấy token phiên đăng nhập của CSKH",
+    "Gọi trực tiếp API tạo tài khoản nhân viên với dữ liệu hợp lệ"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403 hoặc mã lỗi tương đương)",
+    "Dữ liệu trên hệ thống không thay đổi"
+   ],
+   "ghi_chu": "Vai trò không có quyền Xem của nhóm nên không vào được màn hình; kiểm tra chặn ở API. Cần tài liệu API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #2 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không thực hiện được \"Chỉnh sửa tài khoản nhân viên\" qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Lấy token phiên đăng nhập của CSKH",
+    "Gọi trực tiếp API cập nhật tài khoản nhân viên với dữ liệu hợp lệ"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403 hoặc mã lỗi tương đương)",
+    "Dữ liệu trên hệ thống không thay đổi"
+   ],
+   "ghi_chu": "Vai trò không có quyền Xem của nhóm nên không vào được màn hình; kiểm tra chặn ở API. Cần tài liệu API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #3 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không thực hiện được \"Khóa / Mở khóa tài khoản nhân viên\" qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Lấy token phiên đăng nhập của CSKH",
+    "Gọi trực tiếp API khóa tài khoản nhân viên với dữ liệu hợp lệ"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403 hoặc mã lỗi tương đương)",
+    "Dữ liệu trên hệ thống không thay đổi"
+   ],
+   "ghi_chu": "Vai trò không có quyền Xem của nhóm nên không vào được màn hình; kiểm tra chặn ở API. Cần tài liệu API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #4 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không thực hiện được \"Xóa tài khoản nhân viên\" qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Lấy token phiên đăng nhập của CSKH",
+    "Gọi trực tiếp API xóa tài khoản nhân viên với dữ liệu hợp lệ"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403 hoặc mã lỗi tương đương)",
+    "Dữ liệu trên hệ thống không thay đổi"
+   ],
+   "ghi_chu": "Vai trò không có quyền Xem của nhóm nên không vào được màn hình; kiểm tra chặn ở API. Cần tài liệu API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #5 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Quan sát nhóm menu Quản lý tài khoản trên Sidebar",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Xem chi tiết tại dòng TK chính \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Tài khoản khách hàng\" trong nhóm \"Quản lý tài khoản\"",
+    "Click menu mở màn hình \"Danh sách khách hàng\" có dữ liệu",
+    "Click icon Xem chi tiết mở màn Chi tiết tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Thêm tài khoản khách hàng (chính, người thân)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Nút \"Thêm tài khoản người thân\" hiển thị trên màn Danh sách khách hàng",
+    "Click nút mở drawer \"Thêm tài khoản người thân\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #7 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Chỉnh sửa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Trần Thị Mẹ Test\" (Hoạt động)",
+    "Click \"Chỉnh sửa\"",
+    "Click \"Hủy\" để đóng drawer"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ có mục \"Chỉnh sửa\"",
+    "Click \"Chỉnh sửa\" mở drawer \"Chỉnh sửa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #8 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Khóa / Mở khóa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Trần Thị Mẹ Test\" (Hoạt động)",
+    "Click \"Khóa tài khoản\"",
+    "Click \"Hủy\" trên popup"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ của dòng Hoạt động có mục \"Khóa tài khoản\"",
+    "Click mục mở popup \"Khóa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp quyền cho CSKH, SRS QLTK 2.5-2.6 chỉ ghi Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #9 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không có quyền \"Xóa tài khoản khách hàng\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ mở rộng tại dòng TK chính \"Hoàng Thị Khóa Test\" (Đã khóa)"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ của dòng Đã khóa chỉ có \"Chỉnh sửa\", \"Mở khóa tài khoản\", không có mục \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không có quyền \"Xem danh sách vai trò\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar không hiển thị menu \"Quản lý vai trò\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #11 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không thực hiện được \"Thêm vai trò\" qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Lấy token phiên đăng nhập của CSKH",
+    "Gọi trực tiếp API tạo vai trò với dữ liệu hợp lệ"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403 hoặc mã lỗi tương đương)",
+    "Dữ liệu trên hệ thống không thay đổi"
+   ],
+   "ghi_chu": "Vai trò không có quyền Xem của nhóm nên không vào được màn hình; kiểm tra chặn ở API. Cần tài liệu API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #12 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không thực hiện được \"Chỉnh sửa mô tả vai trò\" qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Lấy token phiên đăng nhập của CSKH",
+    "Gọi trực tiếp API cập nhật mô tả vai trò với dữ liệu hợp lệ"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403 hoặc mã lỗi tương đương)",
+    "Dữ liệu trên hệ thống không thay đổi"
+   ],
+   "ghi_chu": "Vai trò không có quyền Xem của nhóm nên không vào được màn hình; kiểm tra chặn ở API. Cần tài liệu API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #13 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không thực hiện được \"Phân quyền cho vai trò\" qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Lấy token phiên đăng nhập của CSKH",
+    "Gọi trực tiếp API cập nhật danh sách quyền của vai trò với dữ liệu hợp lệ"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403 hoặc mã lỗi tương đương)",
+    "Dữ liệu trên hệ thống không thay đổi"
+   ],
+   "ghi_chu": "Vai trò không có quyền Xem của nhóm nên không vào được màn hình; kiểm tra chặn ở API. Cần tài liệu API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #14 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không thực hiện được \"Xóa vai trò\" qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Lấy token phiên đăng nhập của CSKH",
+    "Gọi trực tiếp API xóa vai trò với dữ liệu hợp lệ"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403 hoặc mã lỗi tương đương)",
+    "Dữ liệu trên hệ thống không thay đổi"
+   ],
+   "ghi_chu": "Vai trò không có quyền Xem của nhóm nên không vào được màn hình; kiểm tra chặn ở API. Cần tài liệu API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #15 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Xem danh sách và chi tiết camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Quan sát Sidebar",
+    "Click menu Quản lý camera trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu \"Quản lý camera\"",
+    "Click menu mở màn hình Danh sách camera",
+    "Link \"Xem tất cả\" ở Trang chủ điều hướng tới Danh sách camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #16 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Xem trực tiếp camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Xem chi tiết tại dòng TK chính \"Trần Thị Mẹ Test\" (đã gán camera đang hiệu lực)",
+    "Tại khối Thông tin bé, click \"Xem cam\""
+   ],
+   "ket_qua": [
+    "Link \"Xem cam\" hiển thị tại trường Camera kết nối",
+    "Click \"Xem cam\" mở popup xem live camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #17 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH không có quyền \"Thêm camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý camera trên Sidebar"
+   ],
+   "ket_qua": [
+    "Nút \"Thêm camera\" không hiển thị trên màn Danh sách camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #18 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Chỉnh sửa thông tin camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Mở thao tác Chỉnh sửa của camera \"Cam 01 - Baby Room\"",
+    "Đóng form, không lưu"
+   ],
+   "ket_qua": [
+    "Thao tác Chỉnh sửa camera hiển thị",
+    "Mở form Chỉnh sửa camera, trường Trạng thái chỉ cho chọn Active / Bảo trì"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #19 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Xem sơ đồ camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Mở chức năng Sơ đồ camera / Sơ đồ vị trí nôi"
+   ],
+   "ket_qua": [
+    "Mở được màn Sơ đồ camera hiển thị vị trí các camera / nôi"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #20 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Xem cấu hình gán camera\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Tại Trang chủ, click icon Gán tài khoản tại cột Tác vụ của camera \"Cam 01 - Baby Room\""
+   ],
+   "ket_qua": [
+    "Icon Gán tài khoản hiển thị tại cột Tác vụ của Danh sách camera",
+    "Click icon mở màn cấu hình gán camera, hiển thị TK chính được gán, khung giờ, thời hạn (nếu có)"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #21 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - CSKH",
+   "tien_dieu_kien": "Cấu hình vai trò CSKH đúng dữ liệu khởi tạo theo ma trận (chưa bị chỉnh sửa). Tài khoản cskh.test01@momora.vn gán duy nhất vai trò CSKH, trạng thái Hoạt động. Dữ liệu test: TK NV nv.hoatdong01@momora.vn (Hoạt động), nv.khoa01@momora.vn (Đã khóa); TK chính \"Trần Thị Mẹ Test\" (Hoạt động, đã gán \"Cam 01 - Baby Room\"), \"Hoàng Thị Khóa Test\" (Đã khóa); vai trò tùy chỉnh \"Vai trò Kiểm thử 01\" chưa gán tài khoản",
+   "mo_ta": "Kiểm tra vai trò CSKH có quyền \"Cấu hình xem camera (gán / gỡ camera, khung giờ, thời hạn)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Tại Trang chủ, click icon ⋮ tại cột Tác vụ của camera \"Cam 01 - Baby Room\" (đã gán)",
+    "Quan sát các mục trong menu",
+    "Click icon Gán tài khoản của camera chưa gán, quan sát các trường cấu hình"
+   ],
+   "ket_qua": [
+    "Menu ⋮ có mục \"Đổi cam\" và \"Gỡ cam\"",
+    "Màn gán camera cho phép chọn TK chính, khung giờ, thời hạn và lưu"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #22 (cột CSKH)"
+  },
+  {
+   "nhom": "Phân quyền - Tổng số quyền",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Các vai trò ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cột Số quyền của vai trò Super Admin trên Danh sách vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Quan sát cột Số quyền tại dòng \"Super Admin\""
+   ],
+   "ket_qua": [
+    "Cột Số quyền hiển thị \"22 Quyền\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị \"128 quyền\", \"45 quyền\"... khác ma trận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận dòng Tổng số quyền; SRS VT 1.4 #5"
+  },
+  {
+   "nhom": "Phân quyền - Tổng số quyền",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Các vai trò ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cột Số quyền của vai trò IT vận hành trên Danh sách vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Quan sát cột Số quyền tại dòng \"IT vận hành\""
+   ],
+   "ket_qua": [
+    "Cột Số quyền hiển thị \"18 Quyền\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị \"128 quyền\", \"45 quyền\"... khác ma trận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận dòng Tổng số quyền; SRS VT 1.4 #5"
+  },
+  {
+   "nhom": "Phân quyền - Tổng số quyền",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Các vai trò ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cột Số quyền của vai trò CSKH trên Danh sách vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Quan sát cột Số quyền tại dòng \"CSKH\""
+   ],
+   "ket_qua": [
+    "Cột Số quyền hiển thị \"10 Quyền\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị \"128 quyền\", \"45 quyền\"... khác ma trận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận dòng Tổng số quyền; SRS VT 1.4 #5"
+  },
+  {
+   "nhom": "Phân quyền - Tổng số quyền",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Các vai trò ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cột Số quyền của vai trò Khách hàng (chính) trên Danh sách vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Quan sát cột Số quyền tại dòng \"Khách hàng (chính)\""
+   ],
+   "ket_qua": [
+    "Cột Số quyền hiển thị \"7 Quyền\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị \"128 quyền\", \"45 quyền\"... khác ma trận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận dòng Tổng số quyền; SRS VT 1.4 #5"
+  },
+  {
+   "nhom": "Phân quyền - Tổng số quyền",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn. Các vai trò ở cấu hình khởi tạo",
+   "mo_ta": "Kiểm tra cột Số quyền của vai trò Khách hàng (người thân) trên Danh sách vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Quan sát cột Số quyền tại dòng \"Khách hàng (người thân)\""
+   ],
+   "ket_qua": [
+    "Cột Số quyền hiển thị \"2 Quyền\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-09: Figma hiển thị \"128 quyền\", \"45 quyền\"... khác ma trận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận dòng Tổng số quyền; SRS VT 1.4 #5"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin. Tồn tại TK nhân viên nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra email đăng nhập nhân viên là duy nhất toàn hệ thống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click \"Thêm tài khoản\"",
+    "Nhập Họ và tên \"Nguyễn Văn Trùng Email\", Email \"NV.HoatDong01@momora.vn\", SĐT \"0901234590\", chọn vai trò \"Vai trò Kiểm thử 01\"",
+    "Click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới Email đăng nhập: \"Email đăng nhập đã được sử dụng. Vui lòng chọn email đăng nhập khác.\"",
+    "Không tạo tài khoản mới"
+   ],
+   "ghi_chu": "Chi tiết hơn ở file 05. Q-35: chưa rõ có so trùng với email TK khách hàng không.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #2 ràng buộc; SRS QLTK 1.2.4"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn; hệ thống có ≥2 Super Admin Hoạt động",
+   "mo_ta": "Kiểm tra không tự đổi vai trò của chính mình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng sa.test01@momora.vn",
+    "Quan sát trường Vai trò hệ thống, thử đổi sang \"CSKH\" và click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Không đổi được vai trò của chính mình (trường Vai trò bị khóa hoặc hệ thống báo lỗi khi Lưu)",
+    "Vai trò của sa.test01 vẫn là Super Admin"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03: SRS chưa mô tả cách chặn và câu thông báo.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #3 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Hệ thống chỉ còn 1 Super Admin Hoạt động là sa.test02@momora.vn (các Super Admin khác đã bị khóa). Người thực hiện: it.test01@momora.vn (IT vận hành)",
+   "mo_ta": "Kiểm tra không đổi vai trò của Super Admin hoạt động cuối cùng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng sa.test02@momora.vn",
+    "Đổi Vai trò hệ thống sang \"CSKH\"",
+    "Click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống chặn, không đổi vai trò của Super Admin hoạt động cuối cùng",
+    "sa.test02 vẫn là Super Admin"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #3 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin sa.test01@momora.vn",
+   "mo_ta": "Kiểm tra không khóa được chính mình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Quan sát dòng sa.test01@momora.vn",
+    "Nếu có icon Khóa: click và xác nhận"
+   ],
+   "ket_qua": [
+    "Không khóa được tài khoản của chính mình (icon Khóa ẩn hoặc hệ thống báo lỗi)",
+    "sa.test01 vẫn Hoạt động"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #4 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Hệ thống chỉ còn 1 Super Admin Hoạt động là sa.test02@momora.vn. Người thực hiện it.test01@momora.vn (IT vận hành)",
+   "mo_ta": "Kiểm tra không khóa được Super Admin hoạt động cuối cùng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Khóa tại dòng sa.test02@momora.vn",
+    "Click \"Khóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Hệ thống chặn, không khóa Super Admin hoạt động cuối cùng",
+    "sa.test02 vẫn Hoạt động"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #4 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin. nv.hoatdong01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra chỉ xóa được tài khoản nhân viên Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Quan sát cột Tác vụ tại dòng nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Không có icon Xóa ở dòng tài khoản Hoạt động"
+   ],
+   "ghi_chu": "Figma hiển thị icon Xóa mờ thay vì ẩn (Q-24).",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #5 ràng buộc; SRS QLTK 1.6.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH cskh.test01@momora.vn. Hồ sơ MySpa có mẹ SĐT 0901000050",
+   "mo_ta": "Kiểm tra thêm tài khoản khách hàng chính phải khớp hồ sơ MySpa theo SĐT",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tìm lối thêm tài khoản khách hàng chính trên Web"
+   ],
+   "ket_qua": [
+    "Theo SRS: Web không có chức năng tạo TK chính (TK chính đồng bộ từ MySpa); chỉ có nút \"Thêm tài khoản người thân\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-07: ma trận ghi có quyền thêm TK chính, khớp MySpa theo SĐT.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #7 ràng buộc; SRS QLTK 2.1.2"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH. TK chính \"Vũ Thị Đủ Phụ\" đã có 5 TK phụ",
+   "mo_ta": "Kiểm tra mỗi TK chính liên kết tối đa 5 người thân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Thứ Sáu\", SĐT \"0902000060\", chọn Liên kết \"Vũ Thị Đủ Phụ\", Mối quan hệ \"Bố\"",
+    "Click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Liên kết: \"Tài khoản chính đã liên kết tối đa 5 tài khoản người thân.\"",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chi tiết ở file 12.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #7, #23 ràng buộc; SRS QLTK 2.3.2"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH. TK chính \"Trần Thị Mẹ Test\" đã gán \"Cam 01 - Baby Room\", có TK phụ \"Nguyễn Văn Bố Test\" Hoạt động chỉ liên kết với TK chính này",
+   "mo_ta": "Kiểm tra gỡ liên kết người thân thì tài khoản người thân bị khóa và mất quyền xem camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Mở Chỉnh sửa TK chính \"Trần Thị Mẹ Test\"",
+    "Gỡ TK phụ \"Nguyễn Văn Bố Test\" khỏi danh sách liên kết",
+    "Click \"Lưu\"",
+    "Mở rộng dòng / tìm \"Nguyễn Văn Bố Test\" trong danh sách"
+   ],
+   "ket_qua": [
+    "TK phụ \"Nguyễn Văn Bố Test\" chuyển trạng thái Đã khóa",
+    "TK phụ không còn quyền xem Cam 01 - Baby Room trên App"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-05: SRS không mô tả việc khóa khi gỡ liên kết; TK phụ bắt buộc có ≥1 liên kết.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #8 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH. TK chính \"Trần Thị Mẹ Test\" (FAM-TEST-01) có 2 TK phụ Hoạt động cùng Mã gia đình",
+   "mo_ta": "Kiểm tra khóa TK chính thì khóa toàn bộ người thân cùng Mã gia đình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Tác vụ tại dòng \"Trần Thị Mẹ Test\" > \"Khóa tài khoản\"",
+    "Click \"Khóa tài khoản\" trên popup",
+    "Mở rộng dòng TK chính"
+   ],
+   "ket_qua": [
+    "TK chính chuyển Đã khóa",
+    "Cả 2 TK phụ cùng Mã gia đình FAM-TEST-01 chuyển Đã khóa"
+   ],
+   "ghi_chu": "Q-06: TK phụ liên kết nhiều TK chính.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #9 ràng buộc; SRS QLTK 2.5"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng IT vận hành it.test01@momora.vn. TK chính \"Trần Thị Mẹ Test\" Hoạt động",
+   "mo_ta": "Kiểm tra chỉ xóa được tài khoản khách hàng Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Tác vụ tại dòng TK chính Hoạt động \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Menu Tác vụ không có mục \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10 ràng buộc; SRS QLTK 2.7.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng IT vận hành. TK chính \"Hoàng Thị Khóa Test\" Đã khóa, còn 1 TK phụ liên kết",
+   "mo_ta": "Kiểm tra xóa TK chính Đã khóa còn người thân liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Tác vụ tại dòng \"Hoàng Thị Khóa Test\" > \"Xóa tài khoản\"",
+    "Click \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Theo SRS: TK chính bị xóa, TK phụ liên kết bị xóa theo"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-02: ma trận chỉ cho xóa TK chính khi không còn người thân liên kết (kết quả sẽ là bị chặn).",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10 ràng buộc; SRS QLTK 2.7"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra tên vai trò mới không trùng tên vai trò hệ thống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click \"Thêm vai trò\"",
+    "Nhập Tên vai trò \"super admin\", chọn 1 quyền bất kỳ",
+    "Click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Tên vai trò đã tồn tại.\"",
+    "Không tạo vai trò"
+   ],
+   "ghi_chu": "Chi tiết ở file 19.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #12 ràng buộc; SRS VT 3.3"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không đổi được tên vai trò \"Super Admin\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Super Admin\"",
+    "Click \"Chỉnh sửa\"",
+    "Quan sát trường Tên vai trò"
+   ],
+   "ket_qua": [
+    "Trường Tên vai trò ở trạng thái chỉ đọc",
+    "Trường Mô tả vai trò cho phép sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #13 ràng buộc; SRS VT 1.1, 4.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không đổi được tên vai trò \"Khách hàng (chính)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Khách hàng (chính)\"",
+    "Click \"Chỉnh sửa\"",
+    "Quan sát trường Tên vai trò"
+   ],
+   "ket_qua": [
+    "Trường Tên vai trò ở trạng thái chỉ đọc",
+    "Trường Mô tả vai trò cho phép sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #13 ràng buộc; SRS VT 1.1, 4.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không đổi được tên vai trò \"Khách hàng (người thân)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Khách hàng (người thân)\"",
+    "Click \"Chỉnh sửa\"",
+    "Quan sát trường Tên vai trò"
+   ],
+   "ket_qua": [
+    "Trường Tên vai trò ở trạng thái chỉ đọc",
+    "Trường Mô tả vai trò cho phép sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #13 ràng buộc; SRS VT 1.1, 4.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không phân quyền được cho vai trò \"Super Admin\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Super Admin\"",
+    "Click \"Chỉnh sửa\"",
+    "Thử tick / bỏ tick 1 checkbox quyền"
+   ],
+   "ket_qua": [
+    "Các checkbox quyền ở trạng thái chỉ đọc, không thay đổi được"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #14 ràng buộc; SRS VT 1.1, 4.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không phân quyền được cho vai trò \"Khách hàng (chính)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Khách hàng (chính)\"",
+    "Click \"Chỉnh sửa\"",
+    "Thử tick / bỏ tick 1 checkbox quyền"
+   ],
+   "ket_qua": [
+    "Các checkbox quyền ở trạng thái chỉ đọc, không thay đổi được"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #14 ràng buộc; SRS VT 1.1, 4.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra phân quyền cho vai trò \"Khách hàng (người thân)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Khách hàng (người thân)\"",
+    "Click \"Chỉnh sửa\"",
+    "Thử tick / bỏ tick 1 checkbox quyền App Khách hàng"
+   ],
+   "ket_qua": [
+    "Theo SRS VT 4.1 và ma trận #14: checkbox quyền chỉ đọc"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-04: SRS VT 1.1 lại cho phép sửa danh sách quyền của vai trò này.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #14 ràng buộc; SRS VT 1.1, 4.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Tài khoản sa.vaitro@momora.vn có vai trò tùy chỉnh \"Vai trò Quản trị phụ\" được cấp quyền #11-#15",
+   "mo_ta": "Kiểm tra không phân quyền được cho vai trò của chính mình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.vaitro@momora.vn (Vai trò Quản trị phụ)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên vai trò \"Vai trò Quản trị phụ\"",
+    "Click \"Chỉnh sửa\"",
+    "Thử bỏ tick 1 quyền"
+   ],
+   "ket_qua": [
+    "Không thay đổi được danh sách quyền của vai trò mình đang được gán"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03: SRS VT không có ràng buộc này.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #14 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin. \"Vai trò Kiểm thử 02\" đang gán cho 1 tài khoản",
+   "mo_ta": "Kiểm tra chỉ xóa được vai trò không gán cho tài khoản nào",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Xóa tại dòng \"Vai trò Kiểm thử 02\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Không thể xóa vai trò Vai trò Kiểm thử 02 vì đang được gán cho 1 tài khoản. Vui lòng chuyển các tài khoản sang vai trò khác trước khi xóa.\"",
+    "Vai trò không bị xóa"
+   ],
+   "ghi_chu": "Chi tiết ở file 21.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #15 ràng buộc; SRS VT 5.2"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không xóa được vai trò \"Super Admin\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Quan sát cột Tác vụ tại dòng \"Super Admin\"",
+    "Click tên \"Super Admin\", quan sát màn Chi tiết"
+   ],
+   "ket_qua": [
+    "Không có icon / mục Xóa ở danh sách",
+    "Màn Chi tiết không có nút Xóa"
+   ],
+   "ghi_chu": "Figma hiển thị icon Xóa mờ thay vì ẩn (Q-24).",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #15 ràng buộc; SRS VT 5.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không xóa được vai trò \"Khách hàng (chính)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Quan sát cột Tác vụ tại dòng \"Khách hàng (chính)\"",
+    "Click tên \"Khách hàng (chính)\", quan sát màn Chi tiết"
+   ],
+   "ket_qua": [
+    "Không có icon / mục Xóa ở danh sách",
+    "Màn Chi tiết không có nút Xóa"
+   ],
+   "ghi_chu": "Figma hiển thị icon Xóa mờ thay vì ẩn (Q-24).",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #15 ràng buộc; SRS VT 5.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không xóa được vai trò \"Khách hàng (người thân)\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Quan sát cột Tác vụ tại dòng \"Khách hàng (người thân)\"",
+    "Click tên \"Khách hàng (người thân)\", quan sát màn Chi tiết"
+   ],
+   "ket_qua": [
+    "Không có icon / mục Xóa ở danh sách",
+    "Màn Chi tiết không có nút Xóa"
+   ],
+   "ghi_chu": "Figma hiển thị icon Xóa mờ thay vì ẩn (Q-24).",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #15 ràng buộc; SRS VT 5.1"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH cskh.test01@momora.vn. Camera \"Cam 01 - Baby Room\" Active, gán cho TK chính có khung giờ 08:00-10:00; thời điểm test ngoài khung giờ",
+   "mo_ta": "Kiểm tra nhân viên xem trực tiếp camera không bị giới hạn khung giờ của khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Mở xem trực tiếp camera \"Cam 01 - Baby Room\" (từ Chi tiết TK khách hàng > \"Xem cam\")"
+   ],
+   "ket_qua": [
+    "Popup live hiển thị hình ảnh camera, không bị tạm ngưng theo khung giờ của khách hàng"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #17 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH. Thời hạn hiệu lực gán của khách hàng đã kết thúc",
+   "mo_ta": "Kiểm tra nhân viên xem trực tiếp camera không bị giới hạn thời hạn của khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Mở xem trực tiếp camera đã hết thời hạn gán của khách hàng"
+   ],
+   "ket_qua": [
+    "Popup live vẫn hiển thị hình ảnh camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #17 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH. Camera Active",
+   "mo_ta": "Kiểm tra tự dừng xem trực tiếp sau 10 phút xem liên tục",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Mở popup xem trực tiếp camera",
+    "Để popup mở liên tục, không thao tác, theo dõi tới phút thứ 9:59 và 10:00"
+   ],
+   "ket_qua": [
+    "Ở phút 9:59 luồng vẫn phát",
+    "Sau đủ 10 phút luồng tự dừng"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma. Chưa có mô tả thông báo / nút xem tiếp khi tự dừng.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #17 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng IT vận hành. Đã có camera \"Cam 01 - Baby Room\", mã thiết bị CS-7729-BN",
+   "mo_ta": "Kiểm tra Tên camera và Mã thiết bị là duy nhất",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Thêm camera mới với Tên \"cam 01 - baby room\" và Mã thiết bị \"CS-7729-BN\"",
+    "Lưu"
+   ],
+   "ket_qua": [
+    "Hệ thống báo lỗi trùng Tên camera / Mã thiết bị, không tạo camera"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #18 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH. Camera \"Cam 01 - Baby Room\" Active",
+   "mo_ta": "Kiểm tra chỉnh sửa camera chỉ chọn được trạng thái Active / Bảo trì",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click menu Quản lý camera trên Sidebar",
+    "Mở Chỉnh sửa camera \"Cam 01 - Baby Room\"",
+    "Mở dropdown Trạng thái"
+   ],
+   "ket_qua": [
+    "Dropdown chỉ có Active và Bảo trì, không có Offline"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #19 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Tài khoản cskh.test01 (có quyền #19) và tài khoản vai trò tùy chỉnh không có quyền #19 cùng đăng nhập",
+   "mo_ta": "Kiểm tra người có quyền Chỉnh sửa camera nhận thông báo camera mất kết nối",
+   "buoc": [
+    "Đăng nhập Web bằng cskh.test01@momora.vn (trình duyệt A) và nv.pq06@momora.vn không có quyền #19 (trình duyệt B)",
+    "Ngắt kết nối camera \"Cam 01 - Baby Room\" để hệ thống chuyển sang Offline",
+    "Quan sát mục Thông báo ở 2 trình duyệt"
+   ],
+   "ket_qua": [
+    "Trình duyệt A nhận thông báo camera mất kết nối",
+    "Trình duyệt B không nhận thông báo"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #19 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Ràng buộc",
+   "tien_dieu_kien": "Đăng nhập bằng CSKH. \"Cam 01 - Baby Room\" đang gán cho TK chính A từ 01/11/2026 đến 30/11/2026",
+   "mo_ta": "Kiểm tra 1 camera chỉ gán cho 1 TK chính trong 1 khoảng thời gian",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Mở màn gán camera \"Cam 01 - Baby Room\"",
+    "Gán cho TK chính B với thời hạn 15/11/2026 - 20/11/2026 (chồng lấn)",
+    "Lưu"
+   ],
+   "ket_qua": [
+    "Hệ thống chặn, báo lỗi camera đã được gán trong khoảng thời gian này"
+   ],
+   "ghi_chu": "Chờ SRS Quản lý camera / Gán camera: tên màn, tên nút đang giả định theo ma trận và tên frame Figma.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #22 ràng buộc"
+  },
+  {
+   "nhom": "Phân quyền - Vai trò tùy chỉnh",
+   "tien_dieu_kien": "Super Admin đã tạo \"Vai trò Chỉ Xem KH\" chỉ có quyền #6 và gán cho nv.pq06@momora.vn",
+   "mo_ta": "Kiểm tra vai trò chỉ có quyền Xem danh sách tài khoản khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq06@momora.vn (Vai trò Chỉ Xem KH)",
+    "Quan sát Sidebar",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Tác vụ tại dòng \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Sidebar chỉ có nhóm \"Quản lý tài khoản > Tài khoản khách hàng\" (không có Tài khoản nhân viên, Quản lý vai trò, Quản lý camera)",
+    "Không có nút \"Thêm tài khoản người thân\"",
+    "Menu Tác vụ không có Chỉnh sửa / Khóa / Xóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6; SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Phân quyền - Vai trò tùy chỉnh",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra chọn quyền thao tác thì tự chọn quyền Xem danh sách của nhóm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click \"Thêm vai trò\"",
+    "Tick quyền \"Xóa tài khoản khách hàng\"",
+    "Quan sát quyền \"Xem danh sách và chi tiết tài khoản khách hàng\""
+   ],
+   "ket_qua": [
+    "Quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" tự động được chọn",
+    "Checkbox nhóm \"Quản lý TK khách hàng\" ở trạng thái chọn một phần"
+   ],
+   "ghi_chu": "Chi tiết ở file 19.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 3.4 #3"
+  },
+  {
+   "nhom": "Phân quyền - Vai trò tùy chỉnh",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra bỏ quyền Xem danh sách thì bỏ toàn bộ quyền của nhóm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click \"Thêm vai trò\"",
+    "Tick checkbox nhóm \"Quản lý TK nhân viên\"",
+    "Bỏ tick \"Xem danh sách và chi tiết tài khoản nhân viên\""
+   ],
+   "ket_qua": [
+    "Toàn bộ 5 quyền nhóm \"Quản lý TK nhân viên\" bị bỏ chọn",
+    "Checkbox nhóm ở trạng thái không chọn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 3.4 #3"
+  },
+  {
+   "nhom": "Phân quyền - Vai trò tùy chỉnh",
+   "tien_dieu_kien": "Đăng nhập bằng Super Admin",
+   "mo_ta": "Kiểm tra không cho phân quyền đồng thời nhóm quyền nhân viên và nhóm quyền App Khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click \"Thêm vai trò\"",
+    "Tick quyền \"Xem danh sách vai trò\"",
+    "Tick quyền App Khách hàng \"Xem camera\"",
+    "Nhập tên \"Vai trò Trộn Nhóm\" và click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống không cho lưu vai trò có cả quyền nhân viên và quyền App Khách hàng"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-21: chưa rõ chặn bằng disable nhóm còn lại hay báo lỗi.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 3.1"
+  },
+  {
+   "nhom": "Phân quyền - Vai trò tùy chỉnh",
+   "tien_dieu_kien": "Tài khoản nv.app01@momora.vn được gán vai trò tùy chỉnh \"Vai trò Kiểm thử App KH\" chỉ có quyền App Khách hàng",
+   "mo_ta": "Kiểm tra tài khoản có vai trò chỉ gồm quyền App Khách hàng đăng nhập Web",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click \"Đăng nhập với Google\", chọn nv.app01@momora.vn"
+   ],
+   "ket_qua": [
+    "Không vào được Web quản trị (chỉ tài khoản nhân viên được đăng nhập Web)"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-53, Q-30: chưa rõ có được tạo vai trò như vậy và câu thông báo.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Môi trường; SRS VT 3.1"
+  },
+  {
+   "nhom": "Phân quyền - Nhiều vai trò",
+   "tien_dieu_kien": "nv.pq10@momora.vn được gán 2 vai trò: \"CSKH\" và \"Vai trò Kiểm thử 01\" (chỉ có quyền #1)",
+   "mo_ta": "Kiểm tra quyền của tài khoản có nhiều vai trò là hợp các quyền",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq10@momora.vn (CSKH + Vai trò Kiểm thử 01)",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị cả \"Tài khoản nhân viên\" (từ Vai trò Kiểm thử 01) và \"Tài khoản khách hàng\", \"Quản lý camera\" (từ CSKH)"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-23: giả định quyền = hợp các vai trò.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Figma drawer Sửa NV (vai trò multi-select)"
+  },
+  {
+   "nhom": "Phân quyền - Nhiều vai trò",
+   "tien_dieu_kien": "nv.pq10@momora.vn được gán 2 vai trò \"CSKH\" và \"Vai trò Kiểm thử 01\"",
+   "mo_ta": "Kiểm tra bỏ 1 vai trò khỏi tài khoản nhiều vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng nv.pq10@momora.vn",
+    "Bỏ vai trò \"Vai trò Kiểm thử 01\", click \"Lưu\"",
+    "Đăng nhập lại bằng nv.pq10@momora.vn, quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar không còn \"Tài khoản nhân viên\"",
+    "Vẫn còn \"Tài khoản khách hàng\", \"Quản lý camera\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-23.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3"
+  },
+  {
+   "nhom": "Phân quyền - Hiệu lực thay đổi",
+   "tien_dieu_kien": "nv.pq11@momora.vn có vai trò \"Vai trò Kiểm thử 03\" gồm quyền #6, #7; đang mở màn Danh sách khách hàng ở trình duyệt B",
+   "mo_ta": "Kiểm tra bỏ quyền có hiệu lực khi tải lại trang",
+   "buoc": [
+    "Trình duyệt A: đăng nhập Super Admin, Chỉnh sửa \"Vai trò Kiểm thử 03\" bỏ quyền #7, click \"Lưu\"",
+    "Trình duyệt B: quan sát nút \"Thêm tài khoản người thân\" trước khi tải lại",
+    "Trình duyệt B: nhấn F5"
+   ],
+   "ket_qua": [
+    "Sau khi F5: nút \"Thêm tài khoản người thân\" không còn hiển thị"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1 điều kiện đầu ra"
+  },
+  {
+   "nhom": "Phân quyền - Hiệu lực thay đổi",
+   "tien_dieu_kien": "nv.pq11@momora.vn có vai trò \"Vai trò Kiểm thử 03\" gồm quyền #6; đang ở Trang chủ ở trình duyệt B",
+   "mo_ta": "Kiểm tra thêm quyền có hiệu lực khi chuyển màn hình kế tiếp",
+   "buoc": [
+    "Trình duyệt A: Super Admin thêm quyền #11 cho \"Vai trò Kiểm thử 03\", click \"Lưu\"",
+    "Trình duyệt B: click menu Tài khoản khách hàng (chuyển màn)",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị thêm menu \"Quản lý vai trò\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1 điều kiện đầu ra"
+  },
+  {
+   "nhom": "Phân quyền - Hiệu lực thay đổi",
+   "tien_dieu_kien": "nv.pq11@momora.vn đang mở drawer \"Thêm tài khoản người thân\"; Super Admin vừa bỏ quyền #7 của vai trò",
+   "mo_ta": "Kiểm tra thao tác khi quyền bị thu hồi trong lúc đang mở chức năng",
+   "buoc": [
+    "Trình duyệt B: nhập dữ liệu hợp lệ trong drawer đang mở",
+    "Click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống không tạo tài khoản, báo không có quyền thực hiện"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-56: chưa có câu thông báo.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1"
+  },
+  {
+   "nhom": "Phân quyền - Hiệu lực thay đổi",
+   "tien_dieu_kien": "nv.pq12@momora.vn có vai trò \"CSKH\", đang đăng nhập",
+   "mo_ta": "Kiểm tra đổi vai trò của tài khoản có hiệu lực khi tải lại trang",
+   "buoc": [
+    "Trình duyệt A: Super Admin sửa tài khoản nv.pq12 đổi vai trò từ \"CSKH\" sang \"IT vận hành\", click \"Lưu\"",
+    "Trình duyệt B: nhấn F5",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị thêm \"Tài khoản nhân viên\", \"Quản lý vai trò\" theo quyền của IT vận hành"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1; SRS QLTK 1.3"
+  },
+  {
+   "nhom": "Phân quyền - Hiệu lực thay đổi",
+   "tien_dieu_kien": "Tài khoản tự tạo nv.moi01@momora.vn chưa có vai trò, đang ở Trang chủ",
+   "mo_ta": "Kiểm tra tài khoản chưa có vai trò được gán vai trò",
+   "buoc": [
+    "Trình duyệt A: Super Admin gán vai trò \"CSKH\" cho nv.moi01",
+    "Trình duyệt B: nhấn F5"
+   ],
+   "ket_qua": [
+    "Không còn thông báo \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\"",
+    "Sidebar hiển thị menu theo quyền CSKH"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản sa.test01@momora.vn (Super Admin) Hoạt động",
+   "mo_ta": "Kiểm tra tài khoản Super Admin vào được Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển vào Trang chủ, header hiển thị \"Xin chào, [Họ và tên]!\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #2"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản sa.test01@momora.vn (Super Admin) đang đăng nhập",
+   "mo_ta": "Kiểm tra tài khoản Super Admin đăng xuất được",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn (Super Admin)",
+    "Click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Kết thúc phiên, chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #5"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản it.test01@momora.vn (IT vận hành) Hoạt động",
+   "mo_ta": "Kiểm tra tài khoản IT vận hành vào được Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển vào Trang chủ, header hiển thị \"Xin chào, [Họ và tên]!\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #2"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản it.test01@momora.vn (IT vận hành) đang đăng nhập",
+   "mo_ta": "Kiểm tra tài khoản IT vận hành đăng xuất được",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test01@momora.vn (IT vận hành)",
+    "Click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Kết thúc phiên, chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #5"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản cskh.test01@momora.vn (CSKH) Hoạt động",
+   "mo_ta": "Kiểm tra tài khoản CSKH vào được Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển vào Trang chủ, header hiển thị \"Xin chào, [Họ và tên]!\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #2"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản cskh.test01@momora.vn (CSKH) đang đăng nhập",
+   "mo_ta": "Kiểm tra tài khoản CSKH đăng xuất được",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Kết thúc phiên, chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #5"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản nv.moi02@momora.vn (chưa có vai trò) Hoạt động",
+   "mo_ta": "Kiểm tra tài khoản chưa có vai trò vào được Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.moi02@momora.vn (chưa có vai trò)"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển vào Trang chủ, header hiển thị \"Xin chào, [Họ và tên]!\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #2"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản nv.moi02@momora.vn (chưa có vai trò) đang đăng nhập",
+   "mo_ta": "Kiểm tra tài khoản chưa có vai trò đăng xuất được",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.moi02@momora.vn (chưa có vai trò)",
+    "Click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Kết thúc phiên, chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #5"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản CSKH cskh.test01@momora.vn",
+   "mo_ta": "Kiểm tra chức năng mặc định \"Tài khoản của tôi\" trên Web quản trị",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Tìm lối vào \"Tài khoản của tôi\""
+   ],
+   "ket_qua": [
+    "Ghi nhận \"Tài khoản của tôi\" có / không có trên Web và đối chiếu với câu trả lời Q-22"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-22: Web đăng nhập Google SSO nên có thể chức năng này chỉ áp dụng cho App.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Ma trận - Chức năng mặc định"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản CSKH cskh.test01@momora.vn",
+   "mo_ta": "Kiểm tra chức năng mặc định \"Đổi mật khẩu\" trên Web quản trị",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test01@momora.vn (CSKH)",
+    "Tìm lối vào \"Đổi mật khẩu\""
+   ],
+   "ket_qua": [
+    "Ghi nhận \"Đổi mật khẩu\" có / không có trên Web và đối chiếu với câu trả lời Q-22"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-22: Web đăng nhập Google SSO nên có thể chức năng này chỉ áp dụng cho App.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Ma trận - Chức năng mặc định"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tài khoản CSKH cskh.test01@momora.vn",
+   "mo_ta": "Kiểm tra chức năng mặc định \"Quên mật khẩu\" trên Web quản trị",
+   "buoc": [
+    "Truy cập màn Đăng nhập Web quản trị Momora",
+    "Tìm lối vào \"Quên mật khẩu\""
+   ],
+   "ket_qua": [
+    "Ghi nhận \"Quên mật khẩu\" có / không có trên Web và đối chiếu với câu trả lời Q-22"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-22: Web đăng nhập Google SSO nên có thể chức năng này chỉ áp dụng cho App.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Ma trận - Chức năng mặc định"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tồn tại tài khoản Khách hàng (chính) Hoạt động có email Google kh.chinh.test@gmail.com",
+   "mo_ta": "Kiểm tra tài khoản Khách hàng (chính) không đăng nhập được Web quản trị",
+   "buoc": [
+    "Truy cập Web quản trị Momora",
+    "Click \"Đăng nhập với Google\", chọn kh.chinh.test@gmail.com"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Không vào được Web quản trị"
+   ],
+   "ghi_chu": "Q-30: trường hợp email KH thuộc tổ chức Momora chưa có câu thông báo.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định (KH thao tác trên App); SRS chung - Môi trường"
+  },
+  {
+   "nhom": "Phân quyền - Chức năng mặc định",
+   "tien_dieu_kien": "Tồn tại tài khoản Khách hàng (người thân) Hoạt động có email Google kh.phu.test@gmail.com",
+   "mo_ta": "Kiểm tra tài khoản Khách hàng (người thân) không đăng nhập được Web quản trị",
+   "buoc": [
+    "Truy cập Web quản trị Momora",
+    "Click \"Đăng nhập với Google\", chọn kh.phu.test@gmail.com"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Không vào được Web quản trị"
+   ],
+   "ghi_chu": "Q-30: trường hợp email KH thuộc tổ chức Momora chưa có câu thông báo.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định (KH thao tác trên App); SRS chung - Môi trường"
+  }
+ ]
+}

@@ -1,0 +1,1744 @@
+{
+ "file": "04_xem_danh_sach_tk_nhan_vien",
+ "ma": "NV_DS",
+ "chuc_nang": "Xem danh sách tài khoản nhân viên",
+ "nguon": [
+  "docs/web_momora_quan_ly_tk.docx mục 1.1",
+  "pdr/srs_tai_khoan_nhan_vien.md mục 1",
+  "pdr/srs_chung.md",
+  "pdr/ma_tran_phan_quyen.md #1-#5",
+  "Figma node 408-35187"
+ ],
+ "tom_tat": "Người có quyền Xem danh sách TK nhân viên mở màn Danh sách nhân viên để tìm kiếm (Họ tên/Mã NV/Email), lọc theo Vai trò và Trạng thái, phân trang, chọn hàng loạt TK Hoạt động; nút thao tác hiển thị theo trạng thái tài khoản và quyền của vai trò. Danh sách không chứa tài khoản Khách hàng.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là @momora.vn (theo dữ liệu mẫu trên Figma).",
+  "Bộ dữ liệu test: Super Admin sa.test01@momora.vn và sa.test02@momora.vn; IT vận hành it.test01@momora.vn; CSKH cskh.test01@momora.vn; TK nhân viên Hoạt động nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH); TK nhân viên Đã khóa nv.khoa01@momora.vn (Họ tên \"Lê Văn Khóa\", Mã NV \"NV0102\", SĐT 0901234562, vai trò CSKH).",
+  "Vai trò được cấu hình được: TC phân quyền viết theo quyền trong ma trận (vai trò có/không có quyền), riêng mapping mặc định IT vận hành/CSKH viết theo ma trận phân quyền v1.",
+  "Tên vai trò dùng theo SRS v1.2: CSKH (trước là Lễ tân), IT vận hành (trước là Nhân viên IT).",
+  "Tìm kiếm kiểu \"chứa chuỗi\" và kết hợp điều kiện lọc theo phép VÀ (như màn Danh sách khách hàng, SRS màn nhân viên chưa ghi).",
+  "Từ khóa tìm kiếm được tính là 1 điều kiện làm nút Xóa lọc enable.",
+  "Truy cập trái quyền bị chặn (chuyển Trang chủ hoặc thông báo không có quyền) - SRS chưa mô tả."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-12",
+  "Q-13",
+  "Q-15",
+  "Q-23",
+  "Q-24"
+ ],
+ "module": "Quản lý tài khoản nhân viên",
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra khả năng điều hướng tới màn hình Danh sách nhân viên từ Sidebar",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình \"Danh sách nhân viên\"",
+    "Danh sách tài khoản nhân viên được tải và hiển thị trong bảng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.2 bước 1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra menu Quản lý tài khoản trên Sidebar hiển thị 2 mục con",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản trên Sidebar"
+   ],
+   "ket_qua": [
+    "Menu Quản lý tài khoản mở rộng",
+    "Hiển thị 2 mục con: \"Tài khoản nhân viên\", \"Tài khoản khách hàng\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra mục \"Tài khoản nhân viên\" được đánh dấu đang chọn trên Sidebar",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Mục \"Tài khoản nhân viên\" trên Sidebar được highlight (trạng thái đang chọn)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma 408-35187"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra truy cập trực tiếp URL màn hình Danh sách nhân viên khi đã đăng nhập và có quyền",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhập trực tiếp URL của màn hình Danh sách nhân viên vào thanh địa chỉ trình duyệt",
+    "Nhấn Enter"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình \"Danh sách nhân viên\" với đầy đủ dữ liệu"
+   ],
+   "ghi_chu": "URL màn hình lấy từ môi trường DEV khi có",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra tải lại trang (F5) khi đang ở màn hình Danh sách nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhấn F5"
+   ],
+   "ket_qua": [
+    "Màn hình \"Danh sách nhân viên\" được tải lại",
+    "Người dùng vẫn ở trạng thái đăng nhập, không bị chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra tiêu đề màn hình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị tiêu đề \"Danh sách nhân viên\" ở đầu vùng nội dung"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma 408-35187"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra badge số lượng tài khoản cạnh tiêu đề màn hình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị badge số lượng cạnh tiêu đề \"Danh sách nhân viên\"",
+    "Giá trị badge bằng tổng số tài khoản nhân viên trong hệ thống"
+   ],
+   "ghi_chu": "SRS không mô tả badge; theo Figma (badge \"123\")",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma 408-35187"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị nút \"Thêm tài khoản\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Thêm tài khoản\" ở khu vực header của màn hình"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: frame Danh sách nhân viên trên Figma không có nút \"Thêm tài khoản\"",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị ô Tìm kiếm và placeholder",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị ô tìm kiếm có icon kính lúp",
+    "Placeholder gợi ý tìm theo Họ và tên / Mã nhân viên / Email"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: placeholder Figma là \"Tìm kiếm tên hoặc mã nhân viên\" (thiếu Email so với SRS)",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #2; Figma 408-35187"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra giá trị mặc định của dropdown Vai trò hệ thống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dropdown Vai trò hệ thống hiển thị giá trị mặc định \"Tất cả vai trò\""
+   ],
+   "ghi_chu": "Figma hiển thị \"Vai trò: Tất cả\"",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra danh sách giá trị của dropdown Vai trò hệ thống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click dropdown Vai trò hệ thống"
+   ],
+   "ket_qua": [
+    "Hiển thị giá trị \"Tất cả vai trò\" và toàn bộ vai trò nhân viên đang có trong hệ thống (Super Admin, IT vận hành, CSKH và vai trò do Super Admin tạo)",
+    "Không hiển thị vai trò \"Khách hàng (chính)\", \"Khách hàng (người thân)\""
+   ],
+   "ghi_chu": "Giả định: danh sách nhân viên không chứa TK khách hàng nên dropdown không có vai trò Khách hàng",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #3; SRS QLTK 1.1.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra giá trị mặc định của dropdown Trạng thái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dropdown Trạng thái hiển thị giá trị mặc định \"Tất cả trạng thái\""
+   ],
+   "ghi_chu": "Figma hiển thị \"Trạng thái: Tất cả\"",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra danh sách giá trị của dropdown Trạng thái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click dropdown Trạng thái"
+   ],
+   "ket_qua": [
+    "Hiển thị 3 giá trị: \"Tất cả trạng thái\", \"Hoạt động\", \"Đã khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra trạng thái mặc định của nút \"Xóa lọc\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Nút \"Xóa lọc\" hiển thị ở trạng thái disable khi chưa có điều kiện lọc nào"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị nút \"Tìm kiếm\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Tìm kiếm\" bên phải nút \"Xóa lọc\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #6; Figma 408-35187"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra nhãn tiêu đề các cột của bảng Danh sách nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị các cột theo thứ tự: Checkbox chọn hàng loạt, Họ và tên, Mã nhân viên, Email, Số điện thoại, Vai trò hệ thống, Trạng thái, cột thao tác"
+   ],
+   "ghi_chu": "Figma: cột Mã nhân viên hiển thị dưới Họ và tên, tiêu đề cột thao tác là \"Tác vụ\"",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra hiển thị cột Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng của TK nv.hoatdong01 hiển thị Họ và tên \"Trần Thị Kiểm Thử\" kèm avatar"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #2; Figma 408-35187"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn có Mã NV \"NV0101\"",
+   "mo_ta": "Kiểm tra hiển thị cột Mã nhân viên khi tài khoản có Mã nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng của TK nv.hoatdong01 hiển thị Mã nhân viên \"NV0101\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại TK nv.khongma01@momora.vn không có Mã nhân viên",
+   "mo_ta": "Kiểm tra hiển thị cột Mã nhân viên khi tài khoản không có Mã nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Ô Mã nhân viên của TK nv.khongma01 để trống (hoặc hiển thị \"-\")",
+    "Không hiển thị giá trị rác như \"null\", \"undefined\""
+   ],
+   "ghi_chu": "SRS ghi \"Mã nhân viên (nếu có)\", chưa quy định ký hiệu khi trống",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra hiển thị cột Email",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng của TK hiển thị Email đăng nhập \"nv.hoatdong01@momora.vn\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn có SĐT 0901234561",
+   "mo_ta": "Kiểm tra hiển thị cột Số điện thoại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng của TK hiển thị Số điện thoại 0901234561 (Figma hiển thị kèm icon điện thoại, dạng \"0901 234 561\")"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #5; Figma 408-35187"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn vai trò CSKH",
+   "mo_ta": "Kiểm tra hiển thị cột Vai trò hệ thống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng của TK hiển thị tag vai trò \"CSKH\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại TK nv.nhieuvaitro@momora.vn được gán 2 vai trò CSKH và IT vận hành",
+   "mo_ta": "Kiểm tra hiển thị cột Vai trò hệ thống khi tài khoản có nhiều vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Cột Vai trò hệ thống hiển thị đủ 2 tag \"CSKH\" và \"IT vận hành\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-23: Figma cho chọn nhiều vai trò, SRS chưa mô tả hiển thị nhiều vai trò",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #6; Figma 413-49971"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị trạng thái Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Cột Trạng thái hiển thị \"Hoạt động\" màu xanh"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #7"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra hiển thị trạng thái Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Cột Trạng thái hiển thị \"Đã khóa\" màu đỏ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #7"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra icon thao tác hiển thị trên dòng tài khoản Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK Hoạt động hiển thị icon Chỉnh sửa và icon Khóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #8, #9; SRS QLTK 1.4.1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra icon Xóa không hiển thị trên dòng tài khoản Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK Hoạt động không hiển thị icon Xóa"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: Figma hiển thị icon Xóa ở trạng thái mờ (disable) thay vì ẩn",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #10"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra icon Mở khóa không hiển thị trên dòng tài khoản Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK Hoạt động không hiển thị icon Mở khóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.5.1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra icon thao tác hiển thị trên dòng tài khoản Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK Đã khóa hiển thị icon Chỉnh sửa, icon Mở khóa và icon Xóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #8-#10; SRS QLTK 1.5.1, 1.6.1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra icon Khóa không hiển thị trên dòng tài khoản Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK Đã khóa không hiển thị icon Khóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.4.1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có trên 20 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra số bản ghi mặc định trên một trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị tối đa 20 bản ghi trên trang 1",
+    "Ô chọn số bản ghi hiển thị \"20/trang\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra danh sách lựa chọn số bản ghi trên một trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click ô chọn số bản ghi/trang ở khu vực phân trang"
+   ],
+   "ket_qua": [
+    "Hiển thị 4 lựa chọn: 10, 20, 50, 100"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra tài khoản vừa tạo hiển thị ở đầu danh sách",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click \"Thêm tài khoản\"",
+    "Nhập Họ và tên \"Phạm Văn Sắp Xếp\", Email \"nv.sapxep01@momora.vn\", SĐT \"0901234570\", chọn Vai trò \"CSKH\"",
+    "Click \"Lưu\""
+   ],
+   "ket_qua": [
+    "TK nv.sapxep01@momora.vn hiển thị ở dòng đầu tiên của trang 1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.2 Quy tắc hiển thị"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Đã tạo lần lượt 3 TK: nv.sx01, nv.sx02, nv.sx03 (@momora.vn)",
+   "mo_ta": "Kiểm tra danh sách sắp xếp theo thời gian tạo giảm dần",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "3 TK hiển thị theo thứ tự: nv.sx03, nv.sx02, nv.sx01"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.2; SRS chung - Danh sách"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại TK khách hàng (chính) và (người thân) trong hệ thống",
+   "mo_ta": "Kiểm tra danh sách không hiển thị tài khoản có vai trò Khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập SĐT/tên của 1 TK khách hàng vào ô tìm kiếm",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Không hiển thị tài khoản khách hàng nào trong Danh sách nhân viên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Email nv.moi01@momora.vn (thuộc tổ chức Momora) chưa có tài khoản, đã đăng nhập Web lần đầu nên hệ thống tự tạo tài khoản",
+   "mo_ta": "Kiểm tra hiển thị tài khoản nhân viên tự tạo khi đăng nhập Google lần đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm \"nv.moi01\""
+   ],
+   "ket_qua": [
+    "Hiển thị TK nv.moi01@momora.vn, Họ và tên lấy từ tài khoản Google",
+    "Trạng thái \"Hoạt động\"",
+    "Cột Vai trò hệ thống để trống"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-12: cách hiển thị cột vai trò của TK chưa có vai trò",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 Quy tắc bổ sung"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra tìm kiếm theo Họ và tên đầy đủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"Trần Thị Kiểm Thử\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách chỉ hiển thị các TK có Họ và tên chứa \"Trần Thị Kiểm Thử\", trong đó có nv.hoatdong01"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra tìm kiếm theo một phần Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"Kiểm Thử\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách hiển thị tất cả TK có Họ và tên chứa \"Kiểm Thử\""
+   ],
+   "ghi_chu": "Giả định tìm kiếm kiểu \"chứa chuỗi\" như mô tả tại màn Danh sách khách hàng",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra tìm kiếm không phân biệt dấu tiếng Việt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"tran thi kiem thu\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách hiển thị TK \"Trần Thị Kiểm Thử\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Ô Tìm kiếm"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra tìm kiếm không phân biệt chữ hoa, chữ thường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"TRẦN THỊ KIỂM THỬ\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách hiển thị TK \"Trần Thị Kiểm Thử\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Ô Tìm kiếm"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn Mã NV \"NV0101\"",
+   "mo_ta": "Kiểm tra tìm kiếm theo Mã nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"NV0101\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách hiển thị TK có Mã nhân viên \"NV0101\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn Mã NV \"NV0101\"",
+   "mo_ta": "Kiểm tra tìm kiếm theo Mã nhân viên viết thường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"nv0101\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách hiển thị TK có Mã nhân viên \"NV0101\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Ô Tìm kiếm"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra tìm kiếm theo Email đầy đủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"nv.hoatdong01@momora.vn\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách hiển thị đúng 1 TK có Email \"nv.hoatdong01@momora.vn\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: placeholder trên Figma không nhắc tới Email",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra tìm kiếm theo một phần Email",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"hoatdong01\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách hiển thị TK có Email chứa \"hoatdong01\" (gồm nv.hoatdong01@momora.vn)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn SĐT 0901234561",
+   "mo_ta": "Kiểm tra tìm kiếm theo Số điện thoại (không thuộc tiêu chí tìm kiếm)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"0901234561\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Không trả về TK nv.hoatdong01 do SĐT không thuộc tiêu chí tìm kiếm",
+    "Hiển thị thông báo \"Không tìm thấy kết quả.\" nếu không có TK nào khớp theo Họ tên/Mã NV/Email"
+   ],
+   "ghi_chu": "SRS chỉ cho tìm theo Họ và tên / Mã nhân viên / Email",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra tìm kiếm với từ khóa có khoảng trắng đầu và cuối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"   Trần Thị Kiểm Thử   \" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Hệ thống bỏ khoảng trắng đầu/cuối và hiển thị TK \"Trần Thị Kiểm Thử\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Định dạng dữ liệu (trim)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra tìm kiếm không có kết quả",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"khongtontai_xyz\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Vùng danh sách hiển thị thông báo \"Không tìm thấy kết quả.\"",
+    "Không hiển thị bản ghi nào"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-15: SRS chung còn câu \"Không có dữ liệu thỏa mãn điều kiện tìm kiếm.\" cho trường hợp lọc",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Ô Tìm kiếm"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra danh sách chưa thay đổi khi chỉ nhập từ khóa mà chưa click nút Tìm kiếm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"Trần Thị Kiểm Thử\" vào ô Tìm kiếm",
+    "Không click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách vẫn hiển thị toàn bộ tài khoản như trước khi nhập"
+   ],
+   "ghi_chu": "SRS: nút Tìm kiếm \"Click để bắt đầu tìm kiếm theo bộ lọc\"",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn",
+   "mo_ta": "Kiểm tra tìm kiếm bằng phím Enter trong ô Tìm kiếm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"Trần Thị Kiểm Thử\" vào ô Tìm kiếm",
+    "Nhấn phím Enter"
+   ],
+   "ket_qua": [
+    "Hệ thống thực hiện tìm kiếm và hiển thị TK \"Trần Thị Kiểm Thử\""
+   ],
+   "ghi_chu": "Giả định: Enter tương đương click nút Tìm kiếm (SRS chưa mô tả)",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra tìm kiếm khi để trống ô Tìm kiếm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Để trống ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách hiển thị toàn bộ tài khoản nhân viên (không áp dụng điều kiện từ khóa)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra tìm kiếm với từ khóa rất dài (255 ký tự)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"<chuỗi 255 ký tự \"a\">\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Hệ thống không lỗi",
+    "Hiển thị \"Không tìm thấy kết quả.\""
+   ],
+   "ghi_chu": "SRS không quy định độ dài tối đa ô tìm kiếm tại màn này (màn khách hàng giới hạn 100 ký tự)",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Ô Tìm kiếm"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại TK có vai trò Super Admin và TK có vai trò CSKH",
+   "mo_ta": "Kiểm tra lọc theo Vai trò hệ thống = Super Admin",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn dropdown Vai trò hệ thống = \"Super Admin\"",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách chỉ hiển thị các TK có vai trò Super Admin"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn vai trò CSKH",
+   "mo_ta": "Kiểm tra lọc theo Vai trò hệ thống = CSKH",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn dropdown Vai trò hệ thống = \"CSKH\"",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách chỉ hiển thị các TK có vai trò CSKH, trong đó có nv.hoatdong01"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Test Trống\" chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra lọc theo vai trò chưa được gán cho tài khoản nào",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn dropdown Vai trò hệ thống = \"Vai trò Test Trống\"",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Vùng danh sách hiển thị \"Không có dữ liệu thỏa mãn điều kiện tìm kiếm.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại TK Hoạt động và TK Đã khóa",
+   "mo_ta": "Kiểm tra lọc theo Trạng thái = Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn dropdown Trạng thái = \"Hoạt động\"",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách chỉ hiển thị TK có trạng thái \"Hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại TK Hoạt động và TK Đã khóa",
+   "mo_ta": "Kiểm tra lọc theo Trạng thái = Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn dropdown Trạng thái = \"Đã khóa\"",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách chỉ hiển thị TK có trạng thái \"Đã khóa\", trong đó có nv.khoa01"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (CSKH, Hoạt động) và nv.khoa01@momora.vn (CSKH, Đã khóa)",
+   "mo_ta": "Kiểm tra lọc kết hợp Từ khóa + Vai trò + Trạng thái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"Kiểm Thử\" vào ô Tìm kiếm",
+    "Chọn Vai trò hệ thống = \"CSKH\"",
+    "Chọn Trạng thái = \"Hoạt động\"",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Danh sách chỉ hiển thị TK thỏa mãn đồng thời cả 3 điều kiện (có nv.hoatdong01)",
+    "Không hiển thị nv.khoa01"
+   ],
+   "ghi_chu": "Giả định kết hợp các điều kiện theo phép VÀ như màn Danh sách khách hàng",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.1.4 Header"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra lọc kết hợp không có bản ghi thỏa mãn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"Trần Thị Kiểm Thử\" vào ô Tìm kiếm",
+    "Chọn Trạng thái = \"Đã khóa\"",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Vùng danh sách hiển thị \"Không có dữ liệu thỏa mãn điều kiện tìm kiếm.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra nút \"Xóa lọc\" enable khi chọn điều kiện Vai trò hệ thống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn Vai trò hệ thống = \"CSKH\""
+   ],
+   "ket_qua": [
+    "Nút \"Xóa lọc\" chuyển sang trạng thái enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #5"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra nút \"Xóa lọc\" enable khi chọn điều kiện Trạng thái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn Trạng thái = \"Đã khóa\""
+   ],
+   "ket_qua": [
+    "Nút \"Xóa lọc\" chuyển sang trạng thái enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #5"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra nút \"Xóa lọc\" enable khi chỉ nhập từ khóa tìm kiếm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"Kiểm Thử\" vào ô Tìm kiếm"
+   ],
+   "ket_qua": [
+    "Nút \"Xóa lọc\" chuyển sang trạng thái enable"
+   ],
+   "ghi_chu": "Giả định từ khóa tìm kiếm cũng được tính là 1 điều kiện lọc",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #5"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra click \"Xóa lọc\" đưa toàn bộ điều kiện về mặc định",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"Kiểm Thử\" vào ô Tìm kiếm",
+    "Chọn Vai trò hệ thống = \"CSKH\"",
+    "Chọn Trạng thái = \"Hoạt động\"",
+    "Click \"Tìm kiếm\"",
+    "Click \"Xóa lọc\""
+   ],
+   "ket_qua": [
+    "Ô Tìm kiếm trống",
+    "Vai trò hệ thống = \"Tất cả vai trò\"",
+    "Trạng thái = \"Tất cả trạng thái\"",
+    "Danh sách hiển thị lại toàn bộ tài khoản nhân viên",
+    "Nút \"Xóa lọc\" trở về trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #5"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra bỏ chọn điều kiện thủ công về mặc định thì nút \"Xóa lọc\" disable",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn Trạng thái = \"Đã khóa\"",
+    "Chọn lại Trạng thái = \"Tất cả trạng thái\""
+   ],
+   "ket_qua": [
+    "Nút \"Xóa lọc\" trở về trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Header #5"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra chọn hiển thị 10 bản ghi/trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn số bản ghi/trang = 10"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị 10 bản ghi",
+    "Tổng số trang = 12"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra chọn hiển thị 50 bản ghi/trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn số bản ghi/trang = 50"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị 50 bản ghi",
+    "Tổng số trang = 3"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra chọn hiển thị 100 bản ghi/trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Chọn số bản ghi/trang = 100"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị 100 bản ghi",
+    "Tổng số trang = 2"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra chuyển sang trang kế tiếp bằng nút \">\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click nút \">\" ở khu vực phân trang"
+   ],
+   "ket_qua": [
+    "Hiển thị trang 2 gồm bản ghi thứ 21 đến 40",
+    "Số trang 2 được đánh dấu đang chọn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra quay lại trang trước bằng nút \"<\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click nút \">\"",
+    "Click nút \"<\""
+   ],
+   "ket_qua": [
+    "Hiển thị lại trang 1 gồm bản ghi thứ 1 đến 20"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra chuyển trang bằng cách click số trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click số trang \"3\""
+   ],
+   "ket_qua": [
+    "Hiển thị trang 3 gồm bản ghi thứ 41 đến 60"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra nút \"<\" ở trang đầu tiên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Tại trang 1, nút \"<\" ở trạng thái disable"
+   ],
+   "ghi_chu": "Giả định theo hành vi phân trang thông thường",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra nút \">\" ở trang cuối cùng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click số trang cuối cùng"
+   ],
+   "ket_qua": [
+    "Tại trang cuối, nút \">\" ở trạng thái disable"
+   ],
+   "ghi_chu": "Giả định theo hành vi phân trang thông thường",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 120 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra quay về trang 1 khi thay đổi điều kiện lọc ở trang khác",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click số trang \"3\"",
+    "Chọn Trạng thái = \"Hoạt động\"",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Kết quả lọc hiển thị từ trang 1"
+   ],
+   "ghi_chu": "Giả định (SRS chưa mô tả)",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Hệ thống có 15 tài khoản nhân viên",
+   "mo_ta": "Kiểm tra phân trang khi tổng số bản ghi nhỏ hơn số bản ghi/trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị đủ 15 bản ghi",
+    "Phân trang chỉ có 1 trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #11; SRS chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra chọn checkbox của tài khoản Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tick checkbox tại dòng TK nv.hoatdong01"
+   ],
+   "ket_qua": [
+    "Checkbox được tick"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #1; Figma frame \"[Tài khoản]-Nhân viên-select\""
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra không chọn được checkbox của tài khoản Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tick checkbox tại dòng TK nv.khoa01"
+   ],
+   "ket_qua": [
+    "Checkbox tại dòng TK Đã khóa ở trạng thái disable, không tick được"
+   ],
+   "ghi_chu": "SRS: chỉ cho phép chọn hàng loạt với tài khoản có trạng thái Hoạt động",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #1; Figma frame \"[Tài khoản]-Nhân viên-select\""
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại ít nhất 2 TK Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị thanh thao tác nhanh khi chọn tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tick checkbox tại 2 dòng TK Hoạt động"
+   ],
+   "ket_qua": [
+    "Hiển thị thanh thao tác nhanh gồm nút \"Khóa tài khoản\" và nút \"Xóa\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-13: thao tác nhanh có \"Xóa\" nhưng chỉ chọn được TK Hoạt động (Xóa chỉ áp dụng TK Đã khóa)",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #1; Figma frame \"[Tài khoản]-Nhân viên-select\""
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Trang hiện tại có TK Hoạt động và TK Đã khóa",
+   "mo_ta": "Kiểm tra checkbox chọn tất cả ở tiêu đề bảng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tick checkbox ở tiêu đề bảng"
+   ],
+   "ket_qua": [
+    "Tất cả TK Hoạt động trên trang hiện tại được tick",
+    "Các TK Đã khóa không được tick"
+   ],
+   "ghi_chu": "Giả định checkbox tiêu đề chỉ áp dụng cho trang hiện tại",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #1; Figma frame \"[Tài khoản]-Nhân viên-select\""
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Đã tick chọn 2 TK Hoạt động",
+   "mo_ta": "Kiểm tra bỏ chọn toàn bộ tài khoản thì ẩn thanh thao tác nhanh",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tick checkbox tại 2 dòng TK Hoạt động",
+    "Bỏ tick cả 2 checkbox"
+   ],
+   "ket_qua": [
+    "Thanh thao tác nhanh bị ẩn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #1; Figma frame \"[Tài khoản]-Nhân viên-select\""
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra vai trò mới tạo xuất hiện trong dropdown lọc Vai trò hệ thống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò, thêm vai trò nhân viên \"Vai trò Test Lọc\" (có quyền Xem danh sách TK nhân viên)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click dropdown Vai trò hệ thống"
+   ],
+   "ket_qua": [
+    "Dropdown hiển thị giá trị \"Vai trò Test Lọc\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS Vai trò 3.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Super Admin thứ 2 (sa.test02@momora.vn) đang mở cùng màn hình",
+   "mo_ta": "Kiểm tra dữ liệu cập nhật khi tài khoản bị người khác thay đổi trạng thái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Ở trình duyệt khác, sa.test02@momora.vn khóa TK nv.hoatdong01@momora.vn",
+    "Tại trình duyệt của sa.test01, nhấn F5"
+   ],
+   "ket_qua": [
+    "Dòng TK nv.hoatdong01 hiển thị trạng thái \"Đã khóa\" và icon thao tác tương ứng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra thông báo khi mất kết nối máy chủ lúc tải danh sách",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Ngắt kết nối mạng (DevTools > Network > Offline)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị toast góc trên bên phải: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Toast tự đóng sau 3 giây"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra thông báo khi mất kết nối máy chủ lúc tìm kiếm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Ngắt kết nối mạng",
+    "Nhập \"Kiểm Thử\" vào ô Tìm kiếm",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Tồn tại vai trò \"Vai trò Test Xem NV\" chỉ có quyền Xem danh sách và chi tiết TK nhân viên; TK nv.pq01@momora.vn gán vai trò này",
+   "mo_ta": "Kiểm tra menu Tài khoản nhân viên hiển thị với vai trò có quyền Xem",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq01@momora.vn",
+    "Click menu Quản lý tài khoản trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị mục \"Tài khoản nhân viên\"",
+    "Click mục này hiển thị màn hình \"Danh sách nhân viên\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #1; SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq02@momora.vn gán vai trò không có quyền Xem danh sách TK nhân viên",
+   "mo_ta": "Kiểm tra menu Tài khoản nhân viên bị ẩn với vai trò không có quyền Xem",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq02@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị mục \"Tài khoản nhân viên\" trên Sidebar"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #1; SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq02@momora.vn gán vai trò không có quyền Xem danh sách TK nhân viên",
+   "mo_ta": "Kiểm tra chặn truy cập trực tiếp URL Danh sách nhân viên khi không có quyền",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq02@momora.vn",
+    "Nhập trực tiếp URL màn hình Danh sách nhân viên",
+    "Nhấn Enter"
+   ],
+   "ket_qua": [
+    "Hệ thống không hiển thị dữ liệu tài khoản nhân viên",
+    "Người dùng bị chặn truy cập (chuyển về Trang chủ hoặc thông báo không có quyền)"
+   ],
+   "ghi_chu": "SRS chưa mô tả màn hình/thông báo khi truy cập trái quyền",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #1"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora",
+   "mo_ta": "Kiểm tra truy cập trực tiếp URL Danh sách nhân viên khi chưa đăng nhập",
+   "buoc": [
+    "Mở trình duyệt ẩn danh",
+    "Nhập trực tiếp URL màn hình Danh sách nhân viên",
+    "Nhấn Enter"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn hình Đăng nhập",
+    "Không hiển thị dữ liệu tài khoản nhân viên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "nv.pq01@momora.vn có quyền Xem nhưng không có quyền Thêm TK nhân viên",
+   "mo_ta": "Kiểm tra ẩn nút \"Thêm tài khoản\" khi không có quyền Thêm",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị nút \"Thêm tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #2; SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "nv.pq01@momora.vn có quyền Xem nhưng không có quyền Chỉnh sửa TK nhân viên",
+   "mo_ta": "Kiểm tra ẩn icon Chỉnh sửa khi không có quyền Chỉnh sửa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị icon Chỉnh sửa trên các dòng tài khoản"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "nv.pq01@momora.vn có quyền Xem nhưng không có quyền Khóa/Mở khóa TK nhân viên",
+   "mo_ta": "Kiểm tra ẩn icon Khóa/Mở khóa khi không có quyền Khóa/Mở khóa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị icon Khóa trên dòng TK Hoạt động",
+    "Không hiển thị icon Mở khóa trên dòng TK Đã khóa",
+    "Không hiển thị nút \"Khóa tài khoản\" ở thanh thao tác nhanh khi chọn hàng loạt"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #4"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "nv.pq01@momora.vn có quyền Xem nhưng không có quyền Xóa TK nhân viên",
+   "mo_ta": "Kiểm tra ẩn icon Xóa khi không có quyền Xóa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị icon Xóa trên dòng TK Đã khóa",
+    "Không hiển thị nút \"Xóa\" ở thanh thao tác nhanh"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #5"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK it.test01@momora.vn có vai trò mặc định IT vận hành",
+   "mo_ta": "Kiểm tra vai trò IT vận hành mặc định được xem và thao tác Danh sách nhân viên",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google it.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình \"Danh sách nhân viên\"",
+    "Hiển thị nút \"Thêm tài khoản\", icon Chỉnh sửa, Khóa/Mở khóa, Xóa theo trạng thái"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS QLTK chỉ ghi tác nhân Super Admin, ma trận cấp đủ quyền cho IT vận hành",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #1-#5"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK cskh.test01@momora.vn có vai trò mặc định CSKH",
+   "mo_ta": "Kiểm tra vai trò CSKH mặc định không thấy menu Tài khoản nhân viên",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google cskh.test01@momora.vn",
+    "Click menu Quản lý tài khoản trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị mục \"Tài khoản nhân viên\"",
+    "Vẫn hiển thị mục \"Tài khoản khách hàng\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #1, #6"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.moi01@momora.vn tự tạo khi đăng nhập lần đầu, chưa có vai trò",
+   "mo_ta": "Kiểm tra tài khoản chưa có vai trò không thấy menu Tài khoản nhân viên",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.moi01@momora.vn"
+   ],
+   "ket_qua": [
+    "Trang chủ không có menu chức năng",
+    "Hiển thị \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra ô Tìm kiếm với chuỗi SQL injection",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"' OR '1'='1\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Hệ thống không lỗi",
+    "Không trả về toàn bộ danh sách do câu truy vấn bị chèn",
+    "Hiển thị \"Không tìm thấy kết quả.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 5"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra ô Tìm kiếm với chuỗi script (XSS)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"<script>alert('xss')</script>\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Không có hộp thoại alert nào bật lên",
+    "Chuỗi được xử lý như văn bản thường"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 5"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra ô Tìm kiếm với ký tự đại diện \"%\" và \"_\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Nhập \"%\" vào ô Tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Không trả về toàn bộ danh sách do ký tự \"%\" bị hiểu là ký tự đại diện",
+    "Chỉ trả về TK có Họ tên/Mã NV/Email chứa ký tự \"%\" (nếu có)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 5"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại TK có Họ và tên \"<b>Test</b> XSS\" (tạo qua API/DB)",
+   "mo_ta": "Kiểm tra dữ liệu chứa thẻ HTML được hiển thị dạng văn bản trong bảng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Cột Họ và tên hiển thị nguyên văn \"<b>Test</b> XSS\", không render in đậm"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 5"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị màn hình Danh sách nhân viên trên Google Chrome bản mới nhất",
+   "buoc": [
+    "Mở Google Chrome bản mới nhất",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bố cục header, bộ lọc, bảng, phân trang hiển thị đầy đủ, không vỡ giao diện",
+    "Tìm kiếm, lọc, phân trang trả về cùng kết quả như khi thực hiện trên Google Chrome với cùng dữ liệu test"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 7"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị màn hình Danh sách nhân viên trên Microsoft Edge bản mới nhất",
+   "buoc": [
+    "Mở Microsoft Edge bản mới nhất",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bố cục header, bộ lọc, bảng, phân trang hiển thị đầy đủ, không vỡ giao diện",
+    "Tìm kiếm, lọc, phân trang trả về cùng kết quả như khi thực hiện trên Google Chrome với cùng dữ liệu test"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 7"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị màn hình Danh sách nhân viên trên Mozilla Firefox bản mới nhất",
+   "buoc": [
+    "Mở Mozilla Firefox bản mới nhất",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bố cục header, bộ lọc, bảng, phân trang hiển thị đầy đủ, không vỡ giao diện",
+    "Tìm kiếm, lọc, phân trang trả về cùng kết quả như khi thực hiện trên Google Chrome với cùng dữ liệu test"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 7"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị màn hình Danh sách nhân viên trên Safari bản mới nhất (macOS)",
+   "buoc": [
+    "Mở Safari bản mới nhất (macOS)",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bố cục header, bộ lọc, bảng, phân trang hiển thị đầy đủ, không vỡ giao diện",
+    "Tìm kiếm, lọc, phân trang trả về cùng kết quả như khi thực hiện trên Google Chrome với cùng dữ liệu test"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 7"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị màn hình Danh sách nhân viên ở độ phân giải 1440px",
+   "buoc": [
+    "Đặt cửa sổ trình duyệt rộng 1440px",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị đủ các cột, không bị chồng chéo",
+    "Không xuất hiện thanh cuộn ngang ở cấp trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Môi trường sử dụng"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị màn hình Danh sách nhân viên ở độ phân giải 1920px",
+   "buoc": [
+    "Đặt cửa sổ trình duyệt rộng 1920px",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Bố cục hiển thị đầy đủ, đúng như thiết kế Figma (frame 1920×1120)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma 408-35187"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra hiển thị màn hình khi Sidebar ở trạng thái thu gọn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click nút thu gọn Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar chỉ hiển thị icon",
+    "Bảng Danh sách nhân viên mở rộng chiếm phần không gian còn lại, không vỡ bố cục"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Bố cục"
+  }
+ ]
+}

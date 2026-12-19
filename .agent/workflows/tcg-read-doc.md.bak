@@ -1,0 +1,16 @@
+---
+description: Chuyển đổi file tailieu.docx sang tailieu.md (bỏ cột Thu âm/Ghi âm)
+---
+
+Thực hiện quy trình chuyển đổi tài liệu TCG sang Markdown:
+
+1. **Đọc ngữ cảnh đầu vào:**
+   - Tìm và đọc file `./claude_docs/tcg/doc/tailieu.docx` (sử dụng thư viện `python-docx` qua terminal để trích xuất chính xác nội dung các đoạn văn và bảng biểu)[cite: 1].
+
+2. **Xử lý:**
+   - Chuyển toàn bộ nội dung sang định dạng Markdown chuẩn, giữ nguyên cấu trúc đề mục và bảng[cite: 1].
+   - **Loại bỏ hoàn toàn** nội dung của cột có tiêu đề "Thu âm" hoặc "Ghi âm" trong các bảng[cite: 1].
+
+3. **Đầu ra:**
+   - Lưu nội dung Markdown đã xử lý vào file `./claude_docs/tcg/tailieu.md`[cite: 1].
+   - Báo cáo tóm tắt số lượng mục/bảng đã chuyển đổi sau khi hoàn tất.

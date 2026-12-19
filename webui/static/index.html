@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Học liệu E-learning Automation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--pri:#c81e2b;--pri2:#7f1018;--ok:#059669;--red:#991b1b;--bg:#fdf2f2;--bd:#f3d6d6;--tx:#2a1215;--mut:#7a5c5f;--card:#fff;--soft:#fff1f1;--soft2:#fde2e2;--inbd:#e5c3c3;--row:#fff7f7;--dot:#c81e2b14;--code:#9b1c1c}
+[data-theme=dark]{--pri:#ef4444;--pri2:#7f1d1d;--bg:#140a0b;--bd:#3a1d20;--tx:#f5e6e7;--mut:#b89a9d;--card:#211214;--soft:#341a1d;--soft2:#4a2227;--inbd:#5a2c31;--row:#2a1618;--dot:#ef444420;--code:#fca5a5;--red:#b91c1c}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.5px,transparent 1.5px),radial-gradient(circle at 12% 8%,var(--soft2),transparent 38%),radial-gradient(circle at 92% 92%,var(--soft2),transparent 40%);background-size:22px 22px,auto,auto;background-attachment:fixed;color:var(--tx);line-height:1.5;transition:background-color .2s,color .2s}
+header{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:16px 28px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 4px 14px #7f101855}
+header h1{font-size:20px;margin:0;flex:1;font-weight:700;letter-spacing:.2px}
+main{max-width:1040px;margin:22px auto;padding:0 14px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 22px;margin-bottom:16px;box-shadow:0 1px 2px #0f172a0d,0 4px 12px #0f172a08;transition:box-shadow .2s}
+section:hover{box-shadow:0 2px 4px #0f172a10,0 8px 22px #0f172a12}
+h2{font-size:16px;margin:0 0 12px;cursor:pointer;user-select:none;font-weight:650;display:flex;align-items:center}
+h2::before{content:'▼';display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-right:10px;font-size:10px;color:var(--pri);background:var(--soft);border-radius:7px;transition:transform .2s,background .2s}
+h2:hover::before{background:var(--soft2)}
+section.collapsed h2::before{transform:rotate(-90deg)}section.collapsed>*:not(h2){display:none}section.collapsed h2{margin-bottom:0}
+button{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;font:inherit;font-size:14px;font-weight:550;box-shadow:0 1px 2px #0002;transition:transform .1s,filter .15s}
+button:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}button:active:not(:disabled){transform:none}
+button:disabled{background:#cbd5e1;cursor:not-allowed;box-shadow:none}button.sec{background:#78606a}[data-theme=dark] button.sec{background:#5b4348}#theme{background:#ffffff26;box-shadow:none}button.ok{background:var(--ok)}button.red{background:var(--red)}
+input,select,textarea{padding:8px 10px;border:1px solid var(--inbd);border-radius:8px;font:inherit;background:var(--card);color:var(--tx);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px #c81e2b33}
+textarea{width:100%;resize:vertical}
+code{background:var(--soft);color:var(--code);padding:1px 6px;border-radius:5px;font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+td,th{padding:8px 8px;border-bottom:1px solid var(--bd);text-align:left}tr:hover td{background:var(--row)}
+#files{table-layout:fixed}#files td:first-child,#files th:first-child{width:auto;overflow-wrap:anywhere;word-break:break-all}#files th:nth-child(2),#files td:nth-child(2){width:90px;white-space:nowrap}#files th:nth-child(3),#files td:nth-child(3){width:160px}#files th:nth-child(4),#files td:nth-child(4){width:120px;white-space:nowrap}@media(max-width:700px){#files th:nth-child(3),#files td:nth-child(3){display:none}}
+a{color:var(--pri);text-decoration:none}a:hover{text-decoration:underline}
+pre{background:#1a0b0d;color:#f1d5d7;padding:12px 14px;border-radius:10px;max-height:320px;overflow:auto;white-space:pre-wrap;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;color:#1e293b;font-weight:600}
+.good{background:#d1fae5}.bad{background:#fecaca}.hint{color:var(--mut);font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.box{border:2px dashed var(--inbd);background:var(--row);border-radius:12px;padding:14px;transition:all .2s}.box h3{margin:0 0 6px;font-size:14px}
+.drop{padding:26px 14px}.drop.over{background:var(--soft2);border-color:var(--pri);transform:scale(1.01)}
+</style></head><body>
+<header><h1>Học liệu E-learning Automation</h1><button id="theme" onclick="toggleTheme()" title="Chế độ sáng/tối">🌙</button><span id="mdl" class="badge good"></span><span id="cli" class="badge"></span></header>
+<main>
+<section><h2>1. Tài liệu &amp; Template</h2>
+ <div class="cols">
+  <div class="box"><h3>📄 Tài liệu (.docx, .md, .txt)</h3>
+   <div class="hint">Lưu vào <code>claude_docs/tcg/doc/</code>. Gemini đọc toàn bộ file trong thư mục này.</div>
+   <div class="row"><input type="file" id="fdoc" multiple><button onclick="upload('doc')">Tải lên tài liệu</button></div></div>
+  <div class="box"><h3>🎨 Template (.pptx, .xlsx, .docx, ảnh, .md, .txt...)</h3>
+   <div class="hint">Lưu vào <code>claude_docs/tcg/temp/</code>. Nhận mọi loại file, Gemini đọc toàn bộ file trong thư mục này.</div>
+   <div class="row"><input type="file" id="ftemp" multiple><button onclick="upload('temp')">Tải lên template</button></div></div>
+ </div>
+ <div class="row"><button class="red" onclick="resetAll()">🗑 Xóa tài liệu (tạo lượt mới)</button></div>
+ <div class="hint" style="margin-top:8px">Upload file trùng tên: bản cũ được lưu vào <code>archive/</code>. Upload tài liệu/template mới sẽ tự đưa <code>tailieu.md</code>/<code>template.md</code> cũ vào <code>archive/</code> để chạy lại phân tích.</div>
+</section>
+
+<section><h2>2. 🖼 Ảnh minh họa</h2>
+ <div class="box drop" id="drop" style="text-align:center">
+  <div>Kéo thả ảnh hoặc cả thư mục vào đây</div>
+  <div class="hint">Lưu vào <code>claude_docs/tcg/images/</code> (giữ nguyên cấu trúc thư mục). Chỉ nhận file ảnh.</div>
+  <div class="row" style="justify-content:center"><button onclick="$('fimg').click()">Chọn ảnh</button><button class="sec" onclick="$('fdir').click()">Chọn thư mục</button></div>
+  <input type="file" id="fimg" accept="image/*" multiple hidden>
+  <input type="file" id="fdir" webkitdirectory directory multiple hidden>
+  <div id="imgst" class="hint"></div>
+ </div></section>
+
+<section style="border-left:5px solid #0ea5e9"><h2>3. 🖼️ Chèn ảnh vào slide có sẵn</h2>
+ <div class="hint">Đã có <code>slide_full.pptx</code> đủ nội dung nhưng chưa có ảnh: tải slide lên + tải ảnh ở mục 2, rồi lập phương án chèn ảnh (tcg-read-image) → duyệt ở mục 6.</div>
+ <div class="row"><input type="file" id="fslide" accept=".pptx"><button onclick="uploadSlide()">Tải slide_full.pptx</button></div>
+ <div id="istate" class="hint"></div>
+ <textarea id="txt2" rows="3" placeholder="Yêu cầu thêm cho việc chèn ảnh (tùy chọn), ví dụ: ảnh 1 chèn vào slide 3"></textarea>
+ <div class="row"><button id="bimg" onclick="imgPlan()">① Lập phương án chèn ảnh</button></div></section>
+
+<section style="border-left:5px solid #059669"><h2>4. ⚡ Workflow: one-shot</h2>
+ <div class="hint">Chạy tự động, không hỏi lại: <b>tcg-read-doc → tcg-read-template → tcg-create-slide → tcg-read-image</b>. Kết quả: <code>slide_full.pptx</code>.</div>
+ <div class="row"><button class="ok" id="bone" onclick="oneShot()">⚡ Chạy one-shot</button>
+  </div>
+  <textarea id="txt1" rows="3" placeholder="Yêu cầu thêm riêng cho one-shot (tùy chọn)"></textarea></section>
+
+<section><h2>5. Yêu cầu cho Gemini (từng skill, có duyệt phương án)</h2>
+ <div class="row"><select id="task" style="max-width:100%"></select>
+  <button class="sec" onclick="loadTasks()">Làm mới skill</button></div>
+ <div id="tdesc" class="hint"></div>
+ <textarea id="txt" rows="3" placeholder="Ghi chú / yêu cầu thêm cho Gemini (tùy chọn)"></textarea>
+ <div class="row"><button id="bplan" onclick="run('plan')">① Lập phương án</button>
+  <button class="red" id="bstop" onclick="stop()" disabled>Dừng</button><span id="st" class="hint"></span></div>
+ <pre id="log" style="display:none"></pre>
+</section>
+
+<section><h2>6. Duyệt phương án (plan.md)</h2>
+ <textarea id="plan" rows="12" placeholder="Chưa có phương án. Bấm 'Lập phương án' ở trên."></textarea>
+ <div class="row"><button class="sec" onclick="savePlan()">Lưu chỉnh sửa</button>
+  <button class="ok" id="bexec" onclick="execPlan()">② Xác nhận &amp; thực hiện</button></div></section>
+
+<section><h2>7. File trong thư mục tcg</h2>
+ <div class="row"><button class="sec" onclick="loadFiles()">Làm mới</button></div>
+ <table id="files"></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const api=(u,o)=>fetch(u,o).then(async r=>{if(!r.ok)throw new Error(await r.text());return r.json()});
+const J=b=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+let job=null,timer=null,last=null;
+async function init(){
+ const s=await api('/api/status');
+ $('cli').textContent=s.cli_ok?`CLI: ${s.cli} ✓`:`Không thấy CLI "${s.cli}"`;$('cli').className='badge '+(s.cli_ok?'good':'bad');
+ $('mdl').textContent='Model: '+(s.model||'mặc định CLI');
+ loadTasks();loadFiles();loadPlan();imgState();
+ const a=await api('/api/active-job');if(a.job)follow(a.job);
+}
+async function loadTasks(){
+ const l=(await api('/api/tasks')).filter(t=>t.name!=='one-shot');const cur=$('task').value;
+ $('task').innerHTML=l.map(t=>`<option value="${t.name}">/${t.name} – ${(t.description||'').replace(/</g,'&lt;').slice(0,70)}</option>`).join('')+'<option value="free">Yêu cầu tự do</option>';
+ if(cur)$('task').value=cur;
+ $('task').onchange=()=>{const t=l.find(x=>x.name==$('task').value);$('tdesc').textContent=t?t.description:''};$('task').onchange();
+}
+async function upload(kind){
+ const inp=$(kind=='doc'?'fdoc':'ftemp');
+ if(!inp.files.length)return alert('Chọn ít nhất 1 file');
+ const fd=new FormData();for(const f of inp.files)fd.append('files',f);
+ try{const r=await api('/api/upload/'+kind,{method:'POST',body:fd});
+  let m='Đã tải: '+r.saved.join(', ');if(r.invalidated.length)m+='\nĐã đưa vào archive (cần phân tích lại): '+r.invalidated.join(', ');
+  alert(m);inp.value='';loadFiles();}catch(e){alert(e.message)}
+}
+async function uploadImages(items){
+  if(!items.length)return;
+  const fd=new FormData();
+  for(const it of items){fd.append('files',it.file);fd.append('paths',it.path)}
+  $('imgst').textContent='Đang tải '+items.length+' file...';
+  try{const r=await api('/api/upload-images',{method:'POST',body:fd});
+   imgState();$('imgst').textContent='Đã tải '+r.saved.length+' ảnh'+(r.skipped.length?', bỏ qua '+r.skipped.length+' file không phải ảnh':'');loadFiles();}
+  catch(e){$('imgst').textContent='';alert(e.message)}
+}
+function readEntry(en,prefix){
+  return new Promise(res=>{
+   if(en.isFile)en.file(f=>res([{file:f,path:prefix+en.name}]),()=>res([]));
+   else if(en.isDirectory){
+    const rd=en.createReader(),all=[];
+    const step=()=>rd.readEntries(async es=>{
+     if(!es.length){const sub=await Promise.all(all.map(e=>readEntry(e,prefix+en.name+'/')));return res(sub.flat())}
+     all.push(...es);step()},()=>res([]));
+    step();
+   }else res([]);
+  });
+}
+(function(){
+  const d=$('drop');
+  ['dragenter','dragover'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over')}));
+  ['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove('over')}));
+  d.addEventListener('drop',async ev=>{
+   const its=[...ev.dataTransfer.items].filter(i=>i.kind==='file');
+   const ents=its.map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry());
+   const lists=await Promise.all(ents.map((en,i)=>en?readEntry(en,''):Promise.resolve([{file:its[i].getAsFile(),path:its[i].getAsFile().name}])));
+   uploadImages(lists.flat());
+  });
+  $('fimg').onchange=e=>{uploadImages([...e.target.files].map(f=>({file:f,path:f.name})));e.target.value=''};
+  $('fdir').onchange=e=>{uploadImages([...e.target.files].map(f=>({file:f,path:f.webkitRelativePath||f.name})));e.target.value=''};
+})();
+async function resetAll(){
+ if(!confirm('XÁC NHẬN XÓA SẠCH?\n\nSẽ xóa toàn bộ nội dung trong doc/, temp/, images/, images_generated/, archive/ và các file tạo ra từ lần chạy trước (tailieu.md, template.md, slide_full.pptx, plan.md).\n\nKhông thể hoàn tác.'))return;
+ try{const r=await api('/api/reset',{method:'POST'});alert('Đã xóa '+r.deleted+' mục.');$('plan').value='';loadFiles()}catch(e){alert(e.message)}
+}
+async function loadFiles(){
+ const l=await api('/api/files');
+ $('files').innerHTML='<tr><th>File</th><th>Dung lượng</th><th>Sửa lúc</th><th></th></tr>'+l.map(f=>`<tr><td>${f.path}</td><td>${(f.size/1024).toFixed(0)} KB</td><td>${new Date(f.mtime*1000).toLocaleString()}</td>
+ <td><a href="/api/download?path=${encodeURIComponent(f.path)}">Tải về</a> · <a href="#" onclick="del(this.dataset.p);return false" data-p="${f.path}">Xóa</a></td></tr>`).join('');
+}
+async function del(p){if(!confirm('Xóa '+p+'?'))return;await api('/api/file?path='+encodeURIComponent(p),{method:'DELETE'});loadFiles()}
+async function loadPlan(){const r=await api('/api/plan');$('plan').value=r.text}
+async function savePlan(silent){await api('/api/plan',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('plan').value})});if(silent!==true)alert('Đã lưu')}
+async function run(phase,o){
+ o=o||(phase=='plan'?null:last)||{task:$('task').value,text:$('txt').value};if(phase=='plan')last=o;
+ try{const r=await api('/api/run',J(Object.assign({phase},o)));follow(r.job)}catch(e){alert(e.message)}
+}
+async function uploadSlide(){
+  const f=$('fslide').files[0];if(!f)return alert('Chọn file slide_full.pptx');
+  const fd=new FormData();fd.append('file',f);
+  try{await api('/api/upload-slide',{method:'POST',body:fd});$('fslide').value='';loadFiles();imgState();alert('Đã tải slide_full.pptx')}catch(e){alert(e.message)}
+}
+async function imgState(){const r=await api('/api/images-state');$('istate').textContent=(r.slide?'✓ Đã có slide_full.pptx':'✗ Chưa có slide_full.pptx')+' · '+(r.images?'✓ '+r.images+' ảnh trong images/':'✗ Chưa có ảnh')}
+function imgPlan(){run('plan',{task:'tcg-read-image',text:$('txt2').value,images_only:true})}
+async function execPlan(){if(!$('plan').value.trim())return alert('Chưa có phương án');await savePlan(true);run('execute')}
+async function oneShot(){
+ if(!confirm('Chạy one-shot: tự động read-doc → read-template → create-slide → read-image, không hỏi lại, ghi đè slide_full.pptx. Tiếp tục?'))return;
+ try{const r=await api('/api/run',J({phase:'oneshot',task:'one-shot',text:$('txt1').value}));follow(r.job)}catch(e){alert(e.message)}
+}
+function busy(b){['bplan','bexec','bone','bimg'].forEach(i=>$(i).disabled=b);$('bstop').disabled=!b}
+function follow(id){
+ job=id;let off=0;busy(true);$('log').style.display='block';$('log').textContent='';clearInterval(timer);
+ timer=setInterval(async()=>{
+  const r=await api(`/api/jobs/${id}?offset=${off}`);off=r.offset;$('log').textContent+=r.log;$('log').scrollTop=1e9;
+  $('st').textContent='Trạng thái: '+r.status;
+  if(r.status!=='running'){clearInterval(timer);busy(false);loadFiles();loadPlan();}
+ },1500);
+}
+async function stop(){if(job)await api(`/api/jobs/${job}/cancel`,{method:'POST'})}
+document.querySelectorAll('section>h2').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('collapsed'));
+function applyTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t=='dark'?'☀️':'🌙'}
+function toggleTheme(){const t=document.documentElement.dataset.theme=='dark'?'light':'dark';localStorage.setItem('theme',t);applyTheme(t)}
+applyTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+init();
+</script></body></html>

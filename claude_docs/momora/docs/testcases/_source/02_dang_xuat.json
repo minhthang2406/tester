@@ -1,0 +1,362 @@
+{
+ "file": "02_dang_xuat",
+ "ma": "DX",
+ "module": "Đăng nhập & Trang chủ",
+ "chuc_nang": "Đăng xuất",
+ "nguon": [
+  "docs/web_momora_dang_nhap_v1.2.docx mục 1.2",
+  "pdr/srs_dang_nhap_trang_chu.md",
+  "docs/ma_tran_phan_quyen.xlsx (chức năng mặc định)",
+  "docs/figma/dang_nhap/homepage1.png"
+ ],
+ "tom_tat": "Nhân viên đã đăng nhập click icon Đăng xuất trên Sidebar ở bất kỳ màn hình nào; hệ thống kết thúc phiên và chuyển về màn hình Đăng nhập. Đăng xuất là chức năng mặc định cho mọi vai trò.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là @momora.vn (theo dữ liệu mẫu trên Figma). Tài khoản Google ngoài tổ chức dùng @gmail.com.",
+  "Đăng xuất không có popup xác nhận (SRS chỉ mô tả click là kết thúc phiên).",
+  "Đăng xuất Web không đăng xuất tài khoản Google trên trình duyệt.",
+  "Icon Đăng xuất hiển thị ở cả 2 trạng thái Sidebar mở rộng / thu gọn.",
+  "Đăng xuất khi đang sửa vai trò có thay đổi chưa lưu được coi là rời màn hình (hiện popup xác nhận thoát)."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-11 (bố cục Sidebar trên Figma)"
+ ],
+ "testcases": [
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra hiển thị icon Đăng xuất trên Sidebar khi Sidebar mở rộng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Tại Trang chủ, quan sát khu vực cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Icon Đăng xuất hiển thị ở cuối Sidebar, cạnh avatar, họ tên và email của người dùng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.2.3 (Footer - Icon Đăng xuất); Figma Homepage"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra hiển thị icon Đăng xuất khi Sidebar thu gọn",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Click nút thu gọn Sidebar",
+    "Quan sát khu vực cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Icon Đăng xuất vẫn hiển thị và click được khi Sidebar thu gọn"
+   ],
+   "ghi_chu": "Giả định: icon Đăng xuất luôn hiển thị ở cả 2 trạng thái Sidebar.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Yêu cầu chung - Sidebar 2 trạng thái"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra khả năng đăng xuất tại màn hình Trang chủ",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Tại Trang chủ, click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống kết thúc phiên đăng nhập",
+    "Chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.2.2 bước 2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra khả năng đăng xuất tại màn hình Danh sách nhân viên",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.2.2 bước 1 (màn hình bất kỳ)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn. Tồn tại ít nhất 1 tài khoản khách hàng (chính)",
+   "mo_ta": "Kiểm tra khả năng đăng xuất tại màn hình Chi tiết tài khoản khách hàng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn.",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên của 1 tài khoản chính",
+    "Click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.2.2 bước 1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra khả năng đăng xuất khi đang mở drawer Thêm tài khoản nhân viên",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên",
+    "Click nút \"Thêm tài khoản\"",
+    "Nhập Họ và tên \"Nguyễn Văn Kiểm Thử\"",
+    "Click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Chuyển về màn hình Đăng nhập",
+    "Tài khoản \"Nguyễn Văn Kiểm Thử\" không được tạo"
+   ],
+   "ghi_chu": "Giả định: drawer che Sidebar thì đóng drawer trước rồi đăng xuất; ghi nhận hành vi thực tế.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.2.2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra đăng xuất khi đang chỉnh sửa vai trò có thay đổi chưa lưu",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Click menu Quản lý vai trò",
+    "Mở Chi tiết 1 vai trò tùy chỉnh, click \"Chỉnh sửa\"",
+    "Sửa Mô tả vai trò",
+    "Click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị popup \"Dữ liệu chưa được lưu. Bạn có chắc chắn muốn thoát không?\"",
+    "Xác nhận thoát thì đăng xuất về màn hình Đăng nhập, thay đổi không được lưu"
+   ],
+   "ghi_chu": "Giả định: đăng xuất được coi là rời màn hình.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS Vai trò 4.1 (Ngoại lệ rời màn hình)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra đăng xuất không hiển thị popup xác nhận",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Tại Trang chủ, click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị popup xác nhận đăng xuất",
+    "Chuyển thẳng về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.2.2 bước 2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra khả năng đăng nhập lại sau khi đăng xuất",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Click icon \"Đăng xuất\" trên Sidebar",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, chuyển vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.2.1 điều kiện đầu ra"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn. Có thêm tài khoản CSKH nv.cskh01@momora.vn",
+   "mo_ta": "Kiểm tra khả năng đăng nhập bằng tài khoản khác sau khi đăng xuất",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn.",
+    "Click icon \"Đăng xuất\" trên Sidebar",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn \"Sử dụng tài khoản khác\" và chọn nv.cskh01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công bằng nv.cskh01@momora.vn",
+    "Lời chào Trang chủ hiển thị họ tên của nv.cskh01@momora.vn",
+    "Sidebar hiển thị menu theo vai trò CSKH"
+   ],
+   "ghi_chu": "Giả định: đăng xuất Web không đăng xuất tài khoản Google trên trình duyệt.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra double click icon Đăng xuất",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Tại Trang chủ, double click nhanh icon \"Đăng xuất\""
+   ],
+   "ket_qua": [
+    "Chuyển về màn hình Đăng nhập",
+    "Không hiển thị lỗi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Checklist hướng dẫn mục 3"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra đăng xuất khi mất kết nối mạng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Ngắt mạng (DevTools > Network > Offline)",
+    "Click icon \"Đăng xuất\" trên Sidebar",
+    "Bật lại mạng, truy cập URL Trang chủ"
+   ],
+   "ket_qua": [
+    "Sau khi có mạng lại, truy cập URL nội bộ vẫn yêu cầu đăng nhập (phiên đã kết thúc) hoặc hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\" và phiên còn nguyên",
+    "Không có trạng thái nửa vời: giao diện không ở màn Đăng nhập trong khi phiên vẫn còn hiệu lực"
+   ],
+   "ghi_chu": "SRS chưa mô tả; ghi nhận hành vi thực tế và báo BA.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Yêu cầu chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng nv.cskh01@momora.vn (CSKH)",
+   "mo_ta": "Kiểm tra khả năng đăng xuất với CSKH",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.cskh01@momora.vn",
+    "Tại Trang chủ, click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Icon Đăng xuất hiển thị trên Sidebar",
+    "Click icon thì chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận - Chức năng mặc định #5 (Đăng xuất)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng nv.itvh01@momora.vn (IT vận hành)",
+   "mo_ta": "Kiểm tra khả năng đăng xuất với IT vận hành",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.itvh01@momora.vn",
+    "Tại Trang chủ, click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Icon Đăng xuất hiển thị trên Sidebar",
+    "Click icon thì chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận - Chức năng mặc định #5 (Đăng xuất)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng nv.vaitro01@momora.vn (vai trò nhân viên tùy chỉnh)",
+   "mo_ta": "Kiểm tra khả năng đăng xuất với vai trò nhân viên tùy chỉnh",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.vaitro01@momora.vn",
+    "Tại Trang chủ, click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Icon Đăng xuất hiển thị trên Sidebar",
+    "Click icon thì chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận - Chức năng mặc định #5 (Đăng xuất)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng nv.moi03@momora.vn (tài khoản tự tạo chưa có vai trò)",
+   "mo_ta": "Kiểm tra khả năng đăng xuất với tài khoản tự tạo chưa có vai trò",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.moi03@momora.vn",
+    "Tại Trang chủ, click icon \"Đăng xuất\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Icon Đăng xuất hiển thị trên Sidebar",
+    "Click icon thì chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận - Chức năng mặc định #5 (Đăng xuất)"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra click nút Back trình duyệt sau khi đăng xuất",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng",
+    "Click icon \"Đăng xuất\" trên Sidebar",
+    "Click nút Back của trình duyệt"
+   ],
+   "ket_qua": [
+    "Không hiển thị lại dữ liệu Danh sách khách hàng",
+    "Hệ thống giữ/chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.2.1 (kết thúc phiên)"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra truy cập trực tiếp URL nội bộ sau khi đăng xuất",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Copy URL màn hình Danh sách nhân viên",
+    "Click icon \"Đăng xuất\" trên Sidebar",
+    "Dán URL vừa copy vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Chuyển về màn hình Đăng nhập",
+    "Không hiển thị dữ liệu nhân viên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.2.1"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn",
+   "mo_ta": "Kiểm tra tải lại trang (F5) sau khi đăng xuất",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Click icon \"Đăng xuất\" trên Sidebar",
+    "Nhấn F5"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn hình Đăng nhập, không tự đăng nhập lại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.2.1"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin nv.superadmin01@momora.vn, mở 2 tab: tab A Trang chủ, tab B Danh sách nhân viên",
+   "mo_ta": "Kiểm tra đăng xuất ở một tab thì tab còn lại không thao tác được",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.superadmin01@momora.vn",
+    "Tại tab A, click icon \"Đăng xuất\" trên Sidebar",
+    "Chuyển sang tab B, click menu Quản lý vai trò"
+   ],
+   "ket_qua": [
+    "Tab B chuyển về màn hình Đăng nhập",
+    "Không hiển thị Danh sách vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.2.1"
+  }
+ ]
+}

@@ -1,0 +1,2375 @@
+{
+ "file": "13_chinh_sua_tk_khach_hang",
+ "ma": "KH_SUA",
+ "module": "Quản lý tài khoản khách hàng",
+ "chuc_nang": "Chỉnh sửa tài khoản khách hàng",
+ "nguon": [
+  "docs/web_momora_quan_ly_tk.docx mục 2.4",
+  "docs/ma_tran_phan_quyen.xlsx quyền #8",
+  "pdr/srs_tai_khoan_khach_hang.md mục 4",
+  "Figma 413-51205 (Chỉnh sửa TK người thân)"
+ ],
+ "tom_tat": "Người dùng có quyền chỉnh sửa Họ và tên, Email và liên kết giữa TK chính - TK phụ (kèm Mối quan hệ) của tài khoản khách hàng; SĐT và Vai trò không sửa được. TK chính tối đa 5 TK phụ, TK phụ tối đa 3 TK chính và bắt buộc có ít nhất 1; chuyển liên kết thì TK phụ nhận Mã gia đình và quyền camera của TK chính mới.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là momora.vn (theo dữ liệu mẫu Figma).",
+  "Quy tắc gợi ý ô tìm kiếm liên kết (gợi ý sau ≥2 ký tự, tối đa 10 kết quả) áp dụng giống chức năng Thêm TK phụ.",
+  "Validate Họ và tên/Email giống chức năng Thêm TK phụ (SRS 2.4.2 bước 3).",
+  "Thêm liên kết qua popup \"thêm liên kết\" giữ nguyên liên kết cũ; chuyển liên kết = thêm TK chính mới + gỡ TK chính cũ.",
+  "Khi 2 người cùng sửa, lần lưu sau ghi đè lần lưu trước.",
+  "Bộ dữ liệu test: TK chính A/B/C/D/E/K, TK phụ P1/P2/P3/P5/Q như mô tả trong tiền điều kiện, toàn bộ là dữ liệu giả."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-05",
+  "Q-14",
+  "Q-19",
+  "Q-24"
+ ],
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra khả năng mở drawer Chỉnh sửa TK chính từ menu Tác vụ tại Danh sách khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Hiển thị drawer \"Chỉnh sửa tài khoản\" của TK chính A ở bên phải màn hình",
+    "Danh sách khách hàng phía sau bị làm mờ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #1; SRS QLTK 2.1.2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra khả năng mở drawer Chỉnh sửa TK phụ từ icon Chỉnh sửa trên dòng TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1"
+   ],
+   "ket_qua": [
+    "Hiển thị drawer \"Chỉnh sửa tài khoản\" của TK phụ P1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1; SRS QLTK 2.1.4 bảng TK phụ #7; Figma 413-51205"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra khả năng mở drawer Chỉnh sửa từ nút \"Chỉnh sửa\" ở header màn Chi tiết TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên TK chính A để mở màn Chi tiết tài khoản",
+    "Click nút \"Chỉnh sửa\" ở header"
+   ],
+   "ket_qua": [
+    "Hiển thị drawer \"Chỉnh sửa tài khoản\" của TK chính A trên nền màn Chi tiết tài khoản"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1; SRS QLTK 2.2.4 Header #4"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra khả năng mở drawer Chỉnh sửa từ nút \"Chỉnh sửa\" ở khối Thông tin tài khoản trong màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Xem chi tiết tại dòng TK chính A",
+    "Click nút \"Chỉnh sửa\" tại khối Thông tin tài khoản"
+   ],
+   "ket_qua": [
+    "Hiển thị drawer \"Chỉnh sửa tài khoản\" của TK chính A"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin tài khoản #1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra khả năng mở drawer Chỉnh sửa cho TK chính đang ở trạng thái Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Menu Tác vụ của TK Đã khóa có mục \"Chỉnh sửa\"",
+    "Hiển thị drawer \"Chỉnh sửa tài khoản\" của TK chính K với dữ liệu hiện tại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.2 (Đã khóa: Chỉnh sửa, Mở khóa, Xóa)"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra khả năng đóng drawer bằng nút \"Hủy\" khi đã thay đổi dữ liệu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Kiểm Thử Sửa\"",
+    "Click nút \"Hủy\""
+   ],
+   "ket_qua": [
+    "Drawer đóng",
+    "Dòng TK chính A trong danh sách vẫn hiển thị Họ và tên \"Trần Thị Kiểm Thử\"",
+    "Mở lại drawer Chỉnh sửa của A: Họ và tên vẫn là \"Trần Thị Kiểm Thử\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #7"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra khả năng đóng drawer bằng icon X khi đã thay đổi dữ liệu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Email thành \"me.a.moi@test.vn\"",
+    "Click icon X ở góc trên drawer"
+   ],
+   "ket_qua": [
+    "Drawer đóng",
+    "Email của TK chính A không thay đổi (vẫn là \"me.a@test.vn\" tại màn Chi tiết)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #7"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra tiêu đề drawer Chỉnh sửa TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Tiêu đề drawer hiển thị \"Chỉnh sửa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra dòng phụ đề của drawer Chỉnh sửa TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Dòng phụ đề hiển thị \"Áp dụng cho tài khoản Trần Thị Kiểm Thử (0901000001)\""
+   ],
+   "ghi_chu": "SRS không thống nhất: mục 2.4.2 ghi \"([SĐT])\", mục 2.4.4 ghi \"([Tên đăng nhập]) – Mã gia đình\", Figma ghi \"(ID: …)\". Đang viết theo 2.4.2 - cần BA xác nhận.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.2 #1; SRS QLTK 2.4.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra tag Mã gia đình trên drawer Chỉnh sửa TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Hiển thị tag Mã gia đình \"FAM-TEST-01\" cạnh dòng phụ đề"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.2 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Vai trò hệ thống của TK chính hiển thị đúng giá trị và ở trạng thái chỉ đọc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Trường Vai trò hệ thống hiển thị \"Khách hàng (chính)\"",
+    "Trường ở trạng thái disable (nền xám), có dấu * bắt buộc"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #5; SRS QLTK 2.4.1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên hiển thị giá trị hiện tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Trường Họ và tên (có dấu * bắt buộc) hiển thị \"Trần Thị Kiểm Thử\"",
+    "Trường cho phép chỉnh sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Số điện thoại hiển thị giá trị hiện tại ở trạng thái chỉ đọc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Trường Số điện thoại hiển thị \"0901000001\"",
+    "Trường ở trạng thái disable (nền xám)"
+   ],
+   "ghi_chu": "Figma màn Chi tiết hiển thị SĐT dạng \"+84…\" - chờ xác nhận Q-24 về định dạng hiển thị.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Email hiển thị giá trị hiện tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Trường Email hiển thị \"me.a@test.vn\"",
+    "Trường cho phép chỉnh sửa, không có dấu * bắt buộc"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra khối \"Tài khoản phụ được liên kết\" hiển thị danh sách TK phụ hiện tại của TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Khối \"Tài khoản phụ được liên kết\" hiển thị 2 dòng: \"Nguyễn Văn Bố Test\" và \"Lê Thị Ngoại Test\"",
+    "Mỗi dòng gồm Avatar, Họ và tên, SĐT, Mối quan hệ (lần lượt 0902000001 - Bố; 0902000002 - Bà ngoại)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2; SRS QLTK 2.4.4 #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra icon gỡ liên kết trên mỗi dòng TK phụ trong khối liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Mỗi dòng TK phụ có icon gỡ liên kết ở cột Tác vụ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ",
+   "mo_ta": "Kiểm tra khối liên kết của TK chính chưa có TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính B, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Khối \"Tài khoản phụ được liên kết\" không có dòng TK phụ nào",
+    "Ô tìm kiếm TK người thân ở trạng thái enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #6 (TK chính không bắt buộc có TK liên kết)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trạng thái ban đầu của nút \"Lưu\" khi chưa thay đổi dữ liệu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" ở trạng thái disable",
+    "Nút \"Hủy\" ở trạng thái enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #8"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra tiêu đề drawer Chỉnh sửa TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2"
+   ],
+   "ket_qua": [
+    "Tiêu đề drawer hiển thị \"Chỉnh sửa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: Figma ghi tiêu đề \"Chỉnh sửa tài khoản người thân\".",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #1; Figma 413-51205"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Vai trò hệ thống của TK phụ hiển thị đúng giá trị và ở trạng thái chỉ đọc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2"
+   ],
+   "ket_qua": [
+    "Trường Vai trò hệ thống hiển thị \"Khách hàng (người thân)\"",
+    "Trường ở trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #5; Figma 413-51205"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra danh sách TK chính đang liên kết trong trường \"Liên kết với tài khoản chính\" của TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2"
+   ],
+   "ket_qua": [
+    "Bảng liên kết hiển thị 2 dòng TK chính A và B",
+    "Mỗi dòng gồm Avatar, Họ và tên, SĐT, Mã gia đình, Mối quan hệ, icon gỡ",
+    "Mối quan hệ hiển thị đúng theo từng TK chính: A - Bà nội, B - Bà ngoại"
+   ],
+   "ghi_chu": "Figma hiển thị ID + Phòng dưới tên TK chính thay vì SĐT - chờ xác nhận Q-24.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2 (TK phụ); SRS QLTK 2.4.4 #6; Figma 413-51205"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra danh sách giá trị của dropdown Mối quan hệ trên dòng TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2",
+    "Click dropdown Mối quan hệ tại dòng TK chính A"
+   ],
+   "ket_qua": [
+    "Dropdown hiển thị đủ 5 giá trị: Bố, Bà ngoại, Ông ngoại, Bà nội, Ông nội",
+    "Không có giá trị nào khác"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.4 bảng TK phụ #5; Figma 413-51205"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra placeholder ô tìm kiếm tài khoản chính trong drawer TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2"
+   ],
+   "ket_qua": [
+    "Ô tìm kiếm hiển thị placeholder \"Tìm tên khách hàng, SĐT hoặc mã gia đình\""
+   ],
+   "ghi_chu": "Figma ghi \"Tìm kiếm tên khách hàng, SĐT hoặc mã gia đình\" - chờ xác nhận Q-24.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #6; Figma 413-51205"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra dòng gợi ý giới hạn liên kết dưới ô tìm kiếm tài khoản chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2"
+   ],
+   "ket_qua": [
+    "Dưới ô tìm kiếm hiển thị dòng gợi ý \"Liên kết tối đa đến 3 tài khoản chính\""
+   ],
+   "ghi_chu": "Nội dung lấy từ Figma, SRS không mô tả.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma 413-51205"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra bỏ trống trường Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập giá trị rỗng",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline chữ đỏ dưới trường Họ và tên: \"Họ và tên không được để trống.\"",
+    "Drawer không đóng, dữ liệu không được lưu"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu disable khi có trường bắt buộc trống thì kết quả là nút Lưu disable, không hiển thị lỗi.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên chỉ chứa khoảng trắng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập \"     \" (5 khoảng trắng)",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống loại bỏ khoảng trắng và coi là rỗng",
+    "Hiển thị lỗi inline: \"Họ và tên không được để trống.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên với độ dài 1 ký tự (biên dưới)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập \"A\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Lưu thành công, hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Danh sách hiển thị Họ và tên \"A\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên với độ dài 99 ký tự",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập chuỗi 99 ký tự chữ cái (vd \"Nguyễn\" lặp lại, có khoảng trắng)",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Lưu thành công, hiển thị toast \"Cập nhật tài khoản thành công.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên với độ dài 100 ký tự (biên trên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập chuỗi đúng 100 ký tự chữ cái và khoảng trắng",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Lưu thành công, hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Họ và tên lưu đủ 100 ký tự, không bị cắt"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên với độ dài 101 ký tự (vượt biên trên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập chuỗi 101 ký tự chữ cái và khoảng trắng",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Họ và tên không được vượt quá 100 ký tự.\"",
+    "Dữ liệu không được lưu"
+   ],
+   "ghi_chu": "Nếu ô nhập chặn không cho gõ quá 100 ký tự thì kết quả là ô chỉ nhận 100 ký tự - cần xác nhận cách xử lý.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên hợp lệ có dấu tiếng Việt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập \"Trần Thị Ánh Nguyệt\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Lưu thành công, danh sách và màn Chi tiết hiển thị đúng \"Trần Thị Ánh Nguyệt\" (đủ dấu)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên chứa chữ số",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập \"Trần Thị 123\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Họ và tên, dữ liệu không được lưu"
+   ],
+   "ghi_chu": "SRS quy định chỉ gồm chữ cái (có dấu) và khoảng trắng nhưng chưa có nội dung lỗi - chờ xác nhận Q-19.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên chứa ký tự đặc biệt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập \"Trần Thị @#$%\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Họ và tên, dữ liệu không được lưu"
+   ],
+   "ghi_chu": "Chưa có nội dung lỗi - chờ xác nhận Q-19.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra trường Họ và tên chứa emoji",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập \"Trần Thị 😀\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Họ và tên, dữ liệu không được lưu"
+   ],
+   "ghi_chu": "Chưa có nội dung lỗi - chờ xác nhận Q-19.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra hệ thống loại bỏ khoảng trắng đầu và cuối Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Họ và tên và nhập \"   Trần Thị Kiểm Thử Mới   \"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Lưu thành công",
+    "Họ và tên được lưu là \"Trần Thị Kiểm Thử Mới\" (không còn khoảng trắng đầu/cuối) tại danh sách và màn Chi tiết"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #2; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra lỗi inline Họ và tên tự xóa khi người dùng sửa giá trị trường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa trống trường Họ và tên",
+    "Click nút \"Lưu\"",
+    "Nhập lại \"Trần Thị Kiểm Thử\" vào trường Họ và tên"
+   ],
+   "ket_qua": [
+    "Sau bước 6: hiển thị lỗi \"Họ và tên không được để trống.\"",
+    "Sau bước 7: lỗi inline biến mất ngay khi nhập"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố)",
+   "mo_ta": "Kiểm tra chỉnh sửa Họ và tên của TK phụ với dữ liệu hợp lệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Sửa Họ và tên thành \"Nguyễn Văn Bố Sửa\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Drawer đóng, danh sách tải lại",
+    "Dòng TK phụ P1 dưới TK chính A hiển thị \"Nguyễn Văn Bố Sửa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2; SRS QLTK 2.4.2 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra cập nhật Email hợp lệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Email và nhập \"me.a.moi@test.vn\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Màn Chi tiết TK chính A hiển thị Email \"me.a.moi@test.vn\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra xóa trống Email (trường không bắt buộc)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Email và nhập giá trị rỗng",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Lưu thành công, hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Màn Chi tiết TK chính A hiển thị Email trống"
+   ],
+   "ghi_chu": "SRS không quy định cách hiển thị Email trống ở màn Chi tiết (\"-\" hay để trống).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra Email thiếu ký tự @",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Email và nhập \"me.a.test.vn\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Email không hợp lệ.\"",
+    "Dữ liệu không được lưu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra Email thiếu phần tên miền",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Email và nhập \"me.a@\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Email không hợp lệ.\"",
+    "Dữ liệu không được lưu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra Email thiếu phần tên trước @",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Email và nhập \"@test.vn\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Email không hợp lệ.\"",
+    "Dữ liệu không được lưu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra Email chứa khoảng trắng ở giữa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Email và nhập \"me a@test.vn\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Email không hợp lệ.\"",
+    "Dữ liệu không được lưu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra Email chứa 2 ký tự @",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Email và nhập \"me@a@test.vn\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Email không hợp lệ.\"",
+    "Dữ liệu không được lưu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra hệ thống loại bỏ khoảng trắng đầu và cuối Email",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Xóa nội dung trường Email và nhập \"   me.a.trim@test.vn   \"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Lưu thành công, không báo lỗi định dạng",
+    "Email được lưu là \"me.a.trim@test.vn\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra lỗi inline Email tự xóa khi người dùng sửa giá trị trường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập Email \"me.a.test.vn\"",
+    "Click nút \"Lưu\"",
+    "Sửa Email thành \"me.a@test.vn\""
+   ],
+   "ket_qua": [
+    "Sau bước 6: hiển thị lỗi \"Email không hợp lệ.\"",
+    "Sau bước 7: lỗi inline biến mất"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra không cho phép chỉnh sửa Số điện thoại của TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Click vào trường Số điện thoại",
+    "Thử nhập \"0909999999\""
+   ],
+   "ket_qua": [
+    "Không đặt được con trỏ / không nhập được ký tự vào trường Số điện thoại",
+    "Trường vẫn hiển thị \"0901000001\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1 Điều kiện đặc biệt; SRS QLTK 2.4.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố)",
+   "mo_ta": "Kiểm tra không cho phép chỉnh sửa Số điện thoại của TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Click vào trường Số điện thoại",
+    "Thử nhập \"0909999998\""
+   ],
+   "ket_qua": [
+    "Không nhập được ký tự vào trường Số điện thoại",
+    "Trường vẫn hiển thị \"0902000001\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1 Điều kiện đặc biệt; SRS QLTK 2.4.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Vai trò hệ thống",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra không cho phép đổi Vai trò hệ thống từ TK chính sang TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Click vào dropdown Vai trò hệ thống"
+   ],
+   "ket_qua": [
+    "Dropdown không mở danh sách giá trị",
+    "Vai trò vẫn là \"Khách hàng (chính)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1 Điều kiện đặc biệt; SRS QLTK 2.4.4 #5"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra cập nhật Họ và tên TK chính thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Kiểm Thử Sửa\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\" ở góc trên bên phải",
+    "Drawer đóng",
+    "Danh sách khách hàng tải lại, dòng TK chính A hiển thị \"Trần Thị Kiểm Thử Sửa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra cập nhật thành công khi mở drawer từ màn Chi tiết thì tải lại màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên TK chính A",
+    "Click nút \"Chỉnh sửa\" ở header",
+    "Sửa Họ và tên thành \"Trần Thị Chi Tiết\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Drawer đóng, người dùng vẫn ở màn Chi tiết tài khoản",
+    "Header và khối Thông tin tài khoản hiển thị \"Trần Thị Chi Tiết\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #4 (tải lại màn hình đang mở)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra nút \"Lưu\" chuyển sang enable khi có ít nhất 1 thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Kiểm Thử 2\" (thêm ký tự)"
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" chuyển từ disable sang enable"
+   ],
+   "ghi_chu": "Ký tự số dùng để tạo thay đổi; nếu hệ thống validate ngay khi nhập thì dùng \"Trần Thị Kiểm Thửa\".",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra nút \"Lưu\" khi người dùng sửa rồi khôi phục đúng giá trị ban đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Kiểm Thửa\"",
+    "Sửa lại Họ và tên về \"Trần Thị Kiểm Thử\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" trở về trạng thái disable"
+   ],
+   "ghi_chu": "Giả định: \"có thay đổi\" được so với dữ liệu ban đầu - cần BA xác nhận.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra toast thành công tự đóng sau 3 giây",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Kiểm Thửa\"",
+    "Click nút \"Lưu\"",
+    "Quan sát toast trong 5 giây"
+   ],
+   "ket_qua": [
+    "Toast \"Cập nhật tài khoản thành công.\" hiển thị ở góc trên bên phải",
+    "Toast tự đóng sau khoảng 3 giây"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra gợi ý tìm TK người thân khi nhập 1 ký tự",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"Đ\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Không hiển thị danh sách gợi ý"
+   ],
+   "ghi_chu": "Giả định quy tắc gợi ý (≥2 ký tự, tối đa 10 kết quả) giống trường Liên kết ở chức năng Thêm.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2; SRS QLTK 2.3.4 #6 (gợi ý sau tối thiểu 2 ký tự)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra gợi ý tìm TK người thân khi nhập 2 ký tự",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"Đặ\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Hiển thị danh sách gợi ý chứa TK phụ \"Đặng Văn Ông Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2; SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra tìm TK người thân theo Số điện thoại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"0902000005\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Danh sách gợi ý hiển thị TK phụ \"Đặng Văn Ông Test\" - 0902000005"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra tìm TK người thân không phân biệt hoa thường và dấu tiếng Việt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"dang van ong\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Danh sách gợi ý hiển thị TK phụ \"Đặng Văn Ông Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Ô tìm kiếm"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05); tồn tại TK phụ Q \"Đặng Văn Khóa\" - SĐT 0902000019 - Đã khóa",
+   "mo_ta": "Kiểm tra gợi ý tìm TK người thân không chứa TK đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"Đặng Văn\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Danh sách gợi ý có \"Đặng Văn Ông Test\"",
+    "Danh sách gợi ý không có \"Đặng Văn Khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.4 #6 (chỉ hiển thị TK Hoạt động)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05); tồn tại 12 TK phụ Hoạt động có Họ và tên chứa \"Gợi Ý Test\"",
+   "mo_ta": "Kiểm tra số lượng kết quả gợi ý tối đa khi tìm TK người thân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"Gợi Ý Test\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Danh sách gợi ý hiển thị tối đa 10 kết quả"
+   ],
+   "ghi_chu": "Giả định áp dụng quy tắc tối đa 10 kết quả của chức năng Thêm.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra tìm TK người thân không có kết quả",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"Không Tồn Tại XYZ\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Hiển thị \"Không tìm thấy kết quả.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Ô tìm kiếm"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra popup xác nhận khi chọn TK người thân đang liên kết TK chính khác",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"0902000005\" vào ô tìm kiếm TK người thân",
+    "Chọn \"Đặng Văn Ông Test\" trong danh sách gợi ý"
+   ],
+   "ket_qua": [
+    "Hiển thị popup xác nhận với nội dung: \"Tài khoản Đặng Văn Ông Test đang liên kết với tài khoản chính Bùi Thị Mẹ E. Bạn có muốn thêm liên kết với tài khoản hiện tại không?\"",
+    "Popup có 2 nút \"Đồng ý\" và \"Hủy\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra chọn \"Đồng ý\" trên popup xác nhận thêm liên kết TK người thân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Tìm và chọn \"Đặng Văn Ông Test\"",
+    "Click \"Đồng ý\" trên popup xác nhận"
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "Khối \"Tài khoản phụ được liên kết\" có thêm dòng \"Đặng Văn Ông Test\" - 0902000005",
+    "Dòng mới có dropdown Mối quan hệ chưa chọn giá trị",
+    "Nút \"Lưu\" enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra chọn \"Hủy\" trên popup xác nhận thêm liên kết TK người thân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Tìm và chọn \"Đặng Văn Ông Test\"",
+    "Click \"Hủy\" trên popup xác nhận"
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "TK \"Đặng Văn Ông Test\" không được thêm vào khối liên kết (bỏ chọn)",
+    "Khối liên kết vẫn chỉ có 2 TK phụ ban đầu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra lưu thêm liên kết TK người thân cho TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Tìm và chọn \"Đặng Văn Ông Test\"",
+    "Click \"Đồng ý\"",
+    "Chọn Mối quan hệ \"Ông nội\" cho dòng vừa thêm",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Mở rộng TK chính A: có dòng TK phụ \"Đặng Văn Ông Test\" với Mối quan hệ \"Ông nội\"",
+    "Mở rộng TK chính E: vẫn còn dòng TK phụ \"Đặng Văn Ông Test\" (liên kết cũ được giữ)"
+   ],
+   "ghi_chu": "Viết theo nội dung popup \"thêm liên kết\" (giữ liên kết cũ). Mã gia đình/quyền camera của TK phụ khi có nhiều TK chính chưa được mô tả - xem câu hỏi mới về R7.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2; SRS QLTK 2.4.2 #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK phụ P5: \"Đặng Văn Ông Test\" - SĐT 0902000005 - Hoạt động - đang liên kết TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05)",
+   "mo_ta": "Kiểm tra lưu khi TK người thân vừa thêm chưa chọn Mối quan hệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Tìm và chọn \"Đặng Văn Ông Test\"",
+    "Click \"Đồng ý\"",
+    "Không chọn Mối quan hệ",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline tại dòng TK phụ vừa thêm yêu cầu chọn Mối quan hệ",
+    "Dữ liệu không được lưu"
+   ],
+   "ghi_chu": "SRS chưa quy định Mối quan hệ bắt buộc và nội dung lỗi - chờ xác nhận Q-19.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra cập nhật Mối quan hệ của TK phụ đang liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Tại dòng \"Nguyễn Văn Bố Test\", đổi Mối quan hệ từ \"Bố\" sang \"Ông nội\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Mở rộng TK chính A: dòng \"Nguyễn Văn Bố Test\" hiển thị Mối quan hệ \"Ông nội\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra click icon gỡ TK phụ trong drawer TK chính trước khi lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Click icon gỡ tại dòng \"Lê Thị Ngoại Test\""
+   ],
+   "ket_qua": [
+    "Dòng \"Lê Thị Ngoại Test\" bị bỏ khỏi khối liên kết trong drawer",
+    "Nút \"Lưu\" enable",
+    "Dữ liệu chưa được lưu (danh sách phía sau không đổi)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra gỡ TK phụ rồi nhấn Hủy thì liên kết không thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Click icon gỡ tại dòng \"Lê Thị Ngoại Test\"",
+    "Click nút \"Hủy\"",
+    "Click icon mở rộng (+) tại TK chính A"
+   ],
+   "ket_qua": [
+    "TK chính A vẫn hiển thị 2 TK phụ, có \"Lê Thị Ngoại Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A liên kết 2 TK phụ, trong đó TK phụ P2 \"Trịnh Thị Hai Mẹ\" còn liên kết thêm TK chính B",
+   "mo_ta": "Kiểm tra lưu sau khi gỡ TK phụ đang liên kết nhiều TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Click icon gỡ tại dòng \"Trịnh Thị Hai Mẹ\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Mở rộng TK chính A: không còn dòng \"Trịnh Thị Hai Mẹ\"",
+    "Mở rộng TK chính B: vẫn còn dòng \"Trịnh Thị Hai Mẹ\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính C: \"Đỗ Thị Đủ Năm\" - SĐT 0901000003 - Mã gia đình FAM-TEST-03 - Hoạt động - đã liên kết đủ 5 TK phụ",
+   "mo_ta": "Kiểm tra ô tìm kiếm TK người thân bị disable khi TK chính đã đủ 5 TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính C, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Khối liên kết hiển thị 5 TK phụ",
+    "Ô tìm kiếm TK người thân ở trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2; SRS QLTK 2.3.1 (tối đa 5)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính C: \"Đỗ Thị Đủ Năm\" - SĐT 0901000003 - Mã gia đình FAM-TEST-03 - Hoạt động - đã liên kết đủ 5 TK phụ",
+   "mo_ta": "Kiểm tra tooltip trên ô tìm kiếm khi TK chính đã đủ 5 TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính C, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Di chuột vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Hiển thị tooltip \"Tài khoản chính đã liên kết tối đa 5 tài khoản người thân.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính D: \"Vũ Thị Bốn Phụ\" - SĐT 0901000004 - Mã gia đình FAM-TEST-04 - Hoạt động - đang liên kết 4 TK phụ; tồn tại TK phụ P5 \"Đặng Văn Ông Test\" (0902000005, Hoạt động)",
+   "mo_ta": "Kiểm tra thêm TK phụ thứ 5 cho TK chính đang có 4 TK phụ (biên trên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính D, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Tìm và chọn \"Đặng Văn Ông Test\"",
+    "Click \"Đồng ý\" trên popup",
+    "Chọn Mối quan hệ \"Ông nội\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Sau bước 6: khối liên kết có 5 dòng, ô tìm kiếm chuyển sang disable",
+    "Sau bước 8: toast \"Cập nhật tài khoản thành công.\"",
+    "TK chính D hiển thị 5 TK phụ khi mở rộng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính C: \"Đỗ Thị Đủ Năm\" - SĐT 0901000003 - Mã gia đình FAM-TEST-03 - Hoạt động - đã liên kết đủ 5 TK phụ",
+   "mo_ta": "Kiểm tra ô tìm kiếm enable lại khi gỡ 1 TK phụ từ TK chính đủ 5",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính C, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Click icon gỡ tại 1 dòng TK phụ bất kỳ"
+   ],
+   "ket_qua": [
+    "Khối liên kết còn 4 dòng",
+    "Ô tìm kiếm TK người thân chuyển sang enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ; tồn tại TK phụ P3: \"Hoàng Văn Ba Mẹ\" - SĐT 0902000003 - Hoạt động - đã liên kết đủ 3 TK chính (A - Ông nội, B - Ông ngoại, E - Ông nội)",
+   "mo_ta": "Kiểm tra thêm TK người thân đã liên kết đủ 3 TK chính cho một TK chính khác",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính B, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"0902000003\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "TK phụ \"Hoàng Văn Ba Mẹ\" không thể được thêm (không hiển thị trong gợi ý hoặc báo lỗi \"Tài khoản phụ đã liên kết tối đa 3 tài khoản chính.\" khi chọn/Lưu)"
+   ],
+   "ghi_chu": "SRS chưa mô tả cách chặn khi thêm từ phía TK chính - cần BA xác nhận (câu hỏi mới).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.1 (TK phụ tối đa 3 TK chính)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra gỡ toàn bộ TK phụ khỏi TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Click icon gỡ tại cả 2 dòng TK phụ",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "TK chính A không còn icon mở rộng (+) trên danh sách",
+    "Màn Chi tiết TK chính A, khối Tài khoản liên kết hiển thị \"Chưa có tài khoản liên kết.\""
+   ],
+   "ghi_chu": "TK phụ chỉ liên kết với A sẽ không còn TK chính nào (trái R5) - chờ xác nhận Q-05.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.4 #6 (TK chính không bắt buộc có TK liên kết); SRS QLTK 2.2.4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); tồn tại TK chính khác có Họ và tên \"Trần Thị Mẹ Khác\" (Hoạt động)",
+   "mo_ta": "Kiểm tra ô tìm TK người thân của TK chính không trả về TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"Trần Thị Mẹ Khác\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Không hiển thị TK chính \"Trần Thị Mẹ Khác\" trong gợi ý"
+   ],
+   "ghi_chu": "Giả định: ô tìm của TK chính chỉ trả về TK người thân.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ",
+   "mo_ta": "Kiểm tra tìm TK chính theo Họ và tên trong drawer TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Nhập \"Phạm Thị\" vào ô tìm kiếm tài khoản chính"
+   ],
+   "ket_qua": [
+    "Danh sách gợi ý hiển thị \"Phạm Thị Mẹ Hai\"",
+    "Mỗi dòng gợi ý gồm Họ và tên và SĐT"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6; 2.4.2 #2 TK phụ"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ",
+   "mo_ta": "Kiểm tra tìm TK chính theo Số điện thoại trong drawer TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Nhập \"0901000002\" vào ô tìm kiếm tài khoản chính"
+   ],
+   "ket_qua": [
+    "Danh sách gợi ý hiển thị \"Phạm Thị Mẹ Hai\" - 0901000002"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ",
+   "mo_ta": "Kiểm tra tìm TK chính theo Mã gia đình trong drawer TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Nhập \"FAM-TEST-02\" vào ô tìm kiếm tài khoản chính"
+   ],
+   "ket_qua": [
+    "Danh sách gợi ý hiển thị \"Phạm Thị Mẹ Hai\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ; tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra gợi ý tìm TK chính không chứa TK chính Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Nhập \"Lý Thị\" vào ô tìm kiếm tài khoản chính"
+   ],
+   "ket_qua": [
+    "Không hiển thị \"Lý Thị Đã Khóa\" trong danh sách gợi ý"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.4 #6; SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ",
+   "mo_ta": "Kiểm tra popup xác nhận khi TK phụ thêm liên kết TK chính mới",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Tìm và chọn \"Phạm Thị Mẹ Hai\""
+   ],
+   "ket_qua": [
+    "Hiển thị popup với nội dung: \"Tài khoản Nguyễn Văn Bố Test đang liên kết với tài khoản chính Trần Thị Kiểm Thử. Bạn có muốn thêm liên kết với tài khoản hiện tại không?\"",
+    "Popup có nút \"Đồng ý\" và \"Hủy\""
+   ],
+   "ghi_chu": "Nội dung popup dùng chung cho 2 chiều; ở chiều TK phụ câu chữ có thể cần BA điều chỉnh.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2 (TK phụ)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ",
+   "mo_ta": "Kiểm tra chọn \"Hủy\" trên popup khi TK phụ thêm liên kết TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Tìm và chọn \"Phạm Thị Mẹ Hai\"",
+    "Click \"Hủy\""
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "Bảng liên kết vẫn chỉ có TK chính A"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ",
+   "mo_ta": "Kiểm tra lưu thêm liên kết TK chính mới cho TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Tìm và chọn \"Phạm Thị Mẹ Hai\"",
+    "Click \"Đồng ý\"",
+    "Chọn Mối quan hệ \"Bố\" tại dòng TK chính B",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Mở rộng TK chính B: có dòng TK phụ \"Nguyễn Văn Bố Test\" - Bố",
+    "Mở rộng TK chính A: vẫn có dòng \"Nguyễn Văn Bố Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2; SRS QLTK 2.4.2 #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra Mối quan hệ được lưu riêng theo từng TK chính của TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2",
+    "Đổi Mối quan hệ tại dòng TK chính A sang \"Ông nội\" (giữ B là \"Bà ngoại\")",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Mở rộng TK chính A: dòng \"Trịnh Thị Hai Mẹ\" hiển thị \"Ông nội\"",
+    "Mở rộng TK chính B: dòng \"Trịnh Thị Hai Mẹ\" vẫn hiển thị \"Bà ngoại\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2; Figma 413-51205"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P3: \"Hoàng Văn Ba Mẹ\" - SĐT 0902000003 - Hoạt động - đã liên kết đủ 3 TK chính (A - Ông nội, B - Ông ngoại, E - Ông nội)",
+   "mo_ta": "Kiểm tra ô tìm kiếm TK chính bị disable khi TK phụ đã đủ 3 TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P3"
+   ],
+   "ket_qua": [
+    "Bảng liên kết hiển thị 3 TK chính",
+    "Ô tìm kiếm tài khoản chính ở trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2 (TK phụ); Figma 413-51205"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P3: \"Hoàng Văn Ba Mẹ\" - SĐT 0902000003 - Hoạt động - đã liên kết đủ 3 TK chính (A - Ông nội, B - Ông ngoại, E - Ông nội)",
+   "mo_ta": "Kiểm tra tooltip ô tìm kiếm khi TK phụ đã đủ 3 TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P3",
+    "Di chuột vào ô tìm kiếm tài khoản chính"
+   ],
+   "ket_qua": [
+    "Hiển thị tooltip \"Tài khoản phụ đã liên kết tối đa 3 tài khoản chính.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại); tồn tại TK chính E \"Bùi Thị Mẹ E\" (FAM-TEST-05, Hoạt động)",
+   "mo_ta": "Kiểm tra thêm TK chính thứ 3 cho TK phụ đang có 2 TK chính (biên trên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2",
+    "Tìm và chọn \"Bùi Thị Mẹ E\"",
+    "Click \"Đồng ý\"",
+    "Chọn Mối quan hệ \"Bà nội\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Sau bước 6: bảng có 3 TK chính, ô tìm kiếm chuyển sang disable",
+    "Sau bước 8: toast \"Cập nhật tài khoản thành công.\"",
+    "TK phụ \"Trịnh Thị Hai Mẹ\" hiển thị dưới cả 3 TK chính A, B, E"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra gỡ 1 trong 2 TK chính của TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2",
+    "Click icon gỡ tại dòng TK chính B",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "Mở rộng TK chính B: không còn dòng \"Trịnh Thị Hai Mẹ\"",
+    "Mở rộng TK chính A: vẫn có dòng \"Trịnh Thị Hai Mẹ\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.4 #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố)",
+   "mo_ta": "Kiểm tra không cho phép lưu khi gỡ TK chính cuối cùng của TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Click icon gỡ tại dòng TK chính A (TK chính duy nhất)",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Liên kết: \"Vui lòng chọn tài khoản chính để liên kết.\"",
+    "Dữ liệu không được lưu, TK phụ P1 vẫn liên kết TK chính A"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.4 #6 (TK phụ bắt buộc có TK liên kết); SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại)",
+   "mo_ta": "Kiểm tra không thể chọn trùng TK chính đã có trong bảng liên kết của TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P2",
+    "Nhập \"0901000001\" (SĐT của TK chính A) vào ô tìm kiếm"
+   ],
+   "ket_qua": [
+    "TK chính A không hiển thị trong gợi ý hoặc không chọn được",
+    "Bảng liên kết không có 2 dòng TK chính A"
+   ],
+   "ghi_chu": "Giả định: hệ thống loại bỏ TK chính đã liên kết khỏi gợi ý.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính C: \"Đỗ Thị Đủ Năm\" - SĐT 0901000003 - Mã gia đình FAM-TEST-03 - Hoạt động - đã liên kết đủ 5 TK phụ",
+   "mo_ta": "Kiểm tra TK phụ thêm liên kết với TK chính đã đủ 5 TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Tìm và chọn \"Đỗ Thị Đủ Năm\"",
+    "Click \"Đồng ý\"",
+    "Chọn Mối quan hệ \"Bố\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Liên kết: \"Tài khoản chính đã liên kết tối đa 5 tài khoản người thân.\"",
+    "Dữ liệu không được lưu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.3 (kiểm tra như Thêm); SRS QLTK 2.3.2 #3"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ; TK chính A đang được gán camera \"Cam 01 - Baby Room\" (khung giờ 08:00-20:00, còn hiệu lực); TK chính B được gán camera \"Cam 02 - Baby Room\" (còn hiệu lực)",
+   "mo_ta": "Kiểm tra TK phụ chuyển liên kết sang TK chính mới nhận Mã gia đình của TK chính mới",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Tìm và chọn TK chính B, click \"Đồng ý\", chọn Mối quan hệ \"Bố\"",
+    "Click icon gỡ tại dòng TK chính A",
+    "Click nút \"Lưu\"",
+    "Tìm kiếm \"0902000001\" tại Danh sách khách hàng"
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "TK phụ \"Nguyễn Văn Bố Test\" hiển thị dưới TK chính B (FAM-TEST-02)",
+    "TK phụ không còn hiển thị dưới TK chính A",
+    "Mở lại drawer Chỉnh sửa TK phụ: tag Mã gia đình hiển thị \"FAM-TEST-02\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #4; SRS QLTK 2.4.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Đã thực hiện chuyển liên kết TK phụ P1 từ TK chính A sang B (TC trước); TK chính A đang được gán camera \"Cam 01 - Baby Room\" (khung giờ 08:00-20:00, còn hiệu lực); TK chính B được gán camera \"Cam 02 - Baby Room\" (còn hiệu lực); có App Momora",
+   "mo_ta": "Kiểm tra TK phụ nhận quyền xem camera của TK chính mới sau khi chuyển liên kết",
+   "buoc": [
+    "Đăng nhập App Momora bằng TK phụ P1 (0902000001)",
+    "Mở danh sách camera được xem"
+   ],
+   "ket_qua": [
+    "Hiển thị camera \"Cam 02 - Baby Room\" với khung giờ, thời hạn giống TK chính B"
+   ],
+   "ghi_chu": "Cần App Momora để kiểm tra; nếu chưa có App thì kiểm tra dữ liệu quyền qua API/DB.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #4 (R7)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Đã thực hiện chuyển liên kết TK phụ P1 từ TK chính A sang B; TK chính A đang được gán camera \"Cam 01 - Baby Room\" (khung giờ 08:00-20:00, còn hiệu lực); TK chính B được gán camera \"Cam 02 - Baby Room\" (còn hiệu lực); có App Momora",
+   "mo_ta": "Kiểm tra TK phụ mất quyền xem camera của TK chính cũ sau khi chuyển liên kết",
+   "buoc": [
+    "Đăng nhập App Momora bằng TK phụ P1",
+    "Mở danh sách camera được xem"
+   ],
+   "ket_qua": [
+    "Không còn camera \"Cam 01 - Baby Room\" của TK chính A trong danh sách"
+   ],
+   "ghi_chu": "Cần App Momora hoặc kiểm tra qua API/DB.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #4 (R7)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P1: \"Nguyễn Văn Bố Test\" - SĐT 0902000001 - Hoạt động - liên kết 1 TK chính là A (Bố); tồn tại TK chính B: \"Phạm Thị Mẹ Hai\" - SĐT 0901000002 - Mã gia đình FAM-TEST-02 - Hoạt động - chưa có TK phụ; TK chính A đang được gán camera \"Cam 01 - Baby Room\" (khung giờ 08:00-20:00, còn hiệu lực); TK chính B được gán camera \"Cam 02 - Baby Room\" (còn hiệu lực); có App Momora",
+   "mo_ta": "Kiểm tra quyền xem camera của TK phụ khi thêm liên kết TK chính thứ 2 (giữ liên kết cũ)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Thêm liên kết TK chính B (Đồng ý, chọn Mối quan hệ \"Bố\")",
+    "Click nút \"Lưu\"",
+    "Đăng nhập App Momora bằng TK phụ P1 và xem danh sách camera"
+   ],
+   "ket_qua": [
+    "TK phụ P1 xem được cả \"Cam 01 - Baby Room\" (của A) và \"Cam 02 - Baby Room\" (của B)"
+   ],
+   "ghi_chu": "SRS chỉ mô tả trường hợp chuyển liên kết; trường hợp TK phụ thuộc nhiều TK chính chưa rõ Mã gia đình và quyền camera - câu hỏi mới, cần BA xác nhận.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 #4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); TK chính A đang được gán camera \"Cam 01 - Baby Room\" (khung giờ 08:00-20:00, còn hiệu lực); TK chính B được gán camera \"Cam 02 - Baby Room\" (còn hiệu lực); có App Momora",
+   "mo_ta": "Kiểm tra TK người thân bị gỡ khỏi TK chính bị khóa và mất quyền xem camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Click icon gỡ tại dòng \"Lê Thị Ngoại Test\" (TK phụ chỉ liên kết A)",
+    "Click nút \"Lưu\"",
+    "Tìm \"0902000002\" tại Danh sách khách hàng",
+    "Đăng nhập App bằng TK 0902000002"
+   ],
+   "ket_qua": [
+    "TK \"Lê Thị Ngoại Test\" ở trạng thái Đã khóa",
+    "Không đăng nhập được App / không còn xem được \"Cam 01 - Baby Room\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-05: quy tắc khóa khi gỡ liên kết chỉ có trong ma trận, SRS không mô tả.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #8"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra khối Tài khoản liên kết ở màn Chi tiết TK chính cập nhật sau khi thêm TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Thêm liên kết TK phụ \"Đặng Văn Ông Test\" (Đồng ý, Mối quan hệ \"Ông nội\")",
+    "Click nút \"Lưu\"",
+    "Click Họ và tên TK chính A để mở màn Chi tiết"
+   ],
+   "ket_qua": [
+    "Khối Tài khoản liên kết hiển thị thêm dòng \"Đặng Văn Ông Test\" - 0902000005 - Ông nội"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Tài khoản liên kết"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); TK chính A đang được gán camera \"Cam 01 - Baby Room\" (khung giờ 08:00-20:00, còn hiệu lực); TK chính B được gán camera \"Cam 02 - Baby Room\" (còn hiệu lực)",
+   "mo_ta": "Kiểm tra cột Thông tin mẹ ở Trang chủ cập nhật sau khi đổi Họ và tên TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Kiểm Thử Mới\"",
+    "Click nút \"Lưu\"",
+    "Click logo/Trang chủ để về Trang chủ"
+   ],
+   "ket_qua": [
+    "Dòng camera \"Cam 01 - Baby Room\" ở Danh sách camera, cột Thông tin mẹ hiển thị \"Trần Thị Kiểm Thử Mới\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS Đăng nhập 2.4 Danh sách camera #3"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); TK chính A đang được gán camera \"Cam 01 - Baby Room\" (khung giờ 08:00-20:00, còn hiệu lực); TK chính B được gán camera \"Cam 02 - Baby Room\" (còn hiệu lực)",
+   "mo_ta": "Kiểm tra tooltip Tài khoản người thân ở Trang chủ cập nhật sau khi đổi Họ và tên TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A",
+    "Click icon Chỉnh sửa tại dòng TK phụ P1",
+    "Sửa Họ và tên thành \"Nguyễn Văn Bố Mới\"",
+    "Click nút \"Lưu\"",
+    "Về Trang chủ, di chuột vào cụm avatar Tài khoản người thân của camera \"Cam 01 - Baby Room\""
+   ],
+   "ket_qua": [
+    "Tooltip danh sách họ tên có \"Nguyễn Văn Bố Mới\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS Đăng nhập 2.4 Danh sách camera #5"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra ghi nhận Người cập nhật và Thời gian cập nhật sau khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Audit\"",
+    "Click nút \"Lưu\" lúc 10:15 (ghi lại giờ thực hiện)",
+    "Kiểm tra bản ghi TK chính A qua DB/API"
+   ],
+   "ket_qua": [
+    "Người cập nhật = sa.test01@momora.vn",
+    "Thời gian cập nhật = thời điểm lưu theo giờ server GMT+7, định dạng HH:mm - DD/MM/YYYY"
+   ],
+   "ghi_chu": "UI chưa hiển thị audit; kiểm tra qua DB/API.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Audit Log"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ Q \"Mai Văn Phụ Khóa\" (Đã khóa) liên kết TK chính B; có Super Admin thứ 2 (sa.test02@momora.vn) trên trình duyệt khác",
+   "mo_ta": "Kiểm tra lưu khi tài khoản đã bị người khác xóa trước đó",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Mở drawer Chỉnh sửa TK phụ Q",
+    "Sửa Họ và tên thành \"Mai Văn Phụ Sửa\"",
+    "Trên trình duyệt 2, sa.test02 xóa TK phụ Q",
+    "Trên trình duyệt 1, click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Tài khoản không còn tồn tại.\"",
+    "Danh sách khách hàng được tải lại, không còn TK phụ Q"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1 Các yêu cầu ngoại lệ"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); có Super Admin thứ 2 (sa.test02@momora.vn) trên trình duyệt khác",
+   "mo_ta": "Kiểm tra 2 người cùng chỉnh sửa 1 tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Trình duyệt 1: mở drawer Chỉnh sửa TK chính A",
+    "Trình duyệt 2: sa.test02 mở drawer Chỉnh sửa TK chính A, sửa Họ và tên thành \"Tên Người Hai\" và Lưu",
+    "Trình duyệt 1: sửa Họ và tên thành \"Tên Người Một\" và click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Trình duyệt 1 lưu thành công, toast \"Cập nhật tài khoản thành công.\"",
+    "Họ và tên TK chính A là \"Tên Người Một\" (lần lưu sau ghi đè)"
+   ],
+   "ghi_chu": "SRS không mô tả xử lý đồng thời; giả định lần lưu sau ghi đè - cần BA xác nhận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính D: \"Vũ Thị Bốn Phụ\" - SĐT 0901000004 - Mã gia đình FAM-TEST-04 - Hoạt động - đang liên kết 4 TK phụ; tồn tại 2 TK phụ Hoạt động X1 (0902000011) và X2 (0902000012); có Super Admin thứ 2 trên trình duyệt khác",
+   "mo_ta": "Kiểm tra vượt giới hạn 5 TK phụ khi 2 người cùng thêm liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Trình duyệt 1: mở drawer Chỉnh sửa TK chính D, thêm X1 (Đồng ý, chọn Mối quan hệ)",
+    "Trình duyệt 2: mở drawer Chỉnh sửa TK chính D, thêm X2 và Lưu thành công",
+    "Trình duyệt 1: click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Trình duyệt 1 hiển thị lỗi \"Tài khoản chính đã liên kết tối đa 5 tài khoản người thân.\"",
+    "TK chính D chỉ có 5 TK phụ (có X2, không có X1)"
+   ],
+   "ghi_chu": "Kiểm tra ràng buộc ở phía server.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.1 Điều kiện đặc biệt (tối đa 5)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P2: \"Trịnh Thị Hai Mẹ\" - SĐT 0902000004 - Hoạt động - đang liên kết 2 TK chính (A - Bà nội, B - Bà ngoại); tồn tại TK chính E và F Hoạt động; có Super Admin thứ 2 trên trình duyệt khác",
+   "mo_ta": "Kiểm tra vượt giới hạn 3 TK chính khi 2 người cùng thêm liên kết cho 1 TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Trình duyệt 1: mở drawer Chỉnh sửa TK phụ P2, thêm TK chính E",
+    "Trình duyệt 2: mở drawer Chỉnh sửa TK phụ P2, thêm TK chính F và Lưu thành công",
+    "Trình duyệt 1: click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Trình duyệt 1 không lưu được, hiển thị lỗi \"Tài khoản phụ đã liên kết tối đa 3 tài khoản chính.\"",
+    "TK phụ P2 chỉ liên kết 3 TK chính (A, B, F)"
+   ],
+   "ghi_chu": "SRS chỉ có câu này dạng tooltip; nội dung lỗi khi lưu cần BA xác nhận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.1 Điều kiện đặc biệt (tối đa 3)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra lưu khi mất kết nối mạng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Mất Mạng\"",
+    "Ngắt kết nối mạng (DevTools > Network > Offline)",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Drawer không đóng, giữ nguyên dữ liệu đang nhập",
+    "Bật lại mạng, tải lại danh sách: Họ và tên TK chính A không đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra click nút \"Lưu\" 2 lần liên tiếp",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Thêm liên kết TK phụ \"Đặng Văn Ông Test\" (Đồng ý, Mối quan hệ \"Ông nội\")",
+    "Double click nhanh nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Chỉ 1 lần cập nhật được thực hiện, hiển thị 1 toast \"Cập nhật tài khoản thành công.\"",
+    "TK chính A chỉ có 1 dòng \"Đặng Văn Ông Test\" (không bị liên kết trùng)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist mục 3 (thao tác lặp lại / F5 / Back)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra nhấn F5 khi drawer đang mở và có thay đổi chưa lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị F5\"",
+    "Nhấn F5"
+   ],
+   "ket_qua": [
+    "Trang tải lại, drawer đóng",
+    "Họ và tên TK chính A vẫn là \"Trần Thị Kiểm Thử\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist mục 3 (thao tác lặp lại / F5 / Back)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra nhấn Back trình duyệt khi drawer đang mở",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Sửa Họ và tên thành \"Trần Thị Back\"",
+    "Nhấn nút Back của trình duyệt"
+   ],
+   "ket_qua": [
+    "Drawer đóng hoặc trang quay lại màn trước đó",
+    "Dữ liệu chưa lưu không được ghi nhận"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist mục 3 (thao tác lặp lại / F5 / Back)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ P5 \"Đặng Văn Ông Test\" Hoạt động; tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); có Super Admin thứ 2 trên trình duyệt khác",
+   "mo_ta": "Kiểm tra lưu khi TK người thân vừa chọn bị người khác khóa trước khi lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Trình duyệt 1: mở drawer Chỉnh sửa TK chính A, thêm \"Đặng Văn Ông Test\" (Đồng ý, chọn Mối quan hệ)",
+    "Trình duyệt 2: khóa TK phụ \"Đặng Văn Ông Test\"",
+    "Trình duyệt 1: click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống không thêm liên kết với TK đã khóa và hiển thị thông báo lỗi",
+    "TK chính A không có dòng \"Đặng Văn Ông Test\""
+   ],
+   "ghi_chu": "SRS chưa có thông báo cho trường hợp này - cần BA xác nhận.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.4.4 #6 (chỉ liên kết TK Hoạt động)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò được cấp quyền \"Xem danh sách và chi tiết TK KH\" và \"Chỉnh sửa TK KH\". Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra hiển thị thao tác Chỉnh sửa ở Danh sách khách hàng với vai trò có quyền Chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản có vai trò trên",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ (⋮) tại TK chính A",
+    "Click icon mở rộng (+) tại TK chính A"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ có mục \"Chỉnh sửa\"",
+    "Dòng TK phụ có icon Chỉnh sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "srs_chung - Bố cục; Ma trận #8"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò chỉ được cấp quyền \"Xem danh sách và chi tiết TK KH\" (không có \"Chỉnh sửa TK KH\"). Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra ẩn thao tác Chỉnh sửa ở Danh sách khách hàng với vai trò không có quyền Chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản có vai trò trên",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ (⋮) tại TK chính A",
+    "Click icon mở rộng (+) tại TK chính A"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ không có mục \"Chỉnh sửa\"",
+    "Dòng TK phụ không có icon Chỉnh sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "srs_chung - Bố cục; Ma trận #8"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò chỉ được cấp quyền \"Xem danh sách và chi tiết TK KH\". Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra ẩn nút Chỉnh sửa ở màn Chi tiết với vai trò không có quyền Chỉnh sửa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản có vai trò trên",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên TK chính A"
+   ],
+   "ket_qua": [
+    "Header màn Chi tiết không có nút \"Chỉnh sửa\"",
+    "Khối Thông tin tài khoản không có nút \"Chỉnh sửa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1 Điều kiện đặc biệt; 2.2.4"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò CSKH mặc định. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra vai trò CSKH mặc định chỉnh sửa được TK khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của CSKH (cskh.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Mở drawer Chỉnh sửa TK chính A",
+    "Sửa Họ và tên thành \"Trần Thị CSKH Sửa\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\"",
+    "TK chính A hiển thị \"Trần Thị CSKH Sửa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1 Tác nhân; Ma trận #8"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò IT vận hành mặc định. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra vai trò IT vận hành mặc định chỉnh sửa được TK khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của IT vận hành (itvh.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Mở drawer Chỉnh sửa TK chính A",
+    "Sửa Họ và tên thành \"Trần Thị IT Sửa\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Menu Tác vụ có mục \"Chỉnh sửa\"",
+    "Hiển thị toast \"Cập nhật tài khoản thành công.\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS 2.4.1 chỉ ghi tác nhân Super Admin, CSKH; ma trận cấp quyền cho IT vận hành.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #8"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò có quyền Chỉnh sửa TK KH; Super Admin thu hồi quyền này của vai trò trong khi người thực hiện đang mở drawer. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra lưu khi quyền Chỉnh sửa bị thu hồi lúc đang mở drawer",
+   "buoc": [
+    "Đăng nhập bằng tài khoản có quyền Chỉnh sửa",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Mở drawer Chỉnh sửa TK chính A, sửa Họ và tên",
+    "Super Admin (trình duyệt khác) bỏ quyền \"Chỉnh sửa TK KH\" của vai trò và Lưu",
+    "Click \"Lưu\" trên drawer"
+   ],
+   "ket_qua": [
+    "Hệ thống từ chối cập nhật, Họ và tên TK chính A không đổi",
+    "Sau khi tải lại trang, menu Tác vụ không còn \"Chỉnh sửa\""
+   ],
+   "ghi_chu": "SRS chưa quy định thông báo khi bị từ chối - cần BA xác nhận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS Vai trò 4.1 (quyền mới hiệu lực khi tải lại trang)"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện có vai trò không có quyền \"Chỉnh sửa TK KH\"; có công cụ gọi API (Postman/DevTools). Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra gọi trực tiếp API cập nhật TK khách hàng khi không có quyền",
+   "buoc": [
+    "Đăng nhập bằng tài khoản không có quyền Chỉnh sửa, lấy token phiên",
+    "Gửi request cập nhật Họ và tên TK chính A thành \"Hack Test\" tới API chỉnh sửa tài khoản"
+   ],
+   "ket_qua": [
+    "API trả lỗi không có quyền (HTTP 403)",
+    "Họ và tên TK chính A không thay đổi"
+   ],
+   "ghi_chu": "Cần endpoint API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #8"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra nhập mã script vào trường Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập Họ và tên \"<script>alert(1)</script>\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Không có hộp thoại alert nào được thực thi",
+    "Hiển thị lỗi inline dưới trường Họ và tên (ký tự không hợp lệ), dữ liệu không được lưu"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-19 về nội dung lỗi.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra nhập mã HTML/JS vào trường Email",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập Email \"\\\"><img src=x onerror=alert(1)>@test.vn\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Không có hộp thoại alert nào được thực thi",
+    "Hiển thị lỗi inline \"Email không hợp lệ.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.4 #4"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra nhập chuỗi SQL injection vào ô tìm kiếm TK liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Chỉnh sửa\"",
+    "Nhập \"' OR 1=1 --\" vào ô tìm kiếm TK người thân"
+   ],
+   "ket_qua": [
+    "Không phát sinh lỗi hệ thống",
+    "Không trả về toàn bộ tài khoản; hiển thị \"Không tìm thấy kết quả.\" hoặc chỉ các bản ghi chứa chuỗi đã nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "srs_chung - Ô tìm kiếm"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); có công cụ gọi API",
+   "mo_ta": "Kiểm tra không thể sửa Số điện thoại qua API khi trường bị khóa trên giao diện",
+   "buoc": [
+    "Đăng nhập Super Admin, lấy token phiên",
+    "Gửi request cập nhật TK chính A với SĐT = \"0909999999\" tới API chỉnh sửa tài khoản"
+   ],
+   "ket_qua": [
+    "API từ chối hoặc bỏ qua trường SĐT",
+    "SĐT TK chính A vẫn là \"0901000001\""
+   ],
+   "ghi_chu": "Cần endpoint API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1 Điều kiện đặc biệt (không cho phép thay đổi SĐT)"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - email me.a@test.vn - liên kết 2 TK phụ: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại); có công cụ gọi API",
+   "mo_ta": "Kiểm tra không thể đổi Vai trò hệ thống của TK khách hàng qua API",
+   "buoc": [
+    "Đăng nhập Super Admin, lấy token phiên",
+    "Gửi request cập nhật TK chính A với vai trò = \"Khách hàng (người thân)\""
+   ],
+   "ket_qua": [
+    "API từ chối hoặc bỏ qua trường vai trò",
+    "TK A vẫn là \"Khách hàng (chính)\""
+   ],
+   "ghi_chu": "Cần endpoint API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.1 Điều kiện đặc biệt (Vai trò Read-only)"
+  }
+ ]
+}

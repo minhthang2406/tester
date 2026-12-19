@@ -1,0 +1,1036 @@
+{
+ "file": "01_dang_nhap",
+ "ma": "DN",
+ "module": "Đăng nhập & Trang chủ",
+ "chuc_nang": "Đăng nhập",
+ "nguon": [
+  "docs/web_momora_dang_nhap_v1.2.docx mục 1.1",
+  "pdr/srs_dang_nhap_trang_chu.md",
+  "pdr/srs_chung.md",
+  "Figma node 367-550",
+  "docs/figma/dang_nhap/man-dang-nhap.png"
+ ],
+ "tom_tat": "Nhân viên đăng nhập Web quản trị chỉ bằng SSO Google. Hệ thống kiểm tra lần lượt: tài khoản Google có thuộc tổ chức Momora, email đã có tài khoản và trạng thái tài khoản; email đúng tổ chức chưa có tài khoản được tự tạo tài khoản chưa có vai trò.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là @momora.vn (theo dữ liệu mẫu trên Figma). Tài khoản Google ngoài tổ chức dùng @gmail.com.",
+  "Tài khoản test được chuẩn bị sẵn: Super Admin, CSKH, IT vận hành, vai trò tùy chỉnh, tài khoản Đã khóa, tài khoản đã xóa, các email đúng tổ chức chưa có tài khoản (nv.moi01..08@momora.vn).",
+  "Phiên đăng nhập còn hiệu lực thì truy cập lại URL sẽ vào thẳng Trang chủ.",
+  "Đóng cửa sổ chọn tài khoản Google hoặc từ chối cấp quyền không hiển thị thông báo lỗi.",
+  "Thông báo lỗi đăng nhập là inline, không tự đóng như toast.",
+  "Hệ thống không giới hạn số phiên đăng nhập đồng thời của một tài khoản."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-12 (tài khoản tự tạo chưa có vai trò)",
+  "Q-16 (email NV có bắt buộc domain Momora)",
+  "Q-22 (Quên mật khẩu trên Web)",
+  "Q-24 (Figma thiếu frame lỗi đăng nhập, Trang chủ chưa phân quyền)"
+ ],
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra khả năng hiển thị màn hình Đăng nhập khi truy cập đường dẫn Web quản trị Momora",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 bước 1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra khả năng mở cửa sổ chọn tài khoản Google khi click nút \"Đăng nhập với Google\"",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\""
+   ],
+   "ket_qua": [
+    "Hiển thị cửa sổ/trang chọn tài khoản Google (SSO Google)",
+    "Màn hình Đăng nhập Web quản trị vẫn giữ nguyên phía sau"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 bước 2; 1.1.4 #4"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập thành công bằng tài khoản Super Admin nv.superadmin01@momora.vn (phiên còn hiệu lực)",
+   "mo_ta": "Kiểm tra khả năng tự vào Trang chủ khi truy cập lại đường dẫn Web quản trị lúc phiên đăng nhập còn hiệu lực",
+   "buoc": [
+    "Mở tab mới trên cùng trình duyệt",
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển thẳng vào màn hình Trang chủ",
+    "Không hiển thị lại màn hình Đăng nhập"
+   ],
+   "ghi_chu": "Giả định: phiên đăng nhập còn hiệu lực thì không bắt đăng nhập lại (SRS chưa mô tả).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.1 điều kiện đầu ra"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra hiển thị ảnh minh họa ở nửa trái màn hình Đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Quan sát màn hình Đăng nhập"
+   ],
+   "ket_qua": [
+    "Ảnh minh họa hiển thị ở nửa trái màn hình",
+    "Ảnh hiển thị đầy đủ, không méo, không vỡ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.4 #1; Figma 367-550"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra hiển thị khẩu hiệu giới thiệu trên ảnh minh họa",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Quan sát màn hình Đăng nhập"
+   ],
+   "ket_qua": [
+    "Khẩu hiệu \"Secure Monitoring, Peace of Mind\" hiển thị ở góc dưới bên trái của ảnh minh họa"
+   ],
+   "ghi_chu": "SRS chỉ ghi \"ảnh minh họa và mô tả giới thiệu\", nội dung khẩu hiệu lấy theo Figma.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.4 #1; Figma 367-550"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra ảnh minh họa và khẩu hiệu chỉ để hiển thị",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Di chuột (hover) và click vào phần tử cần kiểm tra"
+   ],
+   "ket_qua": [
+    "Click vào ảnh minh họa và khẩu hiệu không mở liên kết, không chuyển màn hình",
+    "Con trỏ chuột không đổi sang dạng bàn tay khi hover"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.4 #1 (Read-only)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra hiển thị logo Momora",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Quan sát màn hình Đăng nhập"
+   ],
+   "ket_qua": [
+    "Logo Momora hiển thị ở nửa phải màn hình, phía trên text chào mừng và nút \"Đăng nhập với Google\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.4 #2; Figma 367-550"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra hiển thị tiêu đề \"Momora\" cạnh logo",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Quan sát màn hình Đăng nhập"
+   ],
+   "ket_qua": [
+    "Tiêu đề \"MOMORA\" hiển thị bên phải logo, cùng hàng với logo"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.4 #2; Figma 367-550"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra hiển thị text chào mừng",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Quan sát màn hình Đăng nhập"
+   ],
+   "ket_qua": [
+    "Hiển thị text \"Chào mừng bạn quay lại!\"",
+    "Text nằm dưới logo và phía trên nút \"Đăng nhập với Google\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.4 #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra hiển thị nút \"Đăng nhập với Google\"",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Quan sát màn hình Đăng nhập"
+   ],
+   "ket_qua": [
+    "Nút hiển thị icon Google bên trái và nhãn \"Đăng nhập với Google\"",
+    "Nút ở trạng thái enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.4 #4; Figma 367-550"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra trạng thái hover của nút \"Đăng nhập với Google\"",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Di chuột (hover) và click vào phần tử cần kiểm tra"
+   ],
+   "ket_qua": [
+    "Khi hover, con trỏ chuột đổi sang dạng bàn tay",
+    "Nút có hiệu ứng hover theo Momora Design System"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.4 #4; Yêu cầu chung (Design System)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra màn hình Đăng nhập không có ô nhập tên đăng nhập và mật khẩu",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Quan sát màn hình Đăng nhập"
+   ],
+   "ket_qua": [
+    "Không hiển thị ô nhập tên đăng nhập/email",
+    "Không hiển thị ô nhập mật khẩu",
+    "Không hiển thị liên kết \"Quên mật khẩu\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-22: ma trận ghi \"Đăng nhập, Quên mật khẩu\" là chức năng mặc định cho mọi vai trò.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.1 (đăng nhập bằng tài khoản Google)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra không hiển thị thông báo lỗi khi mới mở màn hình Đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Quan sát màn hình Đăng nhập"
+   ],
+   "ket_qua": [
+    "Khu vực dưới nút \"Đăng nhập với Google\" không hiển thị thông báo lỗi nào"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.4 Thông báo lỗi"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nhân viên nv.superadmin01@momora.vn trạng thái Hoạt động, vai trò Super Admin",
+   "mo_ta": "Kiểm tra khả năng đăng nhập thành công bằng tài khoản Google đúng tổ chức, tài khoản Hoạt động, vai trò Super Admin",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công",
+    "Hệ thống chuyển vào màn hình Trang chủ",
+    "Sidebar chỉ hiển thị các menu mà vai trò được cấp quyền Xem"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.1 điều kiện đầu ra; 1.1.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nhân viên nv.cskh01@momora.vn trạng thái Hoạt động, vai trò CSKH",
+   "mo_ta": "Kiểm tra khả năng đăng nhập thành công bằng tài khoản Google đúng tổ chức, tài khoản Hoạt động, vai trò CSKH",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.cskh01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công",
+    "Hệ thống chuyển vào màn hình Trang chủ",
+    "Sidebar chỉ hiển thị các menu mà vai trò được cấp quyền Xem"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.1 điều kiện đầu ra; 1.1.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nhân viên nv.itvh01@momora.vn trạng thái Hoạt động, vai trò IT vận hành",
+   "mo_ta": "Kiểm tra khả năng đăng nhập thành công bằng tài khoản Google đúng tổ chức, tài khoản Hoạt động, vai trò IT vận hành",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.itvh01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công",
+    "Hệ thống chuyển vào màn hình Trang chủ",
+    "Sidebar chỉ hiển thị các menu mà vai trò được cấp quyền Xem"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.1 điều kiện đầu ra; 1.1.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nhân viên nv.vaitro01@momora.vn trạng thái Hoạt động, vai trò vai trò nhân viên tùy chỉnh do Super Admin tạo (vd \"Kế toán test\")",
+   "mo_ta": "Kiểm tra khả năng đăng nhập thành công bằng tài khoản Google đúng tổ chức, tài khoản Hoạt động, vai trò vai trò nhân viên tùy chỉnh do Super Admin tạo (vd \"Kế toán test\")",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.vaitro01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công",
+    "Hệ thống chuyển vào màn hình Trang chủ",
+    "Sidebar chỉ hiển thị các menu mà vai trò được cấp quyền Xem"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.1 điều kiện đầu ra; 1.1.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tài khoản Google cá nhân kiemthu.ngoai01@gmail.com (không thuộc tổ chức Momora)",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản Google cá nhân không thuộc tổ chức Momora",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản kiemthu.ngoai01@gmail.com"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo inline dưới nút \"Đăng nhập với Google\": \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Không chuyển màn hình, vẫn ở màn hình Đăng nhập",
+    "Không tạo tài khoản mới trong Danh sách nhân viên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 bước 3; 1.1.4 Thông báo lỗi #1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tài khoản Google Workspace của tổ chức khác: kiemthu01@tochuckhac.vn",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản Google Workspace thuộc tổ chức khác Momora",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản kiemthu01@tochuckhac.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo inline dưới nút \"Đăng nhập với Google\": \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Không chuyển màn hình"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2 bước 3; 1.1.4 Thông báo lỗi #1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nhân viên nv.khoa01@momora.vn trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản nhân viên đã bị khóa",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo inline dưới nút \"Đăng nhập với Google\": \"Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.\"",
+    "Không chuyển màn hình, vẫn ở màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 bước 3; 1.1.4 Thông báo lỗi #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tài khoản nhân viên nv.daxoa01@momora.vn đã bị khóa rồi bị xóa trên Web quản trị",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng email của tài khoản nhân viên đã bị xóa",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.daxoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo inline dưới nút \"Đăng nhập với Google\": \"Tài khoản không tồn tại. Vui lòng liên hệ quản trị viên.\"",
+    "Không chuyển màn hình, vẫn ở màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 quy tắc bổ sung; 1.1.4 Thông báo lỗi #3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tài khoản nhân viên nv.daxoa01@momora.vn đã bị xóa. Có tài khoản Super Admin để kiểm tra danh sách",
+   "mo_ta": "Kiểm tra hệ thống không tự tạo lại tài khoản cho email đã bị xóa",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.daxoa01@momora.vn",
+    "Đăng nhập bằng tài khoản Super Admin trên trình duyệt khác",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm theo email \"nv.daxoa01@momora.vn\""
+   ],
+   "ket_qua": [
+    "Lần đăng nhập bằng email đã xóa hiển thị thông báo \"Tài khoản không tồn tại. Vui lòng liên hệ quản trị viên.\"",
+    "Danh sách nhân viên không có bản ghi nào với email nv.daxoa01@momora.vn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 quy tắc bổ sung"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Email nv.moi01@momora.vn thuộc tổ chức Momora, chưa có tài khoản trên Web quản trị",
+   "mo_ta": "Kiểm tra khả năng tự tạo tài khoản và chuyển vào Trang chủ khi đăng nhập lần đầu bằng email đúng tổ chức chưa có tài khoản",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, hệ thống chuyển vào màn hình Trang chủ",
+    "Hệ thống tự tạo tài khoản nhân viên cho email nv.moi01@momora.vn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.1 điều kiện đầu ra; 1.1.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Email nv.moi02@momora.vn (Họ tên trên Google: \"Trần Thị Kiểm Thử\") vừa đăng nhập lần đầu và được tự tạo tài khoản. Có tài khoản Super Admin",
+   "mo_ta": "Kiểm tra Họ và tên của tài khoản tự tạo được lấy từ tài khoản Google",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm theo email \"nv.moi02@momora.vn\""
+   ],
+   "ket_qua": [
+    "Bản ghi của nv.moi02@momora.vn có Họ và tên \"Trần Thị Kiểm Thử\" (đúng họ tên trên tài khoản Google)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2 quy tắc bổ sung"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Email nv.moi02@momora.vn vừa đăng nhập lần đầu và được tự tạo tài khoản. Có tài khoản Super Admin",
+   "mo_ta": "Kiểm tra Email của tài khoản tự tạo được lấy từ tài khoản Google",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm theo email \"nv.moi02@momora.vn\""
+   ],
+   "ket_qua": [
+    "Bản ghi có cột Email là \"nv.moi02@momora.vn\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2 quy tắc bổ sung"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Email nv.moi02@momora.vn vừa đăng nhập lần đầu và được tự tạo tài khoản. Có tài khoản Super Admin",
+   "mo_ta": "Kiểm tra trạng thái của tài khoản tự tạo là Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm theo email \"nv.moi02@momora.vn\""
+   ],
+   "ket_qua": [
+    "Bản ghi có Trạng thái \"Hoạt động\" (màu xanh)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2 quy tắc bổ sung"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Email nv.moi02@momora.vn vừa đăng nhập lần đầu và được tự tạo tài khoản. Có tài khoản Super Admin",
+   "mo_ta": "Kiểm tra tài khoản tự tạo chưa được gán vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm theo email \"nv.moi02@momora.vn\""
+   ],
+   "ket_qua": [
+    "Cột Vai trò hệ thống của bản ghi không có vai trò nào"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-12: SRS chưa mô tả cột Vai trò hiển thị gì khi tài khoản chưa có vai trò.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.1; 1.1.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Email nv.moi03@momora.vn đúng tổ chức, chưa có tài khoản",
+   "mo_ta": "Kiểm tra Trang chủ không có menu chức năng với tài khoản tự tạo chưa có vai trò",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi03@momora.vn",
+    "Quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar không hiển thị menu Quản lý tài khoản, Quản lý vai trò, Quản lý camera",
+    "Sidebar vẫn hiển thị chức năng mặc định Đăng xuất"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.1; 1.1.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Email nv.moi04@momora.vn đúng tổ chức, chưa có tài khoản",
+   "mo_ta": "Kiểm tra thông báo chưa được phân quyền trên Trang chủ với tài khoản chưa có vai trò",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi04@momora.vn"
+   ],
+   "ket_qua": [
+    "Trang chủ hiển thị thông báo \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "Figma chưa có frame Trang chủ cho trạng thái này (Q-24); vị trí hiển thị thông báo cần đối chiếu khi có thiết kế.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 quy tắc bổ sung"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản nv.moi03@momora.vn đã được tự tạo ở lần đăng nhập trước, vẫn chưa có vai trò. Có tài khoản Super Admin",
+   "mo_ta": "Kiểm tra đăng nhập lần thứ hai bằng tài khoản tự tạo không sinh thêm tài khoản trùng",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi03@momora.vn",
+    "Đăng xuất",
+    "Đăng nhập bằng tài khoản Super Admin",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm theo email \"nv.moi03@momora.vn\""
+   ],
+   "ket_qua": [
+    "Lần đăng nhập thứ hai vào Trang chủ với thông báo chưa được phân quyền",
+    "Danh sách nhân viên chỉ có đúng 1 bản ghi với email nv.moi03@momora.vn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2 bước 3; Ma trận: email duy nhất toàn hệ thống"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Email NV.Moi05@Momora.vn (viết hoa khác thường) đúng tổ chức. Đã tồn tại tài khoản nhân viên nv.moi05@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra đăng nhập không phân biệt chữ hoa, chữ thường của email",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản NV.Moi05@Momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập vào đúng tài khoản nv.moi05@momora.vn đã có",
+    "Không tự tạo tài khoản mới"
+   ],
+   "ghi_chu": "Google thường trả email dạng chữ thường; nếu không tạo được email viết hoa thì đánh dấu Hủy.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung: kiểm tra trùng không phân biệt hoa thường"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tài khoản Google gmail khách (kiemthu.ngoai02@gmail.com) đã được Super Admin thêm làm tài khoản nhân viên Hoạt động trên Web quản trị",
+   "mo_ta": "Kiểm tra thứ tự kiểm tra: kiểm tra tổ chức Momora trước khi kiểm tra tài khoản trên Web",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản kiemthu.ngoai02@gmail.com"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Không đăng nhập được vào Trang chủ"
+   ],
+   "ghi_chu": "Phụ thuộc Q-16: nếu màn Thêm tài khoản NV chặn email ngoài domain Momora thì không tạo được dữ liệu, đánh dấu Hủy.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2 bước 3 (Quy tắc kiểm tra theo thứ tự)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nhân viên nv.khoa01@momora.vn trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra hiển thị thông báo lỗi ở đúng vị trí inline dưới nút Đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Thông báo lỗi hiển thị ngay dưới nút \"Đăng nhập với Google\", không hiển thị dạng toast",
+    "Thông báo không tự biến mất sau 3 giây"
+   ],
+   "ghi_chu": "Giả định: thông báo inline giữ nguyên cho tới khi người dùng thao tác lại.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.4 Thông báo lỗi (Display Location)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Đang hiển thị thông báo lỗi tài khoản ngoài tổ chức. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra khả năng đăng nhập lại thành công sau khi đã nhận thông báo lỗi",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản kiemthu.ngoai01@gmail.com",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Lần đăng nhập thứ hai thành công, chuyển vào Trang chủ",
+    "Thông báo lỗi của lần trước không còn hiển thị"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra khi người dùng đóng cửa sổ chọn tài khoản Google mà không chọn tài khoản",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Đóng cửa sổ/tab chọn tài khoản Google (click X hoặc nhấn Esc)"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn hình Đăng nhập",
+    "Không đăng nhập vào hệ thống",
+    "Không hiển thị thông báo lỗi tổ chức/khóa/xóa"
+   ],
+   "ghi_chu": "Giả định: hủy chọn tài khoản Google không hiển thị lỗi.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2 bước 2-3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tài khoản Google nv.superadmin01@momora.vn chưa từng cấp quyền cho ứng dụng Web quản trị Momora",
+   "mo_ta": "Kiểm tra khi người dùng từ chối cấp quyền (consent) trên màn hình Google",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn",
+    "Tại màn hình xin quyền của Google, click \"Hủy\""
+   ],
+   "ket_qua": [
+    "Quay về màn hình Đăng nhập, không đăng nhập vào hệ thống"
+   ],
+   "ghi_chu": "Chỉ áp dụng nếu Google hiển thị màn hình xin quyền; nếu không có thì đánh dấu Hủy.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập thành công bằng nv.superadmin01@momora.vn, đang ở Trang chủ",
+   "mo_ta": "Kiểm tra phiên đăng nhập được giữ khi tải lại trang (F5)",
+   "buoc": [
+    "Nhấn F5 tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Vẫn ở Trang chủ, không bị chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra click nút Back trình duyệt ngay sau khi đăng nhập thành công",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn",
+    "Tại Trang chủ, click nút Back của trình duyệt"
+   ],
+   "ket_qua": [
+    "Không quay lại màn hình Đăng nhập ở trạng thái chờ đăng nhập; hệ thống giữ người dùng trong Web quản trị (Trang chủ)",
+    "Phiên đăng nhập vẫn hiệu lực"
+   ],
+   "ghi_chu": "Giả định: đã đăng nhập thì màn Đăng nhập tự chuyển về Trang chủ.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Checklist hướng dẫn mục 3 (back button)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra double click nút \"Đăng nhập với Google\"",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Double click nhanh nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Chỉ mở 1 cửa sổ chọn tài khoản Google",
+    "Đăng nhập thành công 1 lần, vào Trang chủ, không có lỗi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Checklist hướng dẫn mục 3 (submit 2 lần)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động. Có 2 trình duyệt (Chrome, Edge)",
+   "mo_ta": "Kiểm tra đăng nhập cùng một tài khoản trên 2 trình duyệt cùng lúc",
+   "buoc": [
+    "Trên Chrome: Truy cập đường dẫn Web quản trị Momora (môi trường test) → Click nút \"Đăng nhập với Google\" → Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn",
+    "Trên Edge: Truy cập đường dẫn Web quản trị Momora (môi trường test) → Click nút \"Đăng nhập với Google\" → Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn",
+    "Thao tác chuyển menu trên cả 2 trình duyệt"
+   ],
+   "ket_qua": [
+    "Cả 2 trình duyệt đều vào Trang chủ; thao tác (chuyển menu, F5) ở trình duyệt này không làm trình duyệt kia bị đăng xuất"
+   ],
+   "ghi_chu": "Giả định: hệ thống không giới hạn số phiên đồng thời (SRS chưa mô tả).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 1.1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản nv.moi06@momora.vn đã được tự tạo, chưa có vai trò. Super Admin đăng nhập trên trình duyệt khác",
+   "mo_ta": "Kiểm tra tài khoản tự tạo có menu theo vai trò sau khi được Super Admin gán vai trò",
+   "buoc": [
+    "Super Admin vào Quản lý tài khoản > Tài khoản nhân viên, chỉnh sửa nv.moi06@momora.vn, chọn vai trò CSKH, click \"Lưu\"",
+    "Trên trình duyệt của nv.moi06@momora.vn, tải lại trang (F5) hoặc đăng nhập lại"
+   ],
+   "ket_qua": [
+    "Trang chủ không còn thông báo \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\"",
+    "Sidebar hiển thị các menu theo quyền của vai trò CSKH"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.1; SRS Vai trò 4.1 (quyền mới hiệu lực khi tải lại trang)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Email nv.moi07@momora.vn đúng tổ chức, chưa có tài khoản. Super Admin đã đăng nhập trên trình duyệt khác, đang ở Danh sách nhân viên",
+   "mo_ta": "Kiểm tra tài khoản tự tạo hiển thị ở đầu Danh sách nhân viên",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi07@momora.vn",
+    "Trên trình duyệt của Super Admin, tải lại Danh sách nhân viên"
+   ],
+   "ket_qua": [
+    "Bản ghi nv.moi07@momora.vn hiển thị ở dòng đầu tiên của trang 1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 1.1.2; SRS QLTK 1.1.2 (mới nhất ở đầu)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Email nv.moi08@momora.vn vừa được tự tạo tài khoản qua đăng nhập lần đầu",
+   "mo_ta": "Kiểm tra audit log của tài khoản tự tạo (Người tạo, Thời gian tạo)",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi08@momora.vn",
+    "Kiểm tra bản ghi tài khoản nv.moi08@momora.vn qua DB/API"
+   ],
+   "ket_qua": [
+    "Thời gian tạo là thời điểm đăng nhập lần đầu theo giờ server GMT+7",
+    "Người tạo được ghi nhận (giá trị cần BA xác nhận)"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-12: Người tạo của tài khoản tự tạo là ai (hệ thống / chính người dùng).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Yêu cầu chung - Audit Log"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản nv.khoa02@momora.vn ở trạng thái Đã khóa. Super Admin đăng nhập trên trình duyệt khác",
+   "mo_ta": "Kiểm tra đăng nhập thành công sau khi tài khoản được mở khóa",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.khoa02@momora.vn",
+    "Super Admin mở khóa tài khoản nv.khoa02@momora.vn",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.khoa02@momora.vn"
+   ],
+   "ket_qua": [
+    "Lần 1 hiển thị \"Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.\"",
+    "Lần 2 (sau khi mở khóa) đăng nhập thành công, vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2; SRS QLTK 1.5"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "nv.cskh02@momora.vn (Hoạt động, vai trò CSKH) đang đăng nhập trên Chrome. Super Admin đăng nhập trên Edge",
+   "mo_ta": "Kiểm tra phiên đăng nhập bị hủy khi tài khoản đang đăng nhập bị khóa",
+   "buoc": [
+    "Super Admin khóa tài khoản nv.cskh02@momora.vn",
+    "Trên Chrome của nv.cskh02@momora.vn, click một menu bất kỳ trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn hình Đăng nhập ngay ở thao tác kế tiếp",
+    "Không truy cập được màn hình vừa chọn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.4.2 bước 2"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "nv.cskh02@momora.vn vừa bị khóa và bị đưa về màn hình Đăng nhập",
+   "mo_ta": "Kiểm tra thông báo khi tài khoản vừa bị khóa đăng nhập lại",
+   "buoc": [
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.cskh02@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo \"Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.4.2; SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra thông báo khi mất kết nối mạng trong lúc xác thực đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn",
+    "Ngắt mạng ngay sau khi Google chuyển hướng về Web quản trị (dùng DevTools > Network > Offline)"
+   ],
+   "ket_qua": [
+    "Hiển thị toast góc trên bên phải: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Không vào được Trang chủ",
+    "Toast tự đóng sau 3 giây"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động. Giả lập API xác thực trả lỗi 500",
+   "mo_ta": "Kiểm tra thông báo khi máy chủ lỗi trong lúc xác thực đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị toast: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Vẫn ở màn hình Đăng nhập"
+   ],
+   "ghi_chu": "Cần Dev hỗ trợ giả lập lỗi máy chủ (mock API/tắt service).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Giả lập dịch vụ Google SSO không phản hồi (chặn domain accounts.google.com)",
+   "mo_ta": "Kiểm tra khi dịch vụ đăng nhập Google không khả dụng",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\""
+   ],
+   "ket_qua": [
+    "Không đăng nhập được vào hệ thống",
+    "Không hiển thị trang trắng/treo trên màn hình Đăng nhập Web quản trị; người dùng có thể thử lại"
+   ],
+   "ghi_chu": "SRS chưa mô tả thông báo cho trường hợp này.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Checklist hướng dẫn mục 3 (bên thứ 3 lỗi/timeout)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Tồn tại tài khoản Google tổ chức kh.chinh01@momora.vn đang được dùng làm email của một tài khoản vai trò Khách hàng (chính)",
+   "mo_ta": "Kiểm tra tài khoản có vai trò Khách hàng không đăng nhập được Web quản trị",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản kh.chinh01@momora.vn"
+   ],
+   "ket_qua": [
+    "Không vào được Trang chủ Web quản trị",
+    "Không tự tạo tài khoản nhân viên mới cho email này"
+   ],
+   "ghi_chu": "SRS chưa có câu thông báo cho trường hợp này; ghi nhận câu thực tế và báo BA. Nếu không tạo được dữ liệu thì đánh dấu Hủy.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung: chỉ tài khoản nhân viên (vai trò khác Khách hàng) được đăng nhập Web"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra truy cập trực tiếp URL màn hình nội bộ khi chưa đăng nhập",
+   "buoc": [
+    "Nhập trực tiếp URL màn hình Danh sách nhân viên (vd <URL>/accounts/staff) vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn hình Đăng nhập",
+    "Không hiển thị dữ liệu của màn hình nội bộ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung; SRS ĐN 1.1"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "nv.cskh03@momora.vn đang đăng nhập, đã copy URL màn hình Danh sách khách hàng. Super Admin khóa tài khoản này",
+   "mo_ta": "Kiểm tra tài khoản đã bị khóa không dùng lại được phiên cũ qua URL",
+   "buoc": [
+    "Trên trình duyệt của nv.cskh03@momora.vn, dán URL Danh sách khách hàng vào tab mới"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn hình Đăng nhập",
+    "Không hiển thị dữ liệu khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.4.2"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "nv.daxoa02@momora.vn đang đăng nhập. Super Admin khóa rồi xóa tài khoản này",
+   "mo_ta": "Kiểm tra tài khoản đã bị xóa không dùng lại được phiên cũ",
+   "buoc": [
+    "Trên trình duyệt của nv.daxoa02@momora.vn, click một menu bất kỳ"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn hình Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.4, 1.6"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ",
+   "mo_ta": "Kiểm tra Web quản trị chỉ chạy qua HTTPS",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị bằng giao thức http://"
+   ],
+   "ket_qua": [
+    "Trình duyệt được chuyển sang https://",
+    "Màn hình Đăng nhập hiển thị với kết nối bảo mật (biểu tượng ổ khóa)"
+   ],
+   "ghi_chu": "Giả định: hệ thống bắt buộc HTTPS.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (bảo mật)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Dùng trình duyệt Google Chrome bản mới nhất. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra đăng nhập trên trình duyệt Google Chrome",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Màn hình Đăng nhập hiển thị đúng bố cục",
+    "Cửa sổ chọn tài khoản Google mở được (không bị chặn popup)",
+    "Đăng nhập thành công vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (tương thích)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Dùng trình duyệt Microsoft Edge bản mới nhất. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra đăng nhập trên trình duyệt Microsoft Edge",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Màn hình Đăng nhập hiển thị đúng bố cục",
+    "Cửa sổ chọn tài khoản Google mở được (không bị chặn popup)",
+    "Đăng nhập thành công vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (tương thích)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Dùng trình duyệt Mozilla Firefox bản mới nhất. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra đăng nhập trên trình duyệt Mozilla Firefox",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Màn hình Đăng nhập hiển thị đúng bố cục",
+    "Cửa sổ chọn tài khoản Google mở được (không bị chặn popup)",
+    "Đăng nhập thành công vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (tương thích)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Dùng trình duyệt Safari (macOS) bản mới nhất. Tồn tại tài khoản nv.superadmin01@momora.vn Hoạt động",
+   "mo_ta": "Kiểm tra đăng nhập trên trình duyệt Safari (macOS)",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Màn hình Đăng nhập hiển thị đúng bố cục",
+    "Cửa sổ chọn tài khoản Google mở được (không bị chặn popup)",
+    "Đăng nhập thành công vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (tương thích)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Màn hình desktop độ rộng 1440px",
+   "mo_ta": "Kiểm tra bố cục màn hình Đăng nhập ở độ phân giải 1440px",
+   "buoc": [
+    "Đặt cửa sổ trình duyệt rộng 1440px",
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)"
+   ],
+   "ket_qua": [
+    "Ảnh minh họa nửa trái và khối đăng nhập nửa phải hiển thị đầy đủ",
+    "Không có thanh cuộn ngang",
+    "Không có phần tử bị chồng lấn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung: tối thiểu desktop 1440px"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora; trình duyệt đã xóa cookie/phiên cũ. Màn hình desktop độ rộng 1920px",
+   "mo_ta": "Kiểm tra bố cục màn hình Đăng nhập ở độ phân giải 1920px",
+   "buoc": [
+    "Đặt cửa sổ trình duyệt rộng 1920px",
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)"
+   ],
+   "ket_qua": [
+    "Ảnh minh họa nửa trái và khối đăng nhập nửa phải hiển thị đầy đủ",
+    "Không có thanh cuộn ngang",
+    "Không có phần tử bị chồng lấn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Yêu cầu chung: tối thiểu desktop 1440px"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+description = "Workflow one-shot: chạy lần lượt tcg-read-doc, tcg-read-template, tcg-create-slide, tcg-read-image để tạo slide_full.pptx, không hỏi lại người dùng"
+prompt = """
+Thực hiện workflow **one-shot** trên thư mục `./claude_docs/tcg/` theo đúng thứ tự dưới đây. Với mỗi bước, mở file SKILL.md tương ứng trong `.agents/skills/<tên skill>/SKILL.md` và làm đúng các bước xử lý/đầu ra của skill đó.
+
+**QUY TẮC CHẾ ĐỘ ONE-SHOT (ghi đè mọi yêu cầu "dừng lại/hỏi người dùng/chờ xác nhận" trong skill và trong GEMINI.md):**
+- Người dùng đã đồng ý trước toàn bộ quy trình. TUYỆT ĐỐI KHÔNG hỏi lại, không dừng chờ xác nhận, không đưa ra lựa chọn cho người dùng.
+- Khi skill yêu cầu "trình bày kế hoạch và chờ chốt" thì tự chốt luôn phương án tốt nhất bạn đề xuất và thực hiện tiếp ngay.
+- Chỉ dừng sớm khi gặp lỗi không thể tiếp tục (ví dụ thiếu hẳn đầu vào); khi đó nêu rõ bước nào, thiếu gì.
+
+**Các bước:**
+1. `tcg-read-doc`: đọc toàn bộ file trong `doc/`, tạo `./claude_docs/tcg/tailieu.md`.
+2. `tcg-read-template`: đọc toàn bộ file trong `temp/`, tạo `./claude_docs/tcg/template.md`.
+3. `tcg-create-slide`: lập kế hoạch ánh xạ nội dung `tailieu.md` vào bố cục `template.md` (đủ ý, không thêm thông tin ngoài tài liệu), tự chốt kế hoạch (có thể lưu vào `./claude_docs/tcg/plan.md`) rồi dùng `python-pptx` xuất **`./claude_docs/tcg/slide_full.pptx`**.
+4. `tcg-read-image`: nếu thư mục `images/` có ảnh, phân tích và đối chiếu ảnh với từng slide, lập bảng (Tên ảnh | Mô tả | Slide tương ứng | Vị trí chèn) rồi **tự chèn ảnh vào `slide_full.pptx`** theo bảng đó (ghi đè chính file này). Nếu `images/` trống thì bỏ qua việc chèn ảnh và ghi chú. Sau đó **luôn thực hiện bước 4 của skill (review bố cục & thẩm mỹ bằng `python-pptx`: kiểm tra chồng đè/vỡ hình/lỗi font/tràn khung, tự sửa, lặp tối đa 3 vòng)** cho toàn bộ `slide_full.pptx`.
+
+**Kết quả cuối cùng bắt buộc:** file `./claude_docs/tcg/slide_full.pptx` hoàn chỉnh. Kết thúc bằng báo cáo ngắn: số slide, các bước đã chạy, ảnh đã chèn (nếu có), và cảnh báo/lưu ý (nếu có).
+
+Yêu cầu bổ sung của người dùng (nếu có): {{args}}
+"""

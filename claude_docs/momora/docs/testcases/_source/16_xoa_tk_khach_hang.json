@@ -1,0 +1,727 @@
+{
+ "file": "16_xoa_tk_khach_hang",
+ "ma": "KH_XOA",
+ "module": "Quản lý tài khoản khách hàng",
+ "chuc_nang": "Xóa tài khoản khách hàng",
+ "nguon": [
+  "docs/web_momora_quan_ly_tk.docx mục 2.7",
+  "docs/ma_tran_phan_quyen.xlsx quyền #10",
+  "pdr/srs_tai_khoan_khach_hang.md mục 7"
+ ],
+ "tom_tat": "Người dùng có quyền xóa tài khoản khách hàng đang Đã khóa (từ Danh sách hoặc màn Chi tiết) sau khi xác nhận popup; tài khoản bị xóa vĩnh viễn, xóa TK chính thì toàn bộ TK phụ liên kết bị xóa theo.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là momora.vn (theo dữ liệu mẫu Figma).",
+  "Bộ dữ liệu test (TK chính A, B, K; TK phụ P1, P2, Q) là dữ liệu giả như mô tả trong tiền điều kiện.",
+  "Các kiểm tra trên App Momora cần bản App test; nếu chưa có App thì kiểm tra trạng thái tài khoản/quyền qua API hoặc DB.",
+  "Xóa từ màn Chi tiết thì quay về Danh sách khách hàng.",
+  "SĐT của TK đã xóa được dùng lại.",
+  "Xóa TK chính thu hồi lượt gán camera của TK đó."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-02",
+  "Q-06",
+  "Q-15"
+ ],
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra mở popup Xóa tài khoản từ menu Tác vụ của TK chính Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Hiển thị popup \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.2 #1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ Q: \"Mai Văn Phụ Khóa\" - SĐT 0902000009 - Đã khóa - chỉ liên kết TK chính B (B vẫn Hoạt động)",
+   "mo_ta": "Kiểm tra mở popup Xóa tài khoản từ icon Xóa trên dòng TK phụ Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính B",
+    "Click icon Xóa tại dòng \"Mai Văn Phụ Khóa\""
+   ],
+   "ket_qua": [
+    "Hiển thị popup \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.2 #1; SRS QLTK 2.1.4 bảng TK phụ #9"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra mở popup Xóa tài khoản từ màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên TK chính K để mở màn Chi tiết tài khoản",
+    "Click nút \"Xóa tài khoản\" ở header"
+   ],
+   "ket_qua": [
+    "Hiển thị popup \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.2 #1; SRS QLTK 2.2.4 Header #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra menu Tác vụ của TK chính Đã khóa có mục Xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)"
+   ],
+   "ket_qua": [
+    "Menu có mục \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - liên kết 2 TK phụ Hoạt động: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra menu Tác vụ của TK chính Hoạt động không có mục Xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính A, click icon Tác vụ mở rộng (⋮)"
+   ],
+   "ket_qua": [
+    "Menu không có mục \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - liên kết 2 TK phụ Hoạt động: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra dòng TK phụ Hoạt động không có icon Xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính A"
+   ],
+   "ket_qua": [
+    "Dòng TK phụ Hoạt động không có icon Xóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.1 Điều kiện đặc biệt; SRS QLTK 2.1.4 bảng TK phụ #9"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ Q: \"Mai Văn Phụ Khóa\" - SĐT 0902000009 - Đã khóa - chỉ liên kết TK chính B (B vẫn Hoạt động)",
+   "mo_ta": "Kiểm tra dòng TK phụ Đã khóa có icon Xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính B"
+   ],
+   "ket_qua": [
+    "Dòng TK phụ \"Mai Văn Phụ Khóa\" có icon Xóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.1.4 bảng TK phụ #9"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - liên kết 2 TK phụ Hoạt động: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại)",
+   "mo_ta": "Kiểm tra màn Chi tiết TK chính Hoạt động không có nút Xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên TK chính A để mở màn Chi tiết tài khoản"
+   ],
+   "ket_qua": [
+    "Header không hiển thị nút \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra tiêu đề popup Xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Tiêu đề popup hiển thị \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.7.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ Q: \"Mai Văn Phụ Khóa\" - SĐT 0902000009 - Đã khóa - chỉ liên kết TK chính B (B vẫn Hoạt động)",
+   "mo_ta": "Kiểm tra nội dung popup khi xóa 1 TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính B",
+    "Click icon Xóa tại dòng \"Mai Văn Phụ Khóa\""
+   ],
+   "ket_qua": [
+    "Nội dung popup: \"Bạn có chắc chắn muốn xóa tài khoản Mai Văn Phụ Khóa (0902000009)? Tài khoản đã xóa sẽ không thể khôi phục.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.7.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra nội dung popup khi xóa 1 TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Nội dung popup: \"Bạn có chắc chắn muốn xóa tài khoản Lý Thị Đã Khóa (0901000009)? Tài khoản liên kết với tài khoản này cũng sẽ bị xóa. Tài khoản đã xóa sẽ không thể khôi phục.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.7.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra nút \"Xóa tài khoản\" trên popup",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Popup có nút \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.7.4 #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra nút \"Hủy\" trên popup",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Popup có nút \"Hủy\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.7.4 #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra click \"Hủy\" trên popup không xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\"",
+    "Click nút \"Hủy\""
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "TK chính K và 2 TK phụ vẫn hiển thị trong danh sách"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.7.2 #3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ Q: \"Mai Văn Phụ Khóa\" - SĐT 0902000009 - Đã khóa - chỉ liên kết TK chính B (B vẫn Hoạt động)",
+   "mo_ta": "Kiểm tra xóa 1 TK phụ thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính B",
+    "Click icon Xóa tại dòng \"Mai Văn Phụ Khóa\"",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Popup đóng, hiển thị toast thông báo xóa thành công",
+    "Danh sách cập nhật, không còn dòng \"Mai Văn Phụ Khóa\" dưới TK chính B",
+    "TK chính B không còn icon mở rộng (+) (không còn TK phụ)"
+   ],
+   "ghi_chu": "SRS chưa quy định nội dung toast - cần BA xác nhận.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra xóa TK chính từ menu Tác vụ thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\"",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Popup đóng, hiển thị toast thông báo xóa thành công",
+    "Danh sách cập nhật, không còn dòng TK chính \"Lý Thị Đã Khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra xóa TK chính từ màn Chi tiết thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên TK chính K để mở màn Chi tiết tài khoản",
+    "Click nút \"Xóa tài khoản\"",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn Danh sách khách hàng",
+    "Danh sách không còn TK chính \"Lý Thị Đã Khóa\""
+   ],
+   "ghi_chu": "SRS chưa mô tả màn hình sau khi xóa từ màn Chi tiết - giả định quay về Danh sách khách hàng (câu hỏi mới).",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.2 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Đã xóa TK chính K",
+   "mo_ta": "Kiểm tra tìm kiếm tài khoản đã xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Nhập \"0901000009\" vào ô tìm kiếm",
+    "Click nút \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Vùng danh sách hiển thị \"Không có dữ liệu thỏa mãn điều kiện tìm kiếm.\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-15 về câu thông báo rỗng.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Danh sách"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Đã xóa TK chính K",
+   "mo_ta": "Kiểm tra không có chức năng khôi phục tài khoản đã xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Mở dropdown Trạng thái",
+    "Kiểm tra các giá trị lọc"
+   ],
+   "ket_qua": [
+    "Dropdown chỉ có: Tất cả, Hoạt động, Đã khóa (không có trạng thái Đã xóa)",
+    "Không có thao tác nào khôi phục TK chính K"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.7.4 #2 (không thể khôi phục)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra xóa TK chính thì toàn bộ TK phụ liên kết bị xóa theo",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Xóa TK chính K",
+    "Tìm kiếm \"0902000091\" và \"0902000092\""
+   ],
+   "ket_qua": [
+    "Không tìm thấy TK phụ \"Lý Văn Bố Khóa\"",
+    "Không tìm thấy TK phụ \"Lý Thị Bà Khóa\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-02: ma trận ghi chỉ cho xóa TK chính khi không còn người thân liên kết; đang viết theo SRS (xóa theo).",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. TK chính K Đã khóa, liên kết TK phụ \"Trịnh Thị Hai Mẹ\" (Đã khóa) - TK phụ này còn liên kết TK chính B (Hoạt động)",
+   "mo_ta": "Kiểm tra trạng thái TK phụ liên kết nhiều TK chính khi xóa 1 TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Xóa TK chính K",
+    "Mở rộng TK chính B"
+   ],
+   "ket_qua": [
+    "TK phụ \"Trịnh Thị Hai Mẹ\" bị xóa, không còn hiển thị dưới TK chính B"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-06: TK phụ còn liên kết TK chính B - viết theo SRS (xóa theo); BA có thể chốt chỉ gỡ liên kết với K.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính có 5 TK phụ, trong đó 1 TK phụ Đã khóa",
+   "mo_ta": "Kiểm tra xóa TK phụ giải phóng chỗ để TK chính thêm TK phụ mới",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Xóa TK phụ Đã khóa của TK chính trên",
+    "Mở drawer Chỉnh sửa TK chính"
+   ],
+   "ket_qua": [
+    "Khối liên kết còn 4 TK phụ",
+    "Ô tìm kiếm TK người thân ở trạng thái enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.1 (tối đa 5)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK phụ Q: \"Mai Văn Phụ Khóa\" - SĐT 0902000009 - Đã khóa - chỉ liên kết TK chính B (B vẫn Hoạt động)",
+   "mo_ta": "Kiểm tra khối Tài khoản liên kết ở Chi tiết TK chính cập nhật sau khi xóa TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon mở rộng (+) tại dòng TK chính B",
+    "Xóa TK phụ \"Mai Văn Phụ Khóa\"",
+    "Click Họ và tên TK chính B"
+   ],
+   "ket_qua": [
+    "Khối Tài khoản liên kết hiển thị \"Chưa có tài khoản liên kết.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Đã xóa TK phụ \"Mai Văn Phụ Khóa\" (0902000009); tồn tại TK chính A Hoạt động",
+   "mo_ta": "Kiểm tra dùng lại SĐT của TK phụ đã xóa để thêm TK người thân mới",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Mai Văn Mới\", SĐT \"0902000009\", liên kết TK chính A, chọn Mối quan hệ \"Bố\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Thêm tài khoản thành công.\"",
+    "Không hiển thị lỗi \"Số điện thoại đã được sử dụng cho tài khoản khác.\""
+   ],
+   "ghi_chu": "SRS chưa nói SĐT của TK đã xóa có được dùng lại không - giả định được dùng lại (câu hỏi mới).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Đã xóa TK chính K (FAM-TEST-09); MySpa có hồ sơ mẹ mới cho cùng Mã gia đình FAM-TEST-09",
+   "mo_ta": "Kiểm tra Mã gia đình của TK chính đã xóa nhận được TK chính mới từ MySpa",
+   "buoc": [
+    "Thực hiện đồng bộ dữ liệu từ MySpa",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tìm kiếm \"FAM-TEST-09\""
+   ],
+   "ket_qua": [
+    "Hiển thị 1 TK chính mới thuộc Mã gia đình FAM-TEST-09, trạng thái Hoạt động"
+   ],
+   "ghi_chu": "Cần môi trường có đồng bộ MySpa.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.1 (mỗi Mã gia đình 1 TK chính, không tính TK đã xóa)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. TK chính K Đã khóa và đang được gán camera \"Cam 05 - Baby Room\" (còn hiệu lực)",
+   "mo_ta": "Kiểm tra camera đã gán cho TK chính bị thu hồi sau khi xóa TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Xóa TK chính K",
+    "Mở Trang chủ, tìm dòng camera \"Cam 05 - Baby Room\""
+   ],
+   "ket_qua": [
+    "Cột Thông tin mẹ của \"Cam 05 - Baby Room\" không còn hiển thị \"Lý Thị Đã Khóa\"",
+    "Cột Tài khoản người thân không còn avatar TK phụ của K"
+   ],
+   "ghi_chu": "Giả định xóa TK chính thu hồi lượt gán camera - cần BA xác nhận.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS Đăng nhập 2.4 #3 (TK chính có lượt gán đang hiệu lực)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Đã xóa TK chính K; có App Momora",
+   "mo_ta": "Kiểm tra TK đã xóa không đăng nhập được App Momora",
+   "buoc": [
+    "Mở App Momora",
+    "Đăng nhập bằng TK 0901000009"
+   ],
+   "ket_qua": [
+    "App không cho đăng nhập"
+   ],
+   "ghi_chu": "Cần App Momora.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.1"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội); đã ghi lại URL màn Chi tiết TK chính K",
+   "mo_ta": "Kiểm tra truy cập URL màn Chi tiết của tài khoản đã xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Xóa TK chính K",
+    "Dán URL Chi tiết TK chính K đã lưu vào thanh địa chỉ và nhấn Enter"
+   ],
+   "ket_qua": [
+    "Không hiển thị thông tin TK chính K",
+    "Hiển thị toast \"Tài khoản không còn tồn tại.\" và chuyển về Danh sách khách hàng"
+   ],
+   "ghi_chu": "SRS chưa mô tả - giả định dùng thông báo của chức năng Chỉnh sửa.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.1 Ngoại lệ (áp dụng tương tự)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra nhấn Back trình duyệt sau khi xóa TK chính từ màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên TK chính K để mở màn Chi tiết tài khoản",
+    "Xóa TK chính K từ header",
+    "Nhấn nút Back của trình duyệt"
+   ],
+   "ket_qua": [
+    "Không hiển thị lại thông tin TK chính K đã xóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist mục 3 (thao tác lặp lại / F5 / Back)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội); có Super Admin thứ 2 trên trình duyệt khác",
+   "mo_ta": "Kiểm tra xóa khi tài khoản đã bị người khác xóa trước",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Trình duyệt 1: mở popup Xóa TK chính K",
+    "Trình duyệt 2: xóa TK chính K",
+    "Trình duyệt 1: click nút \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Tài khoản không còn tồn tại.\"",
+    "Danh sách tải lại, không còn TK chính K"
+   ],
+   "ghi_chu": "Giả định - SRS Xóa chưa mô tả.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.1 Ngoại lệ (áp dụng tương tự)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội); có Super Admin thứ 2 trên trình duyệt khác",
+   "mo_ta": "Kiểm tra xóa khi tài khoản vừa được người khác mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Trình duyệt 1: mở popup Xóa TK chính K",
+    "Trình duyệt 2: mở khóa TK chính K",
+    "Trình duyệt 1: click nút \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Hệ thống không xóa TK chính K (vì không còn ở trạng thái Đã khóa) và hiển thị thông báo lỗi",
+    "TK chính K vẫn tồn tại, trạng thái Hoạt động"
+   ],
+   "ghi_chu": "SRS chưa có nội dung thông báo - cần BA xác nhận.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.7.1 Điều kiện đặc biệt (chỉ xóa TK Đã khóa)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra xóa khi mất kết nối mạng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\"",
+    "Ngắt kết nối mạng",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Bật lại mạng và tải lại: TK chính K vẫn tồn tại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra double click nút xác nhận Xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Tại dòng TK chính K, click icon Tác vụ mở rộng (⋮)",
+    "Click \"Xóa tài khoản\"",
+    "Double click nhanh nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Chỉ 1 thao tác xóa được thực hiện, không hiển thị lỗi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist mục 3 (thao tác lặp lại / F5 / Back)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò được cấp quyền \"Xóa TK KH\". Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra hiển thị thao tác Xóa với vai trò có quyền Xóa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản có vai trò trên",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ (⋮) tại TK chính K",
+    "Click icon mở rộng (+) tại TK chính K"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ có \"Xóa tài khoản\"",
+    "Dòng TK phụ Đã khóa có icon Xóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò có quyền Xem, Chỉnh sửa, Khóa/Mở khóa TK KH nhưng không có quyền \"Xóa TK KH\". Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra ẩn thao tác Xóa ở Danh sách với vai trò không có quyền Xóa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản có vai trò trên",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ (⋮) tại TK chính K",
+    "Click icon mở rộng (+) tại TK chính K"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ chỉ có \"Chỉnh sửa\", \"Mở khóa tài khoản\"",
+    "Dòng TK phụ Đã khóa không có icon Xóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò không có quyền \"Xóa TK KH\". Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra ẩn nút Xóa ở màn Chi tiết với vai trò không có quyền Xóa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản có vai trò trên",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên TK chính K"
+   ],
+   "ket_qua": [
+    "Header không có nút \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò CSKH mặc định. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra vai trò CSKH mặc định không có thao tác Xóa TK khách hàng",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google của CSKH (cskh.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Tác vụ (⋮) tại TK chính K"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ không có \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10 (CSKH không có quyền Xóa)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện có vai trò IT vận hành mặc định. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra vai trò IT vận hành mặc định xóa được TK khách hàng",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google của IT vận hành (itvh.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Xóa TK chính K qua menu Tác vụ"
+   ],
+   "ket_qua": [
+    "Menu Tác vụ có \"Xóa tài khoản\"",
+    "TK chính K bị xóa khỏi danh sách"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS 2.7.1 chỉ ghi tác nhân Super Admin.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện có vai trò không có quyền \"Xóa TK KH\"; có công cụ gọi API. Tồn tại TK chính K: \"Lý Thị Đã Khóa\" - SĐT 0901000009 - Mã gia đình FAM-TEST-09 - Đã khóa - liên kết 2 TK phụ Đã khóa: \"Lý Văn Bố Khóa\" (0902000091, Bố) và \"Lý Thị Bà Khóa\" (0902000092, Bà nội)",
+   "mo_ta": "Kiểm tra gọi trực tiếp API xóa TK khách hàng khi không có quyền",
+   "buoc": [
+    "Đăng nhập bằng tài khoản không có quyền Xóa, lấy token phiên",
+    "Gửi request xóa TK chính K tới API"
+   ],
+   "ket_qua": [
+    "API trả lỗi không có quyền (HTTP 403)",
+    "TK chính K vẫn tồn tại"
+   ],
+   "ghi_chu": "Cần endpoint API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #10"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện có vai trò Super Admin. Tồn tại TK chính A: \"Trần Thị Kiểm Thử\" - SĐT 0901000001 - Mã gia đình FAM-TEST-01 - Hoạt động - liên kết 2 TK phụ Hoạt động: \"Nguyễn Văn Bố Test\" (0902000001, Bố) và \"Lê Thị Ngoại Test\" (0902000002, Bà ngoại) (Hoạt động); có công cụ gọi API",
+   "mo_ta": "Kiểm tra gọi trực tiếp API xóa TK khách hàng đang Hoạt động",
+   "buoc": [
+    "Đăng nhập Super Admin, lấy token phiên",
+    "Gửi request xóa TK chính A tới API"
+   ],
+   "ket_qua": [
+    "API từ chối xóa (TK chưa ở trạng thái Đã khóa)",
+    "TK chính A và 2 TK phụ vẫn tồn tại"
+   ],
+   "ghi_chu": "Cần endpoint API từ Dev.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.7.1 Điều kiện đặc biệt; Ma trận #10"
+  }
+ ]
+}

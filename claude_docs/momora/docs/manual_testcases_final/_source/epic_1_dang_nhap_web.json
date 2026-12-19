@@ -1,0 +1,2160 @@
+{
+ "file": "epic_1_dang_nhap_web",
+ "ma": "EP1",
+ "module": "Epic 1 - Đăng nhập Web quản trị",
+ "chuc_nang": "Epic 1: Đăng nhập, phiên làm việc, Sidebar, Đăng xuất",
+ "nguon": [
+  "docs/testcases_from_ai_team/epic-1-test-cases.md (nhóm K sau review, đã chuẩn hóa)",
+  "pdr/review_testcases_ai_team.md",
+  "SRS Đăng nhập v1.2 (mục 1.1, 1.2, 2)",
+  "SRS Quản lý TK mục 1.4, 1.5",
+  "Figma 367-550 (màn Đăng nhập)",
+  "Bộ testcase chức năng docs/testcases/ (file 01, 02, 03) cho phần bổ sung"
+ ],
+ "tom_tat": "Kiểm tra từ góc nhìn người dùng việc nhân viên đăng nhập Web quản trị bằng tài khoản Google (các kết quả đăng nhập, tự tạo tài khoản, phiên làm việc), Trang chủ tối thiểu, Sidebar theo quyền và Đăng xuất. Đã lược bỏ test case kỹ thuật (DB, đọc code, CI, gọi API, CLI) của file gốc; viết theo thiết kế Epic, ghi chú chỗ khác SRS / Figma.",
+ "gia_dinh": [
+  "Kết quả mong muốn viết theo Epic 1 (thiết kế sắp triển khai); chỗ khác SRS / Figma có ghi chú \"Chờ xác nhận M<số> / Q-<số>\" theo pdr/review_testcases_ai_team.md.",
+  "Tên miền tổ chức giả định là momora.vn; tài khoản test: sa.test01 (Super Admin, họ tên Quản Trị Thử), nv.moi02 (chưa có vai trò, họ tên Nhân Viên A), nv.hoatdong01, nv.khoa01 (Đã khóa), nv.daxoa01 (đã xóa), nv.tam01 (dùng cho test khóa / mở khóa), nv.pq01 (chỉ quyền xem nhân viên), nv.pq06 (chỉ quyền xem khách hàng), nv.xemvt (chỉ quyền xem vai trò), nv.pq16 (chỉ quyền xem camera).",
+  "Các bước cần khóa / mở khóa / kết thúc phiên tài khoản được làm qua màn Quản lý tài khoản nếu đã có, nếu chưa có thì nhờ Dev / Vận hành thực hiện.",
+  "Các TC dùng tài khoản Google khác danh tính nhưng cùng email, email chưa xác minh, tài khoản thuộc tổ chức Google khác chỉ làm được trên môi trường Google giả lập (M16), không làm được với Google thật.",
+  "TC cần cấu hình riêng (thời gian phiên ngắn hạn, thời hạn nghỉ 5 phút, đặt thời gian phiên quá 24 giờ) cần Dev cấu hình môi trường trước khi chạy.",
+  "Đường dẫn màn Quản lý camera dùng làm ví dụ màn nội bộ; màn Quản lý camera chưa có SRS nên chỉ dùng để kiểm điều hướng / chuyển hướng."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-11",
+  "Q-12",
+  "Q-29",
+  "Q-30",
+  "Q-31",
+  "Q-59",
+  "Q-60",
+  "Q-61"
+ ],
+ "bo_qua": [
+  "DB / migration / ràng buộc dữ liệu (X): TC-1.1-01, 02, 03, 04; TC-1.2-01",
+  "Đọc code / mã nguồn (X): TC-1.1-13; TC-1.4-21, 30",
+  "CI / lint / nhánh thử của Dev (X): TC-1.2-06; TC-1.3-45; TC-1.6-23; TC-1.8-06, 07, 10",
+  "Tài liệu / cấu hình / OpenAPI / dữ liệu seed (X): TC-1.1-14, 15; TC-1.3-36, 37, 46; TC-1.8-03",
+  "CLI vận hành (B): TC-1.1-05, 06, 07, 08, 09, 10, 11; TC-1.7-01, 02, 06, 09, 10, 11, 12",
+  "API / token / phiên / quyền theo request (B): TC-1.1-12; TC-1.2-02, 03, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15; TC-1.3-38, 39, 40, 41, 42, 43, 44; TC-1.4-03, 19, 20; TC-1.5-01, 02, 03, 05; TC-1.6-01, 02, 19, 22",
+  "OAuth / OIDC / cookie / chuyển hướng (B): TC-1.3-01, 02, 03, 04, 05, 06, 09, 11, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35",
+  "Giới hạn tần suất, header bảo mật, không lộ thông tin, log (B): TC-1.5-17, 18, 19; TC-1.8-01, 02, 04, 05, 08, 09, 11, 12",
+  "Chuyển từ nhóm K sang kỹ thuật vì chỉ kiểm được bằng công cụ gọi API / trợ năng: TC-1.5-10 (gửi request kèm header nền); TC-1.6-18 (dùng lại phiên cũ bằng công cụ gọi API); TC-1.6-25 (tên truy cập của nút icon bằng công cụ trợ năng)",
+  "Gộp trùng với TC khác trong file: TC-1.4-04, 1.4-17, 1.4-23 (quay về màn đang mở dở), TC-1.4-10, 1.7-05 (thông báo bị khóa), TC-1.4-11, 1.7-08 (thông báo đã xóa), TC-1.4-15 (hủy đăng nhập), TC-1.4-18 (đăng xuất nhiều tab), TC-1.4-24 phần menu (Sidebar chưa có vai trò), TC-1.4-25 (tự tạo tài khoản)"
+ ],
+ "testcases": [
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn (Super Admin) Hoạt động.",
+   "mo_ta": "Kiểm tra quay về đúng màn hình đang mở dở sau khi đăng nhập thành công",
+   "buoc": [
+    "Nhập trực tiếp đường dẫn màn Quản lý camera vào thanh địa chỉ",
+    "Quan sát màn hình hiển thị",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Bước 2: hệ thống chuyển về màn Đăng nhập",
+    "Sau khi đăng nhập thành công hệ thống mở đúng màn Quản lý camera đã nhập ở bước 1, không phải Trang chủ"
+   ],
+   "ghi_chu": "Chờ xác nhận M3 / Q-61: SRS Đăng nhập 1.1.1 ghi đăng nhập thành công chuyển vào Trang chủ.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-07 (AC1, AC13), TC-1.4-04, TC-1.4-23 (gộp trùng)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn (Super Admin) Hoạt động.",
+   "mo_ta": "Kiểm tra giữ nguyên số trang khi quay về màn hình đang mở dở sau đăng nhập",
+   "buoc": [
+    "Nhập trực tiếp đường dẫn màn Quản lý camera, trang số 2 vào thanh địa chỉ",
+    "Click nút \"Đăng nhập với Google\" tại màn Đăng nhập",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Sau khi đăng nhập hệ thống mở đúng màn Quản lý camera ở trang số 2 (giữ nguyên số trang đã nhập)"
+   ],
+   "ghi_chu": "Chờ xác nhận M3 / Q-61.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-07 (AC1, AC13), TC-1.4-17"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tồn tại tài khoản nhân viên nv.hoatdong01@momora.vn. Có tài khoản Google ngoài tổ chức mang cùng email nv.hoatdong01@momora.vn (chỉ giả lập được trên môi trường Google giả lập - M16).",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản Google ngoài tổ chức có email trùng với tài khoản nhân viên đã có",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản Google ngoài tổ chức có email nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập, không chuyển màn hình",
+    "Dưới nút \"Đăng nhập với Google\" hiển thị: \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Không hiển thị thông báo \"Đăng nhập không thành công. Vui lòng thử lại hoặc liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-08 (AC2, AC3)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Có tài khoản Google nv.z@momora.vn thuộc tổ chức Google khác Momora (chỉ giả lập được trên môi trường Google giả lập - M16).",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản có đuôi email @momora.vn nhưng thuộc tổ chức Google khác",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.z@momora.vn (thuộc tổ chức khác)"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập",
+    "Dưới nút \"Đăng nhập với Google\" hiển thị: \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Hệ thống không tạo tài khoản nhân viên nv.z@momora.vn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-10 (AC2, AC3)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Chưa có tài khoản nhân viên nào với email ngoai.test@gmail.com. Super Admin sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra hệ thống không tạo tài khoản nhân viên khi đăng nhập bằng tài khoản Google ngoài tổ chức",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản ngoai.test@gmail.com",
+    "Mở tab khác, đăng nhập Web quản trị Momora bằng tài khoản Super Admin sa.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm email \"ngoai.test@gmail.com\""
+   ],
+   "ket_qua": [
+    "Bước 1: ở lại màn Đăng nhập, hiển thị \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Danh sách nhân viên không có tài khoản nào với email ngoai.test@gmail.com"
+   ],
+   "ghi_chu": "Cần màn Danh sách nhân viên; nếu chưa có màn, nhờ Dev xác nhận không có tài khoản mới.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-12 (AC3)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Có tài khoản Google nv.d@momora.vn thuộc tổ chức Momora nhưng email chưa xác minh (chỉ giả lập được trên môi trường Google giả lập - M16).",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản Google đúng tổ chức nhưng email chưa được xác minh",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.d@momora.vn (email chưa xác minh)"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập",
+    "Dưới nút \"Đăng nhập với Google\" hiển thị: \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\"",
+    "Hệ thống không tạo tài khoản nv.d@momora.vn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-13 (AC3)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tồn tại tài khoản nhân viên nv.moi02@momora.vn (Hoạt động, chưa có vai trò) với họ tên \"Nhân Viên A\". Họ tên của tài khoản Google nv.moi02@momora.vn đã đổi thành \"Nhân Viên A Mới\".",
+   "mo_ta": "Kiểm tra họ tên được cập nhật theo tài khoản Google khi đăng nhập lại",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi02@momora.vn",
+    "Quan sát lời chào ở Trang chủ"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, hệ thống vào Trang chủ",
+    "Lời chào hiển thị \"Xin chào, Nhân Viên A Mới!\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-14 (AC5)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tồn tại tài khoản nhân viên nv.e@momora.vn (Hoạt động). Email của tài khoản Google này được đổi thành nv.e2@momora.vn (chỉ giả lập được trên môi trường Google giả lập - M16).",
+   "mo_ta": "Kiểm tra đăng nhập vẫn vào đúng tài khoản cũ khi email của tài khoản Google được đổi",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.e2@momora.vn (email mới của cùng tài khoản Google)",
+    "Quan sát Trang chủ",
+    "Mở tab khác, đăng nhập Super Admin, vào Danh sách nhân viên và tìm \"nv.e\""
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, vào Trang chủ",
+    "Danh sách nhân viên chỉ có 1 tài khoản (email hiển thị nv.e2@momora.vn), không có tài khoản mới được tạo"
+   ],
+   "ghi_chu": "Cần màn Danh sách nhân viên để kiểm bước cuối.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.3-15 (AC5)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản nv.truoc01@momora.vn (vai trò Super Admin, Hoạt động) được tạo trước đây 1 ngày, chưa đăng nhập lần nào.",
+   "mo_ta": "Kiểm tra tài khoản được Super Admin tạo trước đăng nhập lần đầu trong thời hạn cho phép",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google, nhập email viết khác hoa thường: NV.Truoc01@momora.vn",
+    "Quan sát Trang chủ và Sidebar"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, vào Trang chủ",
+    "Sidebar hiển thị đủ menu theo vai trò Super Admin",
+    "Không có tài khoản mới nào được tạo thêm cho email này"
+   ],
+   "ghi_chu": "Chờ xác nhận M1 / Q-59: SRS không giới hạn thời gian; Epic giới hạn 7 ngày kể từ lúc tạo.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-16 (AC6)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản nv.truoc02@momora.vn (Hoạt động) được tạo trước đây 8 ngày, chưa đăng nhập lần nào.",
+   "mo_ta": "Kiểm tra tài khoản được tạo trước nhưng quá thời hạn cho phép đăng nhập lần đầu",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.truoc02@momora.vn"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập",
+    "Dưới nút \"Đăng nhập với Google\" hiển thị: \"Đăng nhập không thành công. Vui lòng thử lại hoặc liên hệ quản trị viên.\"",
+    "Không có tài khoản mới nào được tạo cho email này"
+   ],
+   "ghi_chu": "Chờ xác nhận M1 / Q-59: SRS 1.1.2 ghi email đã có tài khoản Hoạt động thì vào Trang chủ, không giới hạn 7 ngày. Câu thông báo chờ Q-60.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-20 (AC8)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Email nv.moi03@momora.vn thuộc tổ chức Momora, chưa có tài khoản trên Web. Họ tên trên tài khoản Google: \"Nhân Viên B\".",
+   "mo_ta": "Kiểm tra tự tạo tài khoản nhân viên và vào Trang chủ khi đăng nhập lần đầu bằng email đúng tổ chức",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi03@momora.vn",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, hệ thống vào Trang chủ",
+    "Lời chào hiển thị \"Xin chào, Nhân Viên B!\"",
+    "Hiển thị thông báo \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-17 (AC7), TC-1.4-25 (gộp trùng); SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Đã chạy xong TC đăng nhập lần đầu bằng nv.moi03@momora.vn (tài khoản tự tạo). Super Admin sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra tài khoản tự tạo xuất hiện trong Danh sách nhân viên với trạng thái Hoạt động và chưa có vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tìm kiếm email \"nv.moi03@momora.vn\""
+   ],
+   "ket_qua": [
+    "Danh sách nhân viên có đúng 1 tài khoản email nv.moi03@momora.vn",
+    "Họ và tên hiển thị \"Nhân Viên B\"",
+    "Trạng thái hiển thị \"Hoạt động\"",
+    "Cột Vai trò hệ thống để trống (chưa có vai trò)"
+   ],
+   "ghi_chu": "Cần màn Danh sách nhân viên. Chờ xác nhận Q-12: cột Vai trò hiển thị thế nào với tài khoản chưa có vai trò.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-17 (AC7); SRS ĐN 1.1.2 quy tắc bổ sung"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Email nv.moi04@momora.vn thuộc tổ chức Momora, chưa có tài khoản trên Web. Có 2 trình duyệt khác nhau (hoặc 2 cửa sổ ẩn danh).",
+   "mo_ta": "Kiểm tra 2 trình duyệt đăng nhập lần đầu cùng lúc bằng cùng một email chưa có tài khoản",
+   "buoc": [
+    "Ở cả 2 trình duyệt, truy cập Web quản trị Momora và click nút \"Đăng nhập với Google\", dừng ở cửa sổ chọn tài khoản",
+    "Ở cả 2 trình duyệt chọn tài khoản nv.moi04@momora.vn gần như cùng lúc",
+    "Mở trình duyệt thứ 3, đăng nhập Super Admin sa.test01@momora.vn, vào Danh sách nhân viên và tìm \"nv.moi04\""
+   ],
+   "ket_qua": [
+    "Cả 2 trình duyệt đều đăng nhập thành công và vào Trang chủ",
+    "Danh sách nhân viên chỉ có đúng 1 tài khoản email nv.moi04@momora.vn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-18 (AC7)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản nhân viên nv.hoatdong01@momora.vn (Hoạt động) đã đăng nhập bằng một tài khoản Google. Có một tài khoản Google khác mang cùng email nhưng khác danh tính (chỉ giả lập được trên môi trường Google giả lập - M16).",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản Google khác nhưng trùng email với tài khoản nhân viên đã đăng nhập trước đó",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản Google khác có email nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập",
+    "Dưới nút \"Đăng nhập với Google\" hiển thị: \"Đăng nhập không thành công. Vui lòng thử lại hoặc liên hệ quản trị viên.\"",
+    "Tài khoản nhân viên gốc vẫn đăng nhập được bình thường bằng tài khoản Google cũ"
+   ],
+   "ghi_chu": "Chờ xác nhận M2 / Q-60: câu thông báo chung chưa có trong SRS.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-19 (AC4, AC8)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản nhân viên nv.khoa01@momora.vn đang ở trạng thái Đã khóa.",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản nhân viên đã bị khóa",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập, không vào được Trang chủ",
+    "Dưới nút \"Đăng nhập với Google\" hiển thị: \"Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-21 (AC9), TC-1.4-10, TC-1.7-05 (gộp trùng); SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản nhân viên nv.daxoa01@momora.vn đã bị xóa.",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản nhân viên đã bị xóa",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.daxoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập, không vào được Trang chủ",
+    "Dưới nút \"Đăng nhập với Google\" hiển thị: \"Tài khoản không tồn tại. Vui lòng liên hệ quản trị viên.\"",
+    "Hệ thống không tự tạo lại tài khoản cho email này"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.3-22 (AC10), TC-1.4-11, TC-1.7-08 (gộp trùng); SRS ĐN 1.1.2, 1.1.4"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản nhân viên nv.daxoa01@momora.vn đã bị xóa. Có tài khoản Google khác danh tính nhưng cùng email nv.daxoa01@momora.vn (chỉ giả lập được trên môi trường Google giả lập - M16).",
+   "mo_ta": "Kiểm tra tài khoản đã xóa đăng nhập bằng tài khoản Google khác cùng email vẫn báo tài khoản không tồn tại",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản Google khác có email nv.daxoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập",
+    "Dưới nút hiển thị: \"Tài khoản không tồn tại. Vui lòng liên hệ quản trị viên.\"",
+    "Không hiển thị thông báo \"Đăng nhập không thành công. Vui lòng thử lại hoặc liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-23 (AC4, AC10)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản nhân viên nv.khoa01@momora.vn đang ở trạng thái Đã khóa. Có tài khoản Google khác danh tính nhưng cùng email nv.khoa01@momora.vn (chỉ giả lập được trên môi trường Google giả lập - M16).",
+   "mo_ta": "Kiểm tra tài khoản bị khóa đăng nhập bằng tài khoản Google khác cùng email vẫn báo bị khóa",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản Google khác có email nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập",
+    "Dưới nút hiển thị: \"Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.\"",
+    "Không hiển thị thông báo \"Đăng nhập không thành công. Vui lòng thử lại hoặc liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-24 (AC4, AC9)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra bấm Hủy trên cửa sổ chọn tài khoản Google",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, bấm Hủy (hoặc nút quay lại)"
+   ],
+   "ket_qua": [
+    "Hệ thống về màn Đăng nhập",
+    "Không hiển thị thông báo lỗi nào dưới nút \"Đăng nhập với Google\"",
+    "Nút \"Đăng nhập với Google\" vẫn bấm được"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-60: SRS chưa mô tả trường hợp người dùng hủy đăng nhập.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.3-25 (AC11), TC-1.4-15 (gộp trùng)"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tồn tại tài khoản khách hàng (vai trò Khách hàng (chính)) Hoạt động dùng email Google thuộc tổ chức Momora: kh.chinh01@momora.vn.",
+   "mo_ta": "Kiểm tra tài khoản có vai trò Khách hàng không đăng nhập được Web quản trị",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản kh.chinh01@momora.vn"
+   ],
+   "ket_qua": [
+    "Không vào được Web quản trị Momora (không chuyển vào Trang chủ)",
+    "Màn hình vẫn là màn Đăng nhập"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-30: SRS chỉ cho tài khoản nhân viên vào Web nhưng chưa có câu thông báo cho trường hợp này.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_050; SRS chung - Môi trường"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra đóng cửa sổ chọn tài khoản Google mà không chọn tài khoản",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Đóng cửa sổ chọn tài khoản Google bằng nút đóng cửa sổ (không chọn tài khoản nào)",
+    "Quan sát màn Đăng nhập"
+   ],
+   "ket_qua": [
+    "Màn Đăng nhập vẫn hiển thị bình thường, không có thông báo lỗi",
+    "Click lại nút \"Đăng nhập với Google\" mở lại được cửa sổ chọn tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-60.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_035"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra thông báo khi mất kết nối mạng trong lúc đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Ngắt kết nối mạng của máy kiểm thử",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản sa.test01@momora.vn",
+    "Bật lại mạng, click lại nút \"Đăng nhập với Google\" và chọn sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Khi mất mạng: không vào được Trang chủ, màn hình không bị treo; hiển thị thông báo lỗi hoặc thông báo đăng nhập không thành công",
+    "Sau khi bật lại mạng: đăng nhập thành công, vào Trang chủ"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-31: chưa có câu thông báo cho trường hợp mất kết nối.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_047"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Tài khoản nv.moi03@momora.vn đã được tự tạo ở lần đăng nhập đầu và đã đăng xuất.",
+   "mo_ta": "Kiểm tra đăng nhập lần thứ hai bằng tài khoản tự tạo không sinh thêm tài khoản trùng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.moi03@momora.vn",
+    "Đăng xuất",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.moi03@momora.vn",
+    "Mở tab khác, đăng nhập Super Admin, vào Danh sách nhân viên và tìm \"nv.moi03\""
+   ],
+   "ket_qua": [
+    "Cả 2 lần đăng nhập đều thành công, vào Trang chủ",
+    "Danh sách nhân viên chỉ có đúng 1 tài khoản email nv.moi03@momora.vn"
+   ],
+   "ghi_chu": "Cần màn Danh sách nhân viên để kiểm bước cuối.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_030"
+  },
+  {
+   "nhom": "Story 1.3 - Đăng nhập bằng Google",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản nhân viên nv.hoatdong01@momora.vn Hoạt động, email Google viết thường.",
+   "mo_ta": "Kiểm tra đăng nhập không phân biệt chữ hoa, chữ thường của email",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản có email viết hoa một phần: NV.HoatDong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, vào đúng tài khoản nv.hoatdong01@momora.vn",
+    "Hệ thống không tạo thêm tài khoản mới"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_031"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra hiển thị ảnh minh họa ở nửa trái màn hình Đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Quan sát nửa trái màn hình Đăng nhập (cửa sổ trình duyệt rộng 1440px)"
+   ],
+   "ket_qua": [
+    "Nửa trái màn hình hiển thị ảnh minh họa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-01 (AC1); Figma 367-550; SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra hiển thị khẩu hiệu trên ảnh minh họa màn Đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Quan sát khẩu hiệu trên ảnh minh họa"
+   ],
+   "ket_qua": [
+    "Hiển thị khẩu hiệu \"Secure Monitoring, Peace of Mind\""
+   ],
+   "ghi_chu": "Khẩu hiệu theo Figma 367-550, SRS chỉ ghi \"ảnh minh họa và mô tả giới thiệu\".",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-01 (AC1); Figma 367-550; SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra hiển thị logo Momora ở nửa phải màn Đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Quan sát phía trên nút \"Đăng nhập với Google\""
+   ],
+   "ket_qua": [
+    "Hiển thị logo Momora phía trên nút \"Đăng nhập với Google\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-01 (AC1); Figma 367-550; SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra hiển thị tiêu đề \"Momora\" cạnh logo",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Quan sát tiêu đề cạnh logo"
+   ],
+   "ket_qua": [
+    "Hiển thị tiêu đề \"Momora\" cạnh logo"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-01 (AC1); Figma 367-550; SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra hiển thị text chào mừng ở màn Đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Quan sát text chào mừng"
+   ],
+   "ket_qua": [
+    "Hiển thị text \"Chào mừng bạn quay lại!\" nằm dưới logo, phía trên nút \"Đăng nhập với Google\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-01 (AC1); Figma 367-550; SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra hiển thị nút \"Đăng nhập với Google\"",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Quan sát nút đăng nhập"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Đăng nhập với Google\" kèm logo Google",
+    "Nút ở trạng thái bấm được"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.4-01 (AC1); Figma 367-550; SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra không hiển thị thông báo lỗi khi mới mở màn Đăng nhập",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Quan sát khu vực dưới nút \"Đăng nhập với Google\""
+   ],
+   "ket_qua": [
+    "Không hiển thị thông báo lỗi nào"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-01 (AC1); Figma 367-550; SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra màn Đăng nhập không có ô nhập email, mật khẩu hoặc nút đăng nhập khác",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Tìm trên màn hình mọi ô nhập, nút và liên kết dùng để đăng nhập"
+   ],
+   "ket_qua": [
+    "Không có ô nhập email, ô nhập mật khẩu hay nút đăng nhập nào khác",
+    "Chỉ có nút \"Đăng nhập với Google\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.4-02 (AC1); SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra mở màn Đăng nhập không có đường dẫn quay lại thì sau đăng nhập vào Trang chủ",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, hệ thống vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-05 (AC2); SRS ĐN 1.1.1"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Giả lập mạng chậm trên trình duyệt.",
+   "mo_ta": "Kiểm tra hiển thị trạng thái đang xử lý khi bấm \"Đăng nhập với Google\" trên mạng chậm",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Quan sát nút trong lúc chờ"
+   ],
+   "ket_qua": [
+    "Logo Google trên nút được thay bằng biểu tượng đang xử lý",
+    "Nhãn \"Đăng nhập với Google\" giữ nguyên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-06 (AC2)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Giả lập mạng chậm trên trình duyệt.",
+   "mo_ta": "Kiểm tra bấm liên tiếp nút \"Đăng nhập với Google\" khi mạng chậm chỉ mở một lần chọn tài khoản",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Trong lúc chờ, bấm thêm nút \"Đăng nhập với Google\" 3 lần",
+    "Quan sát số cửa sổ chọn tài khoản Google"
+   ],
+   "ket_qua": [
+    "Nút không nhận thêm thao tác bấm trong lúc đang xử lý",
+    "Chỉ có một cửa sổ chọn tài khoản Google được mở"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.4-06 (AC2); Bổ sung - bộ chức năng TC_DN_039"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra thông báo lỗi cũ biến mất khi bấm lại nút \"Đăng nhập với Google\"",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Chọn tài khoản Google ngoài tổ chức ngoai.test@gmail.com để màn Đăng nhập hiện thông báo lỗi",
+    "Click lại nút \"Đăng nhập với Google\""
+   ],
+   "ket_qua": [
+    "Bước 2: hiển thị thông báo lỗi dưới nút",
+    "Bước 3: thông báo lỗi cũ biến mất ngay khi bấm nút"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.4-07 (AC2)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra không chuyển tới trang ngoài Web Momora khi đường dẫn quay lại là địa chỉ bên ngoài",
+   "buoc": [
+    "Nhập vào thanh địa chỉ màn Đăng nhập kèm tham số quay lại trỏ tới trang ngoài (ví dụ https://evil.test)",
+    "Click nút \"Đăng nhập với Google\" và chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Sau khi đăng nhập hệ thống vào Trang chủ của Web Momora",
+    "Không chuyển tới trang evil.test"
+   ],
+   "ghi_chu": "Kiểm tra bảo mật chuyển hướng: tester nhập địa chỉ trên thanh địa chỉ.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-08 (AC2, AC6); TC-1.3-03"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra thông báo khi đăng nhập bằng tài khoản Google ngoài tổ chức",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản ngoai.test@gmail.com"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập",
+    "Dưới nút \"Đăng nhập với Google\" hiển thị đúng câu \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-09 (AC3); SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra thông báo lỗi hiển thị dưới nút Đăng nhập với chữ màu đỏ",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Chọn tài khoản Google ngoài tổ chức ngoai.test@gmail.com",
+    "Quan sát vị trí và màu chữ của thông báo"
+   ],
+   "ket_qua": [
+    "Thông báo hiển thị ngay bên dưới nút \"Đăng nhập với Google\"",
+    "Chữ thông báo màu đỏ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-12 (AC3); SRS ĐN 1.1.4 (hiển thị inline)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra chỉ còn một thông báo lỗi khi đăng nhập liên tiếp bằng 2 tài khoản bị từ chối khác nhau",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Chọn tài khoản Google ngoài tổ chức ngoai.test@gmail.com",
+    "Click lại nút \"Đăng nhập với Google\" và chọn tài khoản đã bị khóa nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Sau bước 3 dưới nút chỉ có một thông báo: \"Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.\"",
+    "Thông báo \"Tài khoản không thuộc tổ chức Momora. Vui lòng đăng nhập bằng email nhân viên Momora.\" không còn hiển thị"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-12 (AC3)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Có tài khoản Google khác danh tính nhưng cùng email nv.hoatdong01@momora.vn (giả lập - M16).",
+   "mo_ta": "Kiểm tra bấm lại nút \"Đăng nhập với Google\" sau khi nhận thông báo lỗi chung",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Chọn tài khoản Google khác có email nv.hoatdong01@momora.vn",
+    "Click lại nút \"Đăng nhập với Google\""
+   ],
+   "ket_qua": [
+    "Bước 3: hiển thị \"Đăng nhập không thành công. Vui lòng thử lại hoặc liên hệ quản trị viên.\"",
+    "Bước 4: nút bấm được và mở lại cửa sổ chọn tài khoản Google"
+   ],
+   "ghi_chu": "Chờ xác nhận M2 / Q-60.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.4-13 (AC3)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra thông báo lỗi chung khi quá trình đăng nhập bị gián đoạn",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Để cửa sổ chọn tài khoản Google mở quá lâu không thao tác (hoặc nhờ Dev giả lập lỗi đăng nhập)",
+    "Chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Vẫn ở màn Đăng nhập",
+    "Dưới nút hiển thị \"Đăng nhập không thành công. Vui lòng thử lại hoặc liên hệ quản trị viên.\"",
+    "Nút \"Đăng nhập với Google\" bấm lại được"
+   ],
+   "ghi_chu": "Chờ xác nhận M2 / Q-60.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.4-14 (AC3); TC-1.3-27, TC-1.3-28"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra chuyển về màn Đăng nhập khi mở thẳng đường dẫn nội bộ lúc chưa đăng nhập",
+   "buoc": [
+    "Nhập trực tiếp đường dẫn màn Quản lý camera vào thanh địa chỉ",
+    "Quan sát màn hình ngay khi trang mở"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn Đăng nhập",
+    "Không thấy nội dung hay khung của màn Quản lý camera, kể cả thoáng qua"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-16 (AC4); Bổ sung - bộ chức năng TC_DN_051"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra chuyển về màn Đăng nhập khi mở thẳng Trang chủ lúc chưa đăng nhập",
+   "buoc": [
+    "Nhập trực tiếp đường dẫn Trang chủ vào thanh địa chỉ",
+    "Click \"Đăng nhập với Google\" và chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Bước 1: hệ thống chuyển về màn Đăng nhập, không hiện dữ liệu Trang chủ",
+    "Sau đăng nhập hệ thống vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-17 (AC4); Bổ sung - bộ chức năng TC_TCHU_093"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập. Tài khoản nv.moi02@momora.vn (Hoạt động, chưa có vai trò) họ tên \"Nhân Viên A\".",
+   "mo_ta": "Kiểm tra lời chào ở Trang chủ của tài khoản chưa có vai trò",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi02@momora.vn",
+    "Quan sát header Trang chủ"
+   ],
+   "ket_qua": [
+    "Hiển thị lời chào \"Xin chào, Nhân Viên A!\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-22 (AC6); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập. Tài khoản nv.moi02@momora.vn (Hoạt động, chưa có vai trò).",
+   "mo_ta": "Kiểm tra Trang chủ không có breadcrumb và ô tìm kiếm",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi02@momora.vn",
+    "Quan sát header Trang chủ"
+   ],
+   "ket_qua": [
+    "Header không có breadcrumb",
+    "Header không có ô tìm kiếm"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-22 (AC6)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập. Tài khoản nv.moi02@momora.vn (Hoạt động, chưa có vai trò).",
+   "mo_ta": "Kiểm tra thông báo chưa được phân quyền trên Trang chủ",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.moi02@momora.vn",
+    "Quan sát nội dung Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ hiển thị câu \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-24 (AC7); SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập. Tài khoản nv.moi02@momora.vn (Hoạt động, chưa có vai trò).",
+   "mo_ta": "Kiểm tra Trang chủ của tài khoản chưa có vai trò không có card thống kê",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.moi02@momora.vn",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Không hiển thị card Tài khoản khách hàng, Camera hoạt động, Camera không hoạt động"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-24 (AC7)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập. Tài khoản nv.moi02@momora.vn (Hoạt động, chưa có vai trò).",
+   "mo_ta": "Kiểm tra Trang chủ của tài khoản chưa có vai trò không có khu Danh sách camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.moi02@momora.vn",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Không hiển thị khu Danh sách camera và link \"Xem tất cả\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-24 (AC7)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập. Super Admin sa.test01@momora.vn họ tên \"Quản Trị Thử\".",
+   "mo_ta": "Kiểm tra lời chào ở Trang chủ của Super Admin",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát header Trang chủ"
+   ],
+   "ket_qua": [
+    "Hiển thị lời chào \"Xin chào, Quản Trị Thử!\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-26 (AC8)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập. Super Admin sa.test01@momora.vn.",
+   "mo_ta": "Kiểm tra Trang chủ của Super Admin không hiển thị câu chưa được phân quyền",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Không hiển thị câu \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.4-26 (AC8)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra màn Đăng nhập khi cửa sổ trình duyệt rộng 1280px",
+   "buoc": [
+    "Đặt độ rộng cửa sổ trình duyệt 1280px",
+    "Truy cập đường dẫn Web quản trị Momora"
+   ],
+   "ket_qua": [
+    "Bố cục desktop giữ nguyên, các phần tử không xếp chồng lên nhau",
+    "Hiển thị thanh cuộn ngang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-27 (AC9); SRS chung - Môi trường (tối thiểu 1440px)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra Trang chủ khi cửa sổ trình duyệt rộng 1280px",
+   "buoc": [
+    "Đặt độ rộng cửa sổ trình duyệt 1280px",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Bố cục desktop giữ nguyên, các phần tử không xếp chồng lên nhau",
+    "Hiển thị thanh cuộn ngang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-27 (AC9)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra Trang chủ khi cửa sổ trình duyệt rộng 1440px",
+   "buoc": [
+    "Đặt độ rộng cửa sổ trình duyệt 1440px",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Hiển thị đủ bố cục Trang chủ",
+    "Không có thanh cuộn ngang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.4-27 (AC9); SRS chung - Môi trường"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra vòng focus thấy rõ trên nút \"Đăng nhập với Google\" khi dùng phím Tab",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Chỉ dùng phím Tab để đưa focus tới nút \"Đăng nhập với Google\""
+   ],
+   "ket_qua": [
+    "Nút nhận focus",
+    "Vòng focus quanh nút thấy rõ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-28 (AC10)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra bắt đầu đăng nhập bằng phím Enter khi nút \"Đăng nhập với Google\" đang có focus",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Dùng phím Tab đưa focus tới nút \"Đăng nhập với Google\"",
+    "Nhấn phím Enter"
+   ],
+   "ket_qua": [
+    "Mở cửa sổ chọn tài khoản Google"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-28 (AC10)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra bắt đầu đăng nhập bằng phím Space khi nút \"Đăng nhập với Google\" đang có focus",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Dùng phím Tab đưa focus tới nút \"Đăng nhập với Google\"",
+    "Nhấn phím Space"
+   ],
+   "ket_qua": [
+    "Mở cửa sổ chọn tài khoản Google"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-28 (AC10)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra dùng bàn phím đi qua mọi nút và liên kết trên Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Dùng phím Tab đi qua mọi nút và liên kết trên Trang chủ",
+    "Dùng phím Enter kích hoạt từng nút / liên kết nhận được focus"
+   ],
+   "ket_qua": [
+    "Mọi nút và liên kết nhận focus theo thứ tự từ trên xuống dưới",
+    "Vòng focus luôn thấy rõ",
+    "Kích hoạt được bằng phím Enter"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.4-29 (AC10)"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Tài khoản nhân viên Hoạt động có Họ và tên dài 100 ký tự, ví dụ lặp lại cụm \"Nguyễn Văn Kiểm Thử \" cho đủ 100 ký tự.",
+   "mo_ta": "Kiểm tra lời chào khi Họ và tên người dùng rất dài",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google tài khoản có họ tên 100 ký tự",
+    "Quan sát header Trang chủ"
+   ],
+   "ket_qua": [
+    "Lời chào hiển thị không làm vỡ bố cục header",
+    "Không có thanh cuộn ngang xuất hiện do lời chào"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_044"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Tài khoản nhân viên Hoạt động có Họ và tên chứa chuỗi <script>alert(1)</script>.",
+   "mo_ta": "Kiểm tra lời chào không thực thi mã script có trong Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google tài khoản có họ tên chứa <script>alert(1)</script>",
+    "Quan sát header Trang chủ"
+   ],
+   "ket_qua": [
+    "Không hiện hộp thoại cảnh báo",
+    "Lời chào hiển thị nguyên chuỗi <script>alert(1)</script> như chữ thường"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_094"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.truoc01@momora.vn Hoạt động, Họ và tên để trống (tài khoản tạo trước, chưa có họ tên).",
+   "mo_ta": "Kiểm tra lời chào khi Họ và tên của tài khoản trống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.truoc01@momora.vn",
+    "Quan sát header Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ hiển thị bình thường, không báo lỗi",
+    "Lời chào không hiển thị chữ \"undefined\" hoặc \"null\""
+   ],
+   "ghi_chu": "Chờ xác nhận: SRS chưa nêu lời chào khi Họ và tên trống.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - lời chào khi họ tên trống (G5); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra bấm Back của trình duyệt ngay sau khi đăng nhập thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click nút Back của trình duyệt"
+   ],
+   "ket_qua": [
+    "Hệ thống không hiển thị lại màn Đăng nhập cho người dùng đã đăng nhập (ở lại Trang chủ hoặc về trang trước đó)",
+    "Không báo lỗi"
+   ],
+   "ghi_chu": "Chờ xác nhận: SRS chưa nêu kết quả khi bấm Back sau đăng nhập.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_038"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra đăng nhập trên trình duyệt Microsoft Edge",
+   "buoc": [
+    "Mở trình duyệt Microsoft Edge",
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Màn Đăng nhập hiển thị đầy đủ các thành phần",
+    "Đăng nhập thành công, vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_056"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra đăng nhập trên trình duyệt Mozilla Firefox",
+   "buoc": [
+    "Mở trình duyệt Mozilla Firefox",
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Màn Đăng nhập hiển thị đầy đủ các thành phần",
+    "Đăng nhập thành công, vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_057"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập). Tài khoản sa.test01@momora.vn Hoạt động.",
+   "mo_ta": "Kiểm tra đăng nhập trên trình duyệt Safari (macOS)",
+   "buoc": [
+    "Mở trình duyệt Safari (macOS)",
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản sa.test01@momora.vn"
+   ],
+   "ket_qua": [
+    "Màn Đăng nhập hiển thị đầy đủ các thành phần",
+    "Đăng nhập thành công, vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_058"
+  },
+  {
+   "nhom": "Story 1.4 - Màn Đăng nhập và Trang chủ tối thiểu",
+   "tien_dieu_kien": "Chưa đăng nhập Web quản trị Momora (trình duyệt chưa có phiên đăng nhập).",
+   "mo_ta": "Kiểm tra bố cục màn Đăng nhập ở độ phân giải 1920px",
+   "buoc": [
+    "Đặt độ phân giải / độ rộng cửa sổ trình duyệt 1920px",
+    "Truy cập đường dẫn Web quản trị Momora"
+   ],
+   "ket_qua": [
+    "Bố cục màn Đăng nhập hiển thị đầy đủ, hai nửa trái - phải cân đối",
+    "Không có thanh cuộn ngang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_060"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, phiên còn hạn.",
+   "mo_ta": "Kiểm tra mở lại đường dẫn Web quản trị khi phiên đăng nhập còn hạn vào thẳng Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Mở tab mới, nhập đường dẫn Web quản trị Momora"
+   ],
+   "ket_qua": [
+    "Hệ thống vào thẳng Trang chủ",
+    "Không hiển thị màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DN_003"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn vừa đăng nhập, đang ở Trang chủ.",
+   "mo_ta": "Kiểm tra phiên đăng nhập kết thúc sau 24 giờ kể từ lúc đăng nhập",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Chờ đủ 24 giờ (hoặc nhờ Dev đưa thời gian của phiên vượt quá 24 giờ)",
+    "Click một liên kết bất kỳ trên Web",
+    "Click \"Đăng nhập với Google\" tại màn Đăng nhập"
+   ],
+   "ket_qua": [
+    "Bước 3: hệ thống chuyển về màn Đăng nhập",
+    "Bước 4: phải qua cửa sổ chọn tài khoản Google mới đăng nhập lại được, không tự đăng nhập"
+   ],
+   "ghi_chu": "Chờ xác nhận M4 / Q-61: SRS không nêu thời hạn phiên.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.5-04 (AC3)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Môi trường dùng cấu hình mặc định (không giới hạn thời gian nghỉ). Super Admin sa.test01@momora.vn đang ở Trang chủ.",
+   "mo_ta": "Kiểm tra phiên vẫn được giữ khi không thao tác 30 phút với cấu hình thời hạn nghỉ mặc định",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Không thao tác trên Web trong 30 phút",
+    "Click một liên kết bất kỳ"
+   ],
+   "ket_qua": [
+    "Hệ thống không chuyển về màn Đăng nhập",
+    "Màn hình mở bình thường"
+   ],
+   "ghi_chu": "Chờ 30 phút, chạy khi cần. Chờ xác nhận M4 / Q-61.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.5-06 (AC4)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Môi trường đặt riêng thời hạn nghỉ 5 phút (nhờ Dev cấu hình). Super Admin sa.test01@momora.vn đang ở Trang chủ.",
+   "mo_ta": "Kiểm tra phiên kết thúc khi không thao tác quá thời hạn nghỉ cấu hình 5 phút",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Không thao tác trên Web quá 5 phút",
+    "Click một liên kết bất kỳ"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "Chỉ áp dụng khi cấu hình thời hạn nghỉ 5 phút. Chờ xác nhận M4 / Q-61.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.5-07 (AC4)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Môi trường đặt riêng thời hạn nghỉ 5 phút. Super Admin sa.test01@momora.vn đang ở Trang chủ.",
+   "mo_ta": "Kiểm tra phiên vẫn giữ khi thao tác đều đặn trong khoảng thời hạn nghỉ cấu hình 5 phút",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Cứ khoảng 3 phút click một liên kết trên Web, thực hiện liên tục trong 15 phút"
+   ],
+   "ket_qua": [
+    "Phiên vẫn còn sau 15 phút",
+    "Hệ thống không chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "Chỉ áp dụng khi cấu hình thời hạn nghỉ 5 phút. Chờ xác nhận M4 / Q-61.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.5-08 (AC4)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Môi trường đặt riêng thời hạn nghỉ 5 phút. Super Admin sa.test01@momora.vn đang ở Trang chủ.",
+   "mo_ta": "Kiểm tra để Web mở không thao tác thì phiên vẫn hết hạn theo thời hạn nghỉ cấu hình 5 phút",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Để tab Web mở, không thao tác quá 5 phút",
+    "Click một liên kết bất kỳ"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn Đăng nhập (việc Web tự làm mới ngầm không được tính là thao tác của người dùng)"
+   ],
+   "ghi_chu": "Chỉ áp dụng khi cấu hình thời hạn nghỉ 5 phút. Chờ xác nhận M4 / Q-61.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.5-09 (AC4)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Môi trường đặt thời gian phiên làm việc ngắn hạn thấp (ví dụ 1 phút, nhờ Dev cấu hình). Super Admin sa.test01@momora.vn đang ở màn Quản lý camera.",
+   "mo_ta": "Kiểm tra thao tác sau khi phiên làm việc ngắn hạn hết hạn không bị gián đoạn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click menu Quản lý camera trên Sidebar",
+    "Chờ quá 1 phút không thao tác",
+    "Click một thao tác bất kỳ trên màn Quản lý camera"
+   ],
+   "ket_qua": [
+    "Thao tác thực hiện thành công",
+    "Không chuyển về màn Đăng nhập",
+    "Người dùng không thấy thông báo lỗi hay màn hình bị gián đoạn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.5-11 (AC5)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Môi trường đặt thời gian phiên làm việc ngắn hạn thấp. Super Admin sa.test01@momora.vn đã đăng nhập, mở 2 tab cùng Web.",
+   "mo_ta": "Kiểm tra 2 tab cùng mở Web vẫn làm việc bình thường khi phiên làm việc ngắn hạn hết hạn",
+   "buoc": [
+    "Chờ quá thời gian phiên làm việc ngắn hạn",
+    "Gần như cùng lúc, click một liên kết ở tab 1 và một liên kết ở tab 2"
+   ],
+   "ket_qua": [
+    "Cả 2 tab đều thực hiện được thao tác",
+    "Không tab nào bị chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.5-12 (AC5)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Môi trường đặt thời gian phiên làm việc ngắn hạn thấp. Super Admin sa.test01@momora.vn đã đăng nhập, mở 3 tab cùng Web.",
+   "mo_ta": "Kiểm tra tải lại cùng lúc 3 tab sau khi phiên làm việc ngắn hạn hết hạn",
+   "buoc": [
+    "Chờ quá thời gian phiên làm việc ngắn hạn",
+    "Tải lại (F5) cả 3 tab gần như cùng lúc"
+   ],
+   "ket_qua": [
+    "Cả 3 tab vẫn ở trạng thái đã đăng nhập",
+    "Không tab nào chuyển về màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.5-13 (AC5)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Tài khoản nv.tam01@momora.vn (Hoạt động) đang ở màn Quản lý camera, trang số 2.",
+   "mo_ta": "Kiểm tra bị chuyển về màn Đăng nhập khi phiên đăng nhập đã bị kết thúc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.tam01@momora.vn",
+    "Nhập đường dẫn màn Quản lý camera trang số 2",
+    "Nhờ Dev kết thúc phiên đăng nhập của tài khoản nv.tam01@momora.vn (hoặc khóa tài khoản)",
+    "Click một thao tác bất kỳ trên màn hình"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn Đăng nhập",
+    "Không hiển thị dữ liệu của màn Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.5-14 (AC6)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Tài khoản nv.tam01@momora.vn (Hoạt động, đã được mở khóa nếu bị khóa) đang ở màn Quản lý camera, trang số 2.",
+   "mo_ta": "Kiểm tra đăng nhập lại sau khi phiên bị kết thúc quay về đúng màn hình đang mở dở",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.tam01@momora.vn",
+    "Nhập đường dẫn màn Quản lý camera trang số 2",
+    "Nhờ Dev kết thúc phiên đăng nhập, click một thao tác bất kỳ để bị chuyển về màn Đăng nhập",
+    "Đăng nhập lại bằng tài khoản nv.tam01@momora.vn"
+   ],
+   "ket_qua": [
+    "Sau khi đăng nhập lại, hệ thống mở đúng màn Quản lý camera, trang số 2"
+   ],
+   "ghi_chu": "Chờ xác nhận M3 / Q-61.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.5-15 (AC6)"
+  },
+  {
+   "nhom": "Story 1.5 - Phiên làm việc",
+   "tien_dieu_kien": "Tài khoản nv.pq16@momora.vn có vai trò chỉ có quyền xem camera. Super Admin có thể gỡ vai trò này (nhờ Dev nếu chưa có màn Quản lý vai trò).",
+   "mo_ta": "Kiểm tra bị thu hồi quyền xem camera khi đang ở màn Quản lý camera thì không bị đẩy ra màn Đăng nhập",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq16@momora.vn",
+    "Click menu Quản lý camera trên Sidebar",
+    "Nhờ Dev (hoặc Super Admin) gỡ vai trò xem camera của tài khoản nv.pq16@momora.vn",
+    "Click một thao tác bất kỳ trên màn Quản lý camera",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống không cho thực hiện thao tác của màn Quản lý camera",
+    "Người dùng ở lại màn hiện tại, không bị chuyển về màn Đăng nhập",
+    "Sidebar không còn menu Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.5-16 (AC7)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, cửa sổ rộng 1440px.",
+   "mo_ta": "Kiểm tra hiển thị logo MOMORA trên Sidebar",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát đầu Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị logo MOMORA ở đầu Sidebar"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-03 (AC2); SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đang mở rộng.",
+   "mo_ta": "Kiểm tra hiển thị nút thu gọn Sidebar",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát đầu Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị nút thu gọn Sidebar cạnh logo"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-03 (AC2); SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đang mở rộng.",
+   "mo_ta": "Kiểm tra chiều rộng Sidebar khi mở rộng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Đo chiều rộng Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar rộng 296px"
+   ],
+   "ghi_chu": "Chiều rộng theo yêu cầu thiết kế của Epic; SRS chỉ nêu 2 trạng thái.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-03 (AC2); SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra bấm logo MOMORA trên Sidebar quay về Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click menu Quản lý camera trên Sidebar",
+    "Click logo MOMORA trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống quay về Trang chủ"
+   ],
+   "ghi_chu": "Chờ xác nhận M5 / Q-11: SRS có mục \"Trang chủ\" trong Sidebar, Epic dùng logo thay cho mục này.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-03 (AC2); SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra Super Admin thấy menu Quản lý tài khoản với 2 menu con",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click nhóm menu Quản lý tài khoản trên Sidebar"
+   ],
+   "ket_qua": [
+    "Nhóm Quản lý tài khoản hiển thị 2 menu con: Tài khoản nhân viên, Tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-04 (AC2); SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra Super Admin thấy menu Quản lý vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu Quản lý vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-04 (AC2)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra Super Admin thấy menu Quản lý camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-04 (AC2)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq16@momora.vn có vai trò chỉ có quyền xem camera.",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền xem camera thấy menu Quản lý camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq16@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-05 (AC2); Ma trận #16"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq16@momora.vn có vai trò chỉ có quyền xem camera.",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền xem camera không thấy menu Quản lý tài khoản và Quản lý vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq16@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar không có nhóm menu Quản lý tài khoản",
+    "Sidebar không có menu Quản lý vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-05 (AC2)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq01@momora.vn có vai trò chỉ có quyền Xem danh sách và chi tiết tài khoản nhân viên.",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền xem nhân viên thấy menu Tài khoản nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq01@momora.vn",
+    "Click nhóm menu Quản lý tài khoản trên Sidebar"
+   ],
+   "ket_qua": [
+    "Nhóm Quản lý tài khoản chỉ có menu con Tài khoản nhân viên",
+    "Không có menu con Tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-06 (AC2); Ma trận #1"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq01@momora.vn có vai trò chỉ có quyền Xem danh sách và chi tiết tài khoản nhân viên.",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền xem nhân viên không thấy menu Quản lý vai trò và Quản lý camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq01@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar không có menu Quản lý vai trò",
+    "Sidebar không có menu Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-06 (AC2)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập. Màn hình của menu này chưa được phát triển.",
+   "mo_ta": "Kiểm tra bấm menu Tài khoản nhân viên khi chưa có màn hình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống mở trang chung \"Chức năng đang phát triển\""
+   ],
+   "ghi_chu": "Tạm thời, bỏ khi có màn thật (M6).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-07 (AC2)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập. Màn hình của menu này chưa được phát triển.",
+   "mo_ta": "Kiểm tra bấm menu Tài khoản khách hàng khi chưa có màn hình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống mở trang chung \"Chức năng đang phát triển\""
+   ],
+   "ghi_chu": "Tạm thời, bỏ khi có màn thật (M6).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-07 (AC2)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập. Màn hình của menu này chưa được phát triển.",
+   "mo_ta": "Kiểm tra bấm menu Quản lý vai trò khi chưa có màn hình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click menu Quản lý vai trò trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống mở trang chung \"Chức năng đang phát triển\""
+   ],
+   "ghi_chu": "Tạm thời, bỏ khi có màn thật (M6).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-07 (AC2)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đang mở rộng.",
+   "mo_ta": "Kiểm tra thu gọn Sidebar chỉ còn icon",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click nút thu gọn Sidebar",
+    "Quan sát và đo chiều rộng Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar rộng 73px",
+    "Sidebar chỉ còn icon, không hiện tên menu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-08 (AC3); SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đang thu gọn.",
+   "mo_ta": "Kiểm tra tooltip tên menu khi rê chuột lên icon menu ở Sidebar thu gọn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Rê chuột lên một icon menu trên Sidebar thu gọn"
+   ],
+   "ket_qua": [
+    "Hiển thị tooltip tên menu tương ứng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-08 (AC3); SRS chung - Bố cục"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đang thu gọn.",
+   "mo_ta": "Kiểm tra tooltip tên menu khi dùng phím Tab đưa focus vào icon menu và đóng bằng phím Esc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Dùng phím Tab đưa focus vào một icon menu",
+    "Nhấn phím Esc"
+   ],
+   "ket_qua": [
+    "Bước 2: hiển thị tooltip tên menu",
+    "Bước 3: tooltip đóng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-08 (AC3)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đang thu gọn.",
+   "mo_ta": "Kiểm tra khối người dùng chỉ còn avatar khi Sidebar thu gọn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Khối người dùng chỉ còn avatar, không hiện họ tên và email"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-08 (AC3)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đã thu gọn.",
+   "mo_ta": "Kiểm tra Sidebar giữ trạng thái thu gọn sau khi chuyển màn hình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click nút thu gọn Sidebar",
+    "Click menu Quản lý camera trên Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar vẫn ở trạng thái thu gọn sau khi sang màn Quản lý camera"
+   ],
+   "ghi_chu": "Chờ xác nhận M5 / Q-61: SRS chưa nêu việc nhớ trạng thái thu gọn.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-09 (AC3)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đã thu gọn.",
+   "mo_ta": "Kiểm tra Sidebar giữ trạng thái thu gọn sau khi tải lại trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click nút thu gọn Sidebar",
+    "Tải lại trang (F5)"
+   ],
+   "ket_qua": [
+    "Sidebar vẫn ở trạng thái thu gọn"
+   ],
+   "ghi_chu": "Chờ xác nhận M5 / Q-61.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-09 (AC3)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đã thu gọn.",
+   "mo_ta": "Kiểm tra Sidebar giữ trạng thái thu gọn khi mở Web ở tab mới",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click nút thu gọn Sidebar",
+    "Mở Web quản trị Momora ở tab mới"
+   ],
+   "ket_qua": [
+    "Sidebar ở tab mới vẫn ở trạng thái thu gọn"
+   ],
+   "ghi_chu": "Chờ xác nhận M5 / Q-61.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-09 (AC3)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar đã thu gọn.",
+   "mo_ta": "Kiểm tra Sidebar mở rộng lại khi xóa dữ liệu đã lưu của trình duyệt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click nút thu gọn Sidebar",
+    "Xóa dữ liệu duyệt web của trang (Clear site data) nhưng giữ phiên đăng nhập",
+    "Tải lại trang (F5)"
+   ],
+   "ket_qua": [
+    "Trang không báo lỗi",
+    "Sidebar hiển thị ở trạng thái mở rộng (rộng 296px)"
+   ],
+   "ghi_chu": "Chờ xác nhận M5 / Q-61.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-10 (AC3)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.moi02@momora.vn (Hoạt động, chưa có vai trò).",
+   "mo_ta": "Kiểm tra Sidebar của tài khoản chưa có vai trò không có menu chức năng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.moi02@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar chỉ có logo, khối người dùng và icon Đăng xuất",
+    "Không có mục menu chức năng nào"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-11 (AC4), TC-1.4-24 (gộp trùng); SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn họ tên \"Quản Trị Thử\".",
+   "mo_ta": "Kiểm tra avatar người dùng ở cuối Sidebar",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát khối người dùng ở cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Avatar tròn, có chấm xanh lá",
+    "Chữ trong avatar là chữ cái đầu của họ tên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-12 (AC5); Figma Sidebar"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn họ tên \"Quản Trị Thử\".",
+   "mo_ta": "Kiểm tra hiển thị họ tên người dùng ở cuối Sidebar",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát khối người dùng ở cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị họ tên \"Quản Trị Thử\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-12 (AC5)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn họ tên \"Quản Trị Thử\".",
+   "mo_ta": "Kiểm tra hiển thị email người dùng ở cuối Sidebar",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát khối người dùng ở cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị email \"sa.test01@momora.vn\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-12 (AC5)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra hiển thị icon Đăng xuất ở cuối Sidebar",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Quan sát khối người dùng ở cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị icon Đăng xuất bên cạnh thông tin người dùng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-12 (AC5); SRS ĐN 1.2.3"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ.",
+   "mo_ta": "Kiểm tra đăng xuất không hiển thị hộp xác nhận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click icon Đăng xuất trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị hộp xác nhận đăng xuất",
+    "Hệ thống đăng xuất ngay"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-13 (AC6); SRS ĐN 1.2.2"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ.",
+   "mo_ta": "Kiểm tra đăng xuất thành công về màn Đăng nhập không có thông báo lỗi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click icon Đăng xuất trên Sidebar",
+    "Quan sát màn hình"
+   ],
+   "ket_qua": [
+    "Hệ thống về màn Đăng nhập",
+    "Không hiển thị thông báo lỗi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-13 (AC6); SRS ĐN 1.2.1"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra đăng xuất khi đang ở màn Quản lý camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click menu Quản lý camera trên Sidebar",
+    "Click icon Đăng xuất trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống về màn Đăng nhập, không có thông báo lỗi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-14 (AC6)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, mở 2 tab: tab A ở Trang chủ, tab B ở màn Quản lý camera.",
+   "mo_ta": "Kiểm tra đăng xuất ở một tab thì tab còn lại tự về màn Đăng nhập",
+   "buoc": [
+    "Ở tab A, click icon Đăng xuất trên Sidebar",
+    "Chuyển sang tab B, không thao tác",
+    "Click một thao tác bất kỳ ở tab B"
+   ],
+   "ket_qua": [
+    "Tab B tự về màn Đăng nhập (hoặc về ngay khi thao tác)",
+    "Tab B không còn hiển thị dữ liệu của phiên cũ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-15 (AC6), TC-1.4-18 (gộp trùng); Bổ sung - bộ chức năng TC_DX_020"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đã đi từ Trang chủ sang màn Quản lý camera.",
+   "mo_ta": "Kiểm tra bấm Back của trình duyệt sau khi đăng xuất không xem lại được màn đã dùng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click menu Quản lý camera trên Sidebar",
+    "Click icon Đăng xuất trên Sidebar",
+    "Click nút Back của trình duyệt 2 lần"
+   ],
+   "ket_qua": [
+    "Không quay lại được Trang chủ hay màn Quản lý camera",
+    "Không thấy dữ liệu của màn trước",
+    "Vẫn ở màn Đăng nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-16 (AC6); Bổ sung - bộ chức năng TC_DX_017"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đã chép đường dẫn màn Quản lý camera, sau đó đăng xuất.",
+   "mo_ta": "Kiểm tra mở lại đường dẫn nội bộ đã chép sau khi đăng xuất phải đăng nhập lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Chép đường dẫn màn Quản lý camera",
+    "Click icon Đăng xuất trên Sidebar",
+    "Dán đường dẫn đã chép vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn Đăng nhập",
+    "Phải đăng nhập lại mới vào được màn Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-17 (AC6); Bổ sung - bộ chức năng TC_DX_018"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.moi02@momora.vn (Hoạt động, chưa có vai trò).",
+   "mo_ta": "Kiểm tra tài khoản chưa có vai trò gõ thẳng đường dẫn Quản lý camera bị chuyển về Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.moi02@momora.vn",
+    "Nhập trực tiếp đường dẫn màn Quản lý camera vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về Trang chủ",
+    "Không hiển thị màn chặn hay thông báo lỗi"
+   ],
+   "ghi_chu": "Chờ xác nhận M7 / Q-29: SRS chưa mô tả; Epic: chuyển về Trang chủ không báo gì.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-20 (AC7); Ma trận #16"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq01@momora.vn chỉ có quyền Xem danh sách và chi tiết tài khoản nhân viên (không có quyền xem camera).",
+   "mo_ta": "Kiểm tra tài khoản không có quyền xem camera gõ thẳng đường dẫn Quản lý camera bị chuyển về Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq01@momora.vn",
+    "Nhập trực tiếp đường dẫn màn Quản lý camera vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về Trang chủ",
+    "Không hiển thị màn chặn hay thông báo lỗi"
+   ],
+   "ghi_chu": "Chờ xác nhận M7 / Q-29.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.6-21 (AC7); Ma trận #16"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq01@momora.vn chỉ có quyền Xem danh sách và chi tiết tài khoản nhân viên.",
+   "mo_ta": "Kiểm tra tài khoản không có quyền xem camera gõ thẳng đường dẫn con của Quản lý camera bị chuyển về Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq01@momora.vn",
+    "Nhập trực tiếp một đường dẫn con của màn Quản lý camera (ví dụ màn chi tiết camera) vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về Trang chủ",
+    "Không hiển thị màn chặn hay thông báo lỗi"
+   ],
+   "ghi_chu": "Chờ xác nhận M7 / Q-29.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.6-21 (AC7)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, Sidebar mở rộng, ở Trang chủ.",
+   "mo_ta": "Kiểm tra thứ tự dùng phím Tab qua các phần tử Sidebar và Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Từ đầu trang, nhấn phím Tab liên tục và ghi thứ tự phần tử nhận focus"
+   ],
+   "ket_qua": [
+    "Thứ tự focus: logo, nút thu gọn, các mục menu, icon Đăng xuất, rồi nội dung Trang chủ",
+    "Vòng focus luôn thấy rõ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 1 - TC-1.6-24 (AC9)"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra icon Đăng xuất khi Sidebar thu gọn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click nút thu gọn Sidebar",
+    "Quan sát cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Icon Đăng xuất vẫn hiển thị khi Sidebar thu gọn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DX_002"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản sa.test01@momora.vn và nv.moi02@momora.vn đều Hoạt động.",
+   "mo_ta": "Kiểm tra đăng nhập bằng tài khoản khác sau khi đăng xuất",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click icon Đăng xuất trên Sidebar",
+    "Click nút \"Đăng nhập với Google\"",
+    "Chọn tài khoản nv.moi02@momora.vn tại cửa sổ chọn tài khoản Google"
+   ],
+   "ket_qua": [
+    "Cửa sổ chọn tài khoản Google hiển thị để chọn tài khoản (không tự đăng nhập lại tài khoản cũ)",
+    "Đăng nhập thành công bằng nv.moi02@momora.vn, lời chào đúng họ tên của tài khoản mới"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DX_010"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra double click icon Đăng xuất",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Double click nhanh icon Đăng xuất trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hệ thống đăng xuất bình thường, về màn Đăng nhập",
+    "Không báo lỗi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DX_011"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập.",
+   "mo_ta": "Kiểm tra đăng xuất khi mất kết nối mạng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Ngắt kết nối mạng của máy kiểm thử",
+    "Click icon Đăng xuất trên Sidebar",
+    "Bật lại mạng và tải lại trang"
+   ],
+   "ket_qua": [
+    "Bước 3: hiển thị thông báo lỗi hoặc không đăng xuất được, màn hình không bị treo",
+    "Bước 4: Web phản hồi đúng (về màn Đăng nhập hoặc vẫn đăng nhập tùy việc đăng xuất đã thực hiện được hay chưa)"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-31: chưa có câu thông báo khi mất kết nối.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DX_012"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, vừa đăng xuất.",
+   "mo_ta": "Kiểm tra tải lại trang (F5) sau khi đăng xuất",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google sa.test01@momora.vn",
+    "Click icon Đăng xuất trên Sidebar",
+    "Tải lại trang (F5)"
+   ],
+   "ket_qua": [
+    "Màn Đăng nhập vẫn hiển thị",
+    "Không tự đăng nhập lại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_DX_019"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq06@momora.vn có vai trò chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng.",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền xem khách hàng thấy menu Tài khoản khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq06@momora.vn",
+    "Click nhóm menu Quản lý tài khoản trên Sidebar"
+   ],
+   "ket_qua": [
+    "Nhóm Quản lý tài khoản chỉ có menu con Tài khoản khách hàng",
+    "Không có menu con Tài khoản nhân viên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_076; Ma trận #6"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq01@momora.vn chỉ có quyền Xem danh sách và chi tiết tài khoản nhân viên.",
+   "mo_ta": "Kiểm tra tài khoản không có quyền xem khách hàng không thấy menu Tài khoản khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq01@momora.vn",
+    "Click nhóm menu Quản lý tài khoản trên Sidebar"
+   ],
+   "ket_qua": [
+    "Nhóm Quản lý tài khoản không có menu con Tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_077; Ma trận #6"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.xemvt@momora.vn có vai trò chỉ có quyền Xem danh sách vai trò.",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền xem vai trò thấy menu Quản lý vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.xemvt@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu Quản lý vai trò",
+    "Sidebar không có nhóm Quản lý tài khoản và menu Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_079; Ma trận #11"
+  },
+  {
+   "nhom": "Story 1.6 - Sidebar theo quyền và Đăng xuất",
+   "tien_dieu_kien": "Tài khoản nv.pq16@momora.vn chỉ có quyền xem camera.",
+   "mo_ta": "Kiểm tra tài khoản không có quyền xem vai trò không thấy menu Quản lý vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.pq16@momora.vn",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar không có menu Quản lý vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_080; Ma trận #11"
+  },
+  {
+   "nhom": "Story 1.7 - Khóa, mở khóa tài khoản nhân viên",
+   "tien_dieu_kien": "Tài khoản nv.tam01@momora.vn (Hoạt động) đang đăng nhập, đang ở Trang chủ.",
+   "mo_ta": "Kiểm tra tài khoản đang đăng nhập bị khóa thì bị chuyển về màn Đăng nhập ở lần thao tác kế tiếp",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.tam01@momora.vn",
+    "Nhờ Dev / Vận hành khóa tài khoản nv.tam01@momora.vn (hoặc Super Admin khóa nếu đã có màn Quản lý tài khoản)",
+    "Ở trình duyệt đang đăng nhập, click một liên kết bất kỳ trên Web"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn Đăng nhập, không mở màn vừa bấm",
+    "Tài khoản không thao tác tiếp được cho tới khi được mở khóa"
+   ],
+   "ghi_chu": "Epic 2 (Story 2.1) chuyển về màn Đăng nhập ngay không cần thao tác - xem file Epic 2. Chờ xác nhận M8.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.7-03, TC-1.7-04 (AC2); SRS QLTK 1.4.2"
+  },
+  {
+   "nhom": "Story 1.7 - Khóa, mở khóa tài khoản nhân viên",
+   "tien_dieu_kien": "Tài khoản nv.tam01@momora.vn đang ở trạng thái Đã khóa.",
+   "mo_ta": "Kiểm tra đăng nhập lại thành công sau khi tài khoản được mở khóa",
+   "buoc": [
+    "Nhờ Dev / Vận hành mở khóa tài khoản nv.tam01@momora.vn",
+    "Truy cập đường dẫn Web quản trị Momora",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.tam01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 1 - TC-1.7-07 (AC3); Bổ sung - bộ chức năng TC_DN_044; SRS QLTK 1.5"
+  },
+  {
+   "nhom": "Story 1.7 - Khóa, mở khóa tài khoản nhân viên",
+   "tien_dieu_kien": "Tài khoản nv.tam01@momora.vn đã đăng nhập ở tab A (Trang chủ), sau đó bị khóa và bị chuyển về màn Đăng nhập khi thao tác.",
+   "mo_ta": "Kiểm tra phiên đăng nhập cũ không tự sống lại sau khi tài khoản được mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google nv.tam01@momora.vn ở tab A",
+    "Nhờ Dev / Vận hành khóa tài khoản rồi mở khóa lại",
+    "Ở tab A (chưa đăng nhập lại), click một liên kết bất kỳ"
+   ],
+   "ket_qua": [
+    "Tab A chuyển về màn Đăng nhập",
+    "Phải đăng nhập lại bằng Google mới vào được Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 1 - TC-1.7-07 (AC3)"
+  }
+ ]
+}

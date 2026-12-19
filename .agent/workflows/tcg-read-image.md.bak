@@ -1,0 +1,16 @@
+---
+description: Phân tích ảnh trong thư mục images và đối chiếu với nội dung slide_full.pptx
+---
+
+Thực hiện quy trình đối chiếu hình ảnh cho bài thuyết trình TCG:
+
+1. **Đọc ngữ cảnh đầu vào:**
+   - Quét và xem/phân tích toàn bộ các file ảnh trong thư mục `./claude_docs/tcg/images`[cite: 1].
+   - Đọc nội dung văn bản của từng slide trong file `./claude_docs/tcg/slide_full.pptx` (dùng `python-pptx` để trích xuất nội dung từng slide theo số thứ tự)[cite: 1].
+
+2. **Xử lý:**
+   - Đối chiếu nội dung trực quan của từng file ảnh với nội dung của từng slide trong `slide_full.pptx` để xác định ảnh nào khớp với slide nào[cite: 1].
+
+3. **Đầu ra:**
+   - Trình bày **bảng nhận xét và đối chiếu** (Tên file ảnh | Mô tả nội dung ảnh | Slide tương ứng | Đề xuất vị trí/bố cục chèn)[cite: 1].
+   - Nêu kế hoạch chèn ảnh vào slide và dừng lại chờ người dùng xem xét, quyết định trước khi chỉnh sửa file `slide_full.pptx`[cite: 1].

@@ -1,0 +1,515 @@
+{
+ "file": "09_xoa_tk_nhan_vien",
+ "ma": "NV_XOA",
+ "chuc_nang": "Xóa tài khoản nhân viên",
+ "nguon": [
+  "docs/web_momora_quan_ly_tk.docx mục 1.6",
+  "pdr/srs_tai_khoan_nhan_vien.md mục 6",
+  "docs/web_momora_dang_nhap_v1.2.docx mục 1.1",
+  "pdr/ma_tran_phan_quyen.md #5"
+ ],
+ "tom_tat": "Người có quyền Xóa TK nhân viên xóa tài khoản đang ở trạng thái Đã khóa qua popup xác nhận; tài khoản bị xóa khỏi hệ thống, email đó đăng nhập nhận thông báo \"Tài khoản không tồn tại...\" và không được tự tạo lại.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là @momora.vn (theo dữ liệu mẫu trên Figma).",
+  "Bộ dữ liệu test: Super Admin sa.test01@momora.vn và sa.test02@momora.vn; IT vận hành it.test01@momora.vn; CSKH cskh.test01@momora.vn; TK nhân viên Hoạt động nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH); TK nhân viên Đã khóa nv.khoa01@momora.vn (Họ tên \"Lê Văn Khóa\", Mã NV \"NV0102\", SĐT 0901234562, vai trò CSKH).",
+  "Vai trò được cấu hình được: TC phân quyền viết theo quyền trong ma trận (vai trò có/không có quyền), riêng mapping mặc định IT vận hành/CSKH viết theo ma trận phân quyền v1.",
+  "Tên vai trò dùng theo SRS v1.2: CSKH (trước là Lễ tân), IT vận hành (trước là Nhân viên IT).",
+  "Có toast thông báo sau khi xóa thành công (SRS không ghi rõ).",
+  "Nội dung popup Xóa chờ BA sửa (Q-17); kết quả mong muốn chỉ kiểm tra có nội dung xác nhận xóa kèm email."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-12",
+  "Q-13",
+  "Q-17",
+  "Q-24"
+ ],
+ "module": "Quản lý tài khoản nhân viên",
+ "testcases": [
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra icon Xóa hiển thị trên dòng tài khoản Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK nv.khoa01 hiển thị icon Xóa (thùng rác, màu đỏ)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.6.1 Điều kiện đặc biệt; Figma 408-35187"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra icon Xóa không hiển thị trên dòng tài khoản Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK nv.hoatdong01 không hiển thị icon Xóa"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: Figma hiển thị icon Xóa mờ (disable) thay vì ẩn",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.6.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra click icon Xóa mở popup xác nhận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị popup xác nhận \"Xóa tài khoản\", nền phía sau bị làm mờ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.6.2 bước 1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra tiêu đề popup Xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Tiêu đề popup hiển thị \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.6.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra nội dung xác nhận của popup Xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Popup hiển thị nội dung xác nhận xóa tài khoản kèm email \"nv.khoa01@momora.vn\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-17: SRS ghi nội dung popup Xóa giống hệt popup Khóa (\"Bạn có chắc chắn muốn khóa tài khoản [Email đăng nhập]? ...\") - nghi chép nhầm",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.6.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra hiển thị nút \"Xóa tài khoản\" trên popup",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.6.4 #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra hiển thị nút \"Hủy\" trên popup",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Hủy\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.6.4 #4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra xóa tài khoản thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "TK nv.khoa01 không còn hiển thị trong Danh sách nhân viên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.6.1 Điều kiện đầu ra; SRS QLTK 1.6.2 bước 2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra thông báo sau khi xóa thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Hiển thị toast thông báo xóa thành công ở góc trên bên phải, tự đóng sau 3 giây"
+   ],
+   "ghi_chu": "SRS không mô tả toast sau khi xóa; giả định có toast thành công theo quy tắc chung",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra tìm kiếm tài khoản đã xóa không có kết quả",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup",
+    "Nhập \"nv.khoa01@momora.vn\" vào ô Tìm kiếm",
+    "Click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Hiển thị \"Không tìm thấy kết quả.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.6.2 bước 2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra click \"Hủy\" không xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Hủy\""
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "TK nv.khoa01 vẫn hiển thị trong danh sách với trạng thái \"Đã khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.6.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra click icon X không xóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click icon X trên popup (nếu có)"
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "TK nv.khoa01 vẫn còn trong danh sách"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.6.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra badge tổng số tài khoản giảm sau khi xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Ghi nhận giá trị badge số lượng",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Giá trị badge giảm 1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma 408-35187"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra double click nút \"Xóa tài khoản\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Double click nhanh nút \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Tài khoản bị xóa 1 lần, không hiển thị lỗi cho lần click thứ 2"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại 2 TK Hoạt động nv.bulk07, nv.bulk08",
+   "mo_ta": "Kiểm tra nút \"Xóa\" trên thanh thao tác nhanh khi chọn hàng loạt tài khoản Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tick checkbox tại 2 dòng nv.bulk07, nv.bulk08",
+    "Click nút \"Xóa\" trên thanh thao tác nhanh"
+   ],
+   "ket_qua": [
+    "Hệ thống không xóa tài khoản Hoạt động (chỉ xóa được TK Đã khóa)",
+    "Hiển thị thông báo hoặc nút \"Xóa\" bị disable"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-13: thao tác nhanh có \"Xóa\" nhưng chỉ chọn được TK Hoạt động",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #1; 1.6.1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra email của tài khoản đã xóa đăng nhập Web bị chặn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup",
+    "Mở trình duyệt khác, click \"Đăng nhập với Google\" và chọn tài khoản nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Không chuyển màn hình",
+    "Hiển thị lỗi inline dưới nút đăng nhập: \"Tài khoản không tồn tại. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2, 1.1.4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra hệ thống không tự tạo lại tài khoản cho email đã xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup",
+    "nv.khoa01@momora.vn thử đăng nhập Google ở trình duyệt khác",
+    "sa.test01 tải lại Danh sách nhân viên và tìm \"nv.khoa01\""
+   ],
+   "ket_qua": [
+    "Không có tài khoản nv.khoa01 nào được tạo lại",
+    "Hiển thị \"Không tìm thấy kết quả.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.2 Quy tắc bổ sung"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH). Vai trò \"Vai trò Test Xóa NV\" chỉ được gán cho nv.khoa01",
+   "mo_ta": "Kiểm tra xóa được vai trò sau khi xóa tài khoản duy nhất đang dùng vai trò đó",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup",
+    "Click menu Quản lý vai trò",
+    "Click Xóa vai trò \"Vai trò Test Xóa NV\"",
+    "Click \"Xóa vai trò\" trên popup"
+   ],
+   "ket_qua": [
+    "Hiển thị popup xác nhận xóa vai trò (không còn báo đang gán cho tài khoản)",
+    "Xóa vai trò thành công"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS Vai trò 5.1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra số tài khoản của vai trò giảm trên màn Quản lý vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup",
+    "Click menu Quản lý vai trò"
+   ],
+   "ket_qua": [
+    "Cột Tài khoản của vai trò CSKH giảm 1, không còn avatar của nv.khoa01"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS Vai trò 1.4 #6"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. TK nv.daxoa02@momora.vn đã bị xóa",
+   "mo_ta": "Kiểm tra thêm lại tài khoản với email đã bị xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click \"Thêm tài khoản\"",
+    "Nhập Họ và tên, Email = \"nv.daxoa02@momora.vn\", SĐT, Vai trò hợp lệ",
+    "Click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống xử lý theo quy tắc được BA xác nhận (theo SRS QLTK: email không còn tồn tại nên tạo được)"
+   ],
+   "ghi_chu": "Câu hỏi mới: email đã xóa không được tự tạo lại khi đăng nhập, nhưng Super Admin có được tạo lại thủ công không",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.2; SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra thông báo khi mất kết nối máy chủ lúc xác nhận xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Ngắt kết nối mạng",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Hiển thị toast: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "TK nv.khoa01 vẫn còn trong danh sách"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH). sa.test02@momora.vn đăng nhập ở trình duyệt khác",
+   "mo_ta": "Kiểm tra 2 người cùng xóa một tài khoản",
+   "buoc": [
+    "sa.test01 và sa.test02@momora.vn cùng mở popup Xóa TK nv.khoa01",
+    "sa.test02@momora.vn click \"Xóa tài khoản\"",
+    "sa.test01 click \"Xóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Lần xóa của sa.test01 không gây lỗi hệ thống",
+    "Hiển thị thông báo tài khoản không còn tồn tại (hoặc tải lại danh sách)",
+    "TK chỉ bị xóa 1 lần"
+   ],
+   "ghi_chu": "Câu hỏi mới: SRS TK nhân viên chưa có thông báo cho trường hợp này",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.6.2"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH). sa.test02@momora.vn đăng nhập ở trình duyệt khác",
+   "mo_ta": "Kiểm tra xác nhận xóa khi tài khoản vừa được người khác mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "sa.test02@momora.vn mở khóa TK nv.khoa01",
+    "sa.test01 click \"Xóa tài khoản\" trên popup đang mở"
+   ],
+   "ket_qua": [
+    "Hệ thống không xóa tài khoản đang Hoạt động",
+    "Hiển thị thông báo lỗi và tải lại danh sách; TK nv.khoa01 ở trạng thái Hoạt động"
+   ],
+   "ghi_chu": "Kiểm tra ràng buộc \"chỉ xóa TK Đã khóa\" ở phía máy chủ",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.6.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq06@momora.vn gán vai trò có quyền Xem và Xóa TK nhân viên",
+   "mo_ta": "Kiểm tra vai trò có quyền Xóa xóa được tài khoản",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq06@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "TK nv.khoa01 bị xóa khỏi danh sách"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #5"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq01@momora.vn có quyền Xem nhưng không có quyền Xóa TK nhân viên",
+   "mo_ta": "Kiểm tra vai trò không có quyền Xóa không thấy icon Xóa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị icon Xóa trên dòng TK Đã khóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #5"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq01@momora.vn không có quyền Xóa TK nhân viên",
+   "mo_ta": "Kiểm tra gọi trực tiếp API xóa tài khoản khi không có quyền",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Gửi trực tiếp request API xóa TK nv.khoa01@momora.vn (token của nv.pq01)"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403)",
+    "Tài khoản không bị xóa"
+   ],
+   "ghi_chu": "Cần tài liệu API để thực hiện",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #5"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra gọi trực tiếp API xóa tài khoản đang Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Gửi trực tiếp request API xóa TK nv.hoatdong01@momora.vn (token của Super Admin)"
+   ],
+   "ket_qua": [
+    "API trả về lỗi, tài khoản Hoạt động không bị xóa"
+   ],
+   "ghi_chu": "Cần tài liệu API để thực hiện",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.6.1 Điều kiện đặc biệt; Ma trận #5"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK it.test01@momora.vn có vai trò mặc định IT vận hành",
+   "mo_ta": "Kiểm tra vai trò IT vận hành mặc định xóa được tài khoản nhân viên",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google it.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Xóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Xóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "TK bị xóa khỏi danh sách"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS QLTK 1.6 chỉ ghi tác nhân Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #5"
+  }
+ ]
+}

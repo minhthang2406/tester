@@ -1,0 +1,476 @@
+{
+ "file": "08_mo_khoa_tk_nhan_vien",
+ "ma": "NV_MOKHOA",
+ "chuc_nang": "Mở khóa tài khoản nhân viên",
+ "nguon": [
+  "docs/web_momora_quan_ly_tk.docx mục 1.5",
+  "pdr/srs_tai_khoan_nhan_vien.md mục 5",
+  "pdr/ma_tran_phan_quyen.md #4",
+  "Figma node 414-41746"
+ ],
+ "tom_tat": "Người có quyền Khóa/Mở khóa TK nhân viên click icon Mở khóa trên dòng tài khoản Đã khóa, xác nhận trên popup; tài khoản chuyển sang Hoạt động và đăng nhập lại được với vai trò cũ.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là @momora.vn (theo dữ liệu mẫu trên Figma).",
+  "Bộ dữ liệu test: Super Admin sa.test01@momora.vn và sa.test02@momora.vn; IT vận hành it.test01@momora.vn; CSKH cskh.test01@momora.vn; TK nhân viên Hoạt động nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH); TK nhân viên Đã khóa nv.khoa01@momora.vn (Họ tên \"Lê Văn Khóa\", Mã NV \"NV0102\", SĐT 0901234562, vai trò CSKH).",
+  "Vai trò được cấu hình được: TC phân quyền viết theo quyền trong ma trận (vai trò có/không có quyền), riêng mapping mặc định IT vận hành/CSKH viết theo ma trận phân quyền v1.",
+  "Tên vai trò dùng theo SRS v1.2: CSKH (trước là Lễ tân), IT vận hành (trước là Nhân viên IT).",
+  "Có toast thông báo sau khi mở khóa thành công (SRS không ghi rõ).",
+  "Không có mở khóa hàng loạt (chọn hàng loạt chỉ áp dụng TK Hoạt động)."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-24"
+ ],
+ "module": "Quản lý tài khoản nhân viên",
+ "testcases": [
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra icon Mở khóa hiển thị trên dòng tài khoản Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK nv.khoa01 hiển thị icon Mở khóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.5.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra icon Mở khóa không hiển thị trên dòng tài khoản Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Dòng TK nv.hoatdong01 không hiển thị icon Mở khóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.5.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra click icon Mở khóa mở popup xác nhận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị popup xác nhận \"Mở khóa tài khoản\", nền phía sau bị làm mờ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.5.2 bước 1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra tiêu đề popup Mở khóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Tiêu đề popup hiển thị \"Mở khóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.5.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra nội dung xác nhận của popup Mở khóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Popup hiển thị nội dung: \"Bạn có chắc chắn muốn mở khóa tài khoản nv.khoa01@momora.vn?\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.5.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra nút xác nhận trên popup",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Mở khóa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: Figma ghi nhãn nút là \"Mở khoá\"",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.5.4 #3; Figma 414-41746"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra nút hủy trên popup",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Hủy\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: Figma ghi nhãn nút là \"Discard\"",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.5.4 #4; Figma 414-41746"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra icon X và icon ổ khóa trên popup",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị icon ổ khóa ở đầu popup",
+    "Hiển thị icon X ở góc trên bên phải popup"
+   ],
+   "ghi_chu": "Theo Figma; SRS không mô tả",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma 414-41746"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra mở khóa tài khoản thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Mở khóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "TK nv.khoa01 chuyển trạng thái từ \"Đã khóa\" sang \"Hoạt động\" (màu xanh)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.5.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra icon thao tác thay đổi sau khi mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Mở khóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Dòng TK nv.khoa01 hiển thị icon Khóa",
+    "Không còn icon Mở khóa và icon Xóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.4.1, 1.6.1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra thông báo sau khi mở khóa thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Mở khóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Hiển thị toast thông báo mở khóa thành công ở góc trên bên phải, tự đóng sau 3 giây"
+   ],
+   "ghi_chu": "SRS không mô tả toast sau khi mở khóa; giả định có toast thành công theo quy tắc chung",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra click \"Hủy\" không mở khóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Hủy\""
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "TK nv.khoa01 vẫn ở trạng thái \"Đã khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.5.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra click icon X không mở khóa tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click icon X trên popup"
+   ],
+   "ket_qua": [
+    "Popup đóng",
+    "TK nv.khoa01 vẫn ở trạng thái \"Đã khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.5.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra checkbox chọn hàng loạt khả dụng sau khi mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Mở khóa tài khoản\" trên popup",
+    "Tick checkbox tại dòng TK nv.khoa01"
+   ],
+   "ket_qua": [
+    "Checkbox tick được (tài khoản đã Hoạt động)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra không có thao tác mở khóa hàng loạt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Tick checkbox tại dòng TK nv.khoa01"
+   ],
+   "ket_qua": [
+    "Checkbox của TK Đã khóa ở trạng thái disable, không có nút \"Mở khóa\" trên thanh thao tác nhanh"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.1.4 Bảng #1, 1.5.1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra double click nút \"Mở khóa tài khoản\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Double click nhanh nút \"Mở khóa tài khoản\""
+   ],
+   "ket_qua": [
+    "Chỉ thực hiện mở khóa 1 lần, không hiển thị lỗi",
+    "TK ở trạng thái \"Hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra ghi nhận Người cập nhật và Thời gian cập nhật khi mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Mở khóa tài khoản\" trên popup",
+    "Kiểm tra bản ghi TK trong CSDL/API"
+   ],
+   "ket_qua": [
+    "Người cập nhật = sa.test01@momora.vn",
+    "Thời gian cập nhật = thời điểm xác nhận mở khóa"
+   ],
+   "ghi_chu": "Kiểm tra qua DB/API",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Audit Log"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra tài khoản sau khi mở khóa đăng nhập được",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Mở khóa tài khoản\" trên popup",
+    "Mở trình duyệt khác, click \"Đăng nhập với Google\" và chọn tài khoản nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Đăng nhập thành công, chuyển vào Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.5.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra vai trò và thông tin tài khoản được giữ nguyên sau khi mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Click nút \"Mở khóa tài khoản\" trên popup",
+    "Đăng nhập bằng tài khoản Google nv.khoa01@momora.vn ở trình duyệt khác"
+   ],
+   "ket_qua": [
+    "Họ và tên, Mã NV, SĐT, Vai trò của nv.khoa01 không thay đổi so với trước khi khóa",
+    "Menu hiển thị theo quyền của vai trò CSKH"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.5.2"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. nv.khoa02@momora.vn bị khóa khi đang đăng nhập (phiên đã bị hủy)",
+   "mo_ta": "Kiểm tra khóa rồi mở khóa liên tiếp một tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa02",
+    "Click nút \"Mở khóa tài khoản\" trên popup",
+    "Click icon Khóa tại dòng TK nv.khoa02",
+    "Click \"Khóa tài khoản\"",
+    "Click icon Mở khóa tại dòng TK nv.khoa02",
+    "Click nút \"Mở khóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Mỗi lần thao tác trạng thái chuyển đúng: Đã khóa → Hoạt động → Đã khóa → Hoạt động",
+    "nv.khoa02 đăng nhập được sau lần mở khóa cuối"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.4, 1.5"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH)",
+   "mo_ta": "Kiểm tra thông báo khi mất kết nối máy chủ lúc xác nhận mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "Ngắt kết nối mạng",
+    "Click nút \"Mở khóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "Hiển thị toast: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "TK vẫn ở trạng thái \"Đã khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa (vai trò CSKH). sa.test02@momora.vn đăng nhập ở trình duyệt khác",
+   "mo_ta": "Kiểm tra xác nhận mở khóa khi tài khoản đã bị người khác xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01@momora.vn",
+    "sa.test02@momora.vn xóa TK nv.khoa01",
+    "sa.test01 click \"Mở khóa tài khoản\" trên popup đang mở"
+   ],
+   "ket_qua": [
+    "Hệ thống không mở khóa, hiển thị thông báo tài khoản không còn tồn tại",
+    "Danh sách được tải lại, không còn TK nv.khoa01"
+   ],
+   "ghi_chu": "Câu hỏi mới: SRS TK nhân viên chưa có thông báo cho trường hợp này",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.5.2"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq05@momora.vn gán vai trò có quyền Xem và Khóa/Mở khóa TK nhân viên",
+   "mo_ta": "Kiểm tra vai trò có quyền Khóa/Mở khóa mở khóa được tài khoản",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq05@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01",
+    "Click nút \"Mở khóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "TK nv.khoa01 chuyển sang \"Hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #4"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq01@momora.vn có quyền Xem nhưng không có quyền Khóa/Mở khóa TK nhân viên",
+   "mo_ta": "Kiểm tra vai trò không có quyền Khóa/Mở khóa không thấy icon Mở khóa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị icon Mở khóa trên dòng TK Đã khóa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #4"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq01@momora.vn không có quyền Khóa/Mở khóa TK nhân viên",
+   "mo_ta": "Kiểm tra gọi trực tiếp API mở khóa tài khoản khi không có quyền",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Gửi trực tiếp request API mở khóa TK nv.khoa01 (token của nv.pq01)"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403)",
+    "TK vẫn Đã khóa"
+   ],
+   "ghi_chu": "Cần tài liệu API để thực hiện",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #4"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK it.test01@momora.vn có vai trò mặc định IT vận hành",
+   "mo_ta": "Kiểm tra vai trò IT vận hành mặc định mở khóa được tài khoản nhân viên",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google it.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Mở khóa tại dòng TK nv.khoa01",
+    "Click nút \"Mở khóa tài khoản\" trên popup"
+   ],
+   "ket_qua": [
+    "TK chuyển sang \"Hoạt động\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS QLTK 1.5 chỉ ghi tác nhân Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #4"
+  }
+ ]
+}

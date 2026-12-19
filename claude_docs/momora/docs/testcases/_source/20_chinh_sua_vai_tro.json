@@ -1,0 +1,1319 @@
+{
+ "file": "20_chinh_sua_vai_tro",
+ "ma": "VT_SUA",
+ "module": "Quản lý vai trò",
+ "chuc_nang": "Chỉnh sửa vai trò",
+ "nguon": [
+  "docs/web_momora_quan_ly_vai_tro.docx mục 4",
+  "pdr/srs_vai_tro.md",
+  "pdr/srs_chung.md",
+  "pdr/ma_tran_phan_quyen.md",
+  "Figma node 438-34494 (Chi tiết vai trò/ Edit)"
+ ],
+ "tom_tat": "Super Admin sửa Tên (trừ vai trò mặc định), Mô tả và danh sách quyền; kiểm tra như Thêm (trùng loại trừ chính nó), phải còn ít nhất 1 quyền. Quyền mới áp dụng cho mọi tài khoản thuộc vai trò khi họ tải lại trang/chuyển màn. Có cảnh báo khi rời màn chưa lưu.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là @momora.vn (theo dữ liệu mẫu trên Figma).",
+  "Danh sách quyền dùng theo ma trận phân quyền v1: 6 nhóm (Quản lý TK nhân viên, Quản lý TK khách hàng, Quản lý vai trò, Quản lý camera, Gán camera, App Khách hàng), 22 quyền nhân viên + 7 quyền App KH. Figma đang hiển thị danh sách quyền khác (Q-09).",
+  "Quyền \"Xem chi tiết vai trò\" mà SRS nhắc tới được gộp trong quyền #11 \"Xem danh sách vai trò\" của ma trận (ma trận không có quyền riêng).",
+  "Khi người dùng không có quyền truy cập trực tiếp URL, hệ thống chặn truy cập (chuyển về Trang chủ hoặc hiển thị trang không có quyền); SRS chưa mô tả cụ thể.",
+  "Khi 2 người cùng sửa một vai trò, lần lưu sau ghi đè lần lưu trước.",
+  "Quyền \"Chỉnh sửa mô tả vai trò\" (#13) và \"Phân quyền cho vai trò\" (#14) được tách biệt trên UI."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-03",
+  "Q-04",
+  "Q-09",
+  "Q-21"
+ ],
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra mở màn Chỉnh sửa vai trò từ icon Chỉnh sửa tại danh sách",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Hiển thị màn Chỉnh sửa vai trò của \"Vai trò Kiểm thử 01\" với dữ liệu hiện tại"
+   ],
+   "ghi_chu": "SRS 1.2 ghi icon Sửa mở màn Chi tiết vai trò; TC theo 4.2.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra chuyển sang chế độ chỉnh sửa từ nút \"Chỉnh sửa\" tại Chi tiết vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click tên \"Vai trò Kiểm thử 01\"",
+    "Click \"Chỉnh sửa\""
+   ],
+   "ket_qua": [
+    "Màn hình chuyển sang chế độ chỉnh sửa",
+    "Dữ liệu hiện tại giữ nguyên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra trường Tên vai trò hiển thị giá trị hiện tại và cho phép sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Tên vai trò hiển thị \"Vai trò Kiểm thử 01\"",
+    "Ô Tên vai trò cho phép nhập/sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra trường Mô tả hiển thị giá trị hiện tại và cho phép sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Mô tả hiển thị \"Vai trò dùng cho kiểm thử\"",
+    "Ô Mô tả cho phép nhập/sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra bộ đếm ký tự Mô tả hiển thị đúng số ký tự hiện tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Bộ đếm hiển thị \"25/255\" (độ dài \"Vai trò dùng cho kiểm thử\")"
+   ],
+   "ghi_chu": "Giả định màn Sửa dùng cùng bộ đếm như màn Thêm.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 3.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra checkbox quyền hiển thị theo dữ liệu đã lưu và cho phép thao tác",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "3 quyền đã cấp ở trạng thái tích",
+    "Các checkbox cho phép click thay đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #3, #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra nút \"Hủy\" disable khi chưa có thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Nút \"Hủy\" ở trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.4 #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra nút \"Lưu\" disable khi chưa có thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" ở trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra nút \"Hủy\" enable khi có thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Mô tả mới\""
+   ],
+   "ket_qua": [
+    "Nút \"Hủy\" chuyển sang enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.4 #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra nút \"Lưu\" enable khi có thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Tích thêm quyền \"Xem sơ đồ camera\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" chuyển sang enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra nút \"Lưu\" khi sửa rồi hoàn tác về giá trị ban đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Mô tả mới\"",
+    "Sửa Mô tả về lại \"Vai trò dùng cho kiểm thử\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" trở về disable (không còn thay đổi)"
+   ],
+   "ghi_chu": "Giả định so sánh với dữ liệu gốc; nếu hệ thống chỉ ghi nhận \"đã chạm\" thì cần BA xác nhận.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.4 #6"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra xóa trống Tên vai trò khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Để trống Tên vai trò",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Tên vai trò không được để trống.\"",
+    "Không cập nhật vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra Tên vai trò chỉ gồm khoảng trắng khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập 5 dấu cách vào Tên vai trò",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Tên vai trò không được để trống.\"",
+    "Không cập nhật vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra sửa Tên vai trò 50 ký tự (biên trên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập Tên vai trò: \"Vai trò Kiểm thử độ dài năm mươi ký tự abcdefghijk\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Tên lưu đủ 50 ký tự"
+   ],
+   "ghi_chu": "Chuỗi test đúng 50 ký tự.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra sửa Tên vai trò 51 ký tự (vượt biên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập Tên vai trò: \"Vai trò Kiểm thử độ dài năm mươi mốt ký tự abcdefgh\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Tên vai trò không được vượt quá 50 ký tự.\"",
+    "Không cập nhật vai trò"
+   ],
+   "ghi_chu": "Chuỗi test đúng 51 ký tự.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra sửa Tên trùng tên vai trò khác",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập Tên vai trò: \"Vai trò Kiểm thử 02\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Tên vai trò đã tồn tại.\"",
+    "Không cập nhật vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra sửa Tên trùng vai trò khác nhưng khác chữ hoa/thường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập Tên vai trò: \"vai trò kiểm thử 02\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Tên vai trò đã tồn tại.\"",
+    "Không cập nhật vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra sửa Tên trùng tên vai trò hệ thống \"Super Admin\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập Tên vai trò: \"Super Admin\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Tên vai trò đã tồn tại.\"",
+    "Không cập nhật vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra sửa Tên chỉ đổi chữ hoa/thường của chính vai trò đang sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập Tên vai trò: \"VAI TRÒ KIỂM THỬ 01\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\" (không báo trùng với chính nó)",
+    "Tên mới \"VAI TRÒ KIỂM THỬ 01\" hiển thị ở Chi tiết và danh sách"
+   ],
+   "ghi_chu": "Kiểm tra trùng loại trừ chính vai trò đang sửa (SRS 4.2).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra sửa Tên thêm khoảng trắng đầu/cuối vào tên của chính vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập Tên vai trò: \"  Vai trò Kiểm thử 01  \"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Không báo lỗi trùng",
+    "Tên lưu là \"Vai trò Kiểm thử 01\" (đã trim)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Tồn tại vai trò \"Vai trò Kiểm thử 02\"",
+   "mo_ta": "Kiểm tra sửa Tên thành tên mới hợp lệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Tên vai trò hiện tại",
+    "Nhập Tên vai trò: \"Vai trò Kiểm thử 01 Đã sửa\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Chi tiết vai trò tải lại, Tên hiển thị \"Vai trò Kiểm thử 01 Đã sửa\"",
+    "Danh sách vai trò hiển thị tên mới"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 2-3; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra giữ nguyên Tên của chính vai trò, chỉ sửa Mô tả",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Mô tả cập nhật 01\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Không báo lỗi trùng tên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Tên vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra lỗi inline Tên vai trò tự xóa khi người dùng sửa lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa trống Tên vai trò",
+    "Click nút \"Lưu\"",
+    "Nhập Tên vai trò \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Sau bước 5: hiển thị lỗi \"Tên vai trò không được để trống.\"",
+    "Sau bước 6: lỗi biến mất"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mô tả vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra sửa Mô tả 255 ký tự (biên trên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa Mô tả hiện tại",
+    "Nhập Mô tả chuỗi đúng 255 ký tự",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Mô tả lưu đủ 255 ký tự"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mô tả vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra sửa Mô tả 256 ký tự (vượt biên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa Mô tả hiện tại",
+    "Nhập Mô tả chuỗi đúng 256 ký tự",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline: \"Mô tả vai trò không được vượt quá 255 ký tự.\"",
+    "Không cập nhật vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #2; 3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mô tả vai trò",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra xóa trống Mô tả (không bắt buộc)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa toàn bộ Mô tả",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Cột Mô tả ở danh sách để trống"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Danh sách quyền",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra bỏ hết quyền rồi Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Bỏ tích toàn bộ 3 quyền đang được cấp",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Vai trò phải có ít nhất 1 quyền.\"",
+    "Không cập nhật vai trò, vẫn giữ 3 quyền cũ"
+   ],
+   "ghi_chu": "Lưu ý SRS: màn Thêm báo lỗi inline \"Vui lòng chọn ít nhất 1 quyền.\", màn Sửa báo toast.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1; 4.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Danh sách quyền",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra bỏ quyền Xem danh sách bỏ toàn bộ quyền của nhóm khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Bỏ tích quyền \"Xem danh sách và chi tiết tài khoản khách hàng\""
+   ],
+   "ket_qua": [
+    "Quyền \"Thêm tài khoản khách hàng\" cũng bị bỏ tích",
+    "Checkbox nhóm \"QUẢN LÝ TÀI KHOẢN KHÁCH HÀNG\" về trạng thái không tích"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 2; 3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Danh sách quyền",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra chọn quyền thao tác tự chọn quyền Xem khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Tích quyền \"Thêm camera\" (nhóm Quản lý camera đang có quyền Xem)",
+    "Tích quyền \"Cấu hình xem camera (gán/gỡ camera, khung giờ, thời hạn)\" (nhóm Gán camera chưa có quyền nào)"
+   ],
+   "ket_qua": [
+    "Quyền \"Xem cấu hình gán camera\" tự động được tích",
+    "Quyền \"Xem danh sách và chi tiết camera\" vẫn tích"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 2; 3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Danh sách quyền",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra tích checkbox nhóm khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Tích checkbox nhóm \"QUẢN LÝ CAMERA\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Toàn bộ 5 quyền nhóm Quản lý camera được tích",
+    "Sau khi lưu: cột Số quyền hiển thị \"7 Quyền\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Danh sách quyền",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra thêm quyền App Khách hàng vào vai trò đang có quyền nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Tích quyền \"Xem camera\" trong nhóm APP KHÁCH HÀNG"
+   ],
+   "ket_qua": [
+    "Hệ thống không cho phép kết hợp quyền nhân viên và quyền App Khách hàng"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-21.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 3.1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra sửa Mô tả thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Mô tả cập nhật 02\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Chi tiết vai trò tải lại, Mô tả hiển thị \"Mô tả cập nhật 02\"",
+    "Cột Mô tả ở danh sách hiển thị \"Mô tả cập nhật 02\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra thêm quyền cập nhật Số quyền ở danh sách",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Tích thêm quyền \"Xem sơ đồ camera\"",
+    "Click nút \"Lưu\"",
+    "Click menu Quản lý vai trò trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Cột Số quyền của \"Vai trò Kiểm thử 01\" hiển thị \"4 Quyền\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra bớt quyền cập nhật Số quyền ở danh sách",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Bỏ tích quyền \"Thêm tài khoản khách hàng\"",
+    "Click nút \"Lưu\"",
+    "Click menu Quản lý vai trò trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Cột Số quyền hiển thị \"2 Quyền\"",
+    "Chi tiết vai trò hiển thị đúng 2 quyền còn lại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra toast cập nhật thành công tự đóng sau 3 giây",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Mô tả toast\"",
+    "Click nút \"Lưu\"",
+    "Quan sát toast trong 5 giây"
+   ],
+   "ket_qua": [
+    "Toast \"Cập nhật vai trò thành công.\" hiển thị góc trên bên phải",
+    "Toast tự đóng sau khoảng 3 giây"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra click \"Hủy\" khôi phục dữ liệu và không lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Tên thành \"Tên chưa lưu\"",
+    "Bỏ tích quyền \"Thêm tài khoản khách hàng\"",
+    "Click nút \"Hủy\""
+   ],
+   "ket_qua": [
+    "Tên trở về \"Vai trò Kiểm thử 01\"",
+    "Quyền \"Thêm tài khoản khách hàng\" trở về trạng thái tích",
+    "Dữ liệu trong hệ thống không thay đổi (kiểm tra lại ở danh sách)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.4 #5"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra double click nút \"Lưu\" khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Mô tả double\"",
+    "Click nhanh 2 lần nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Vai trò được cập nhật 1 lần",
+    "Không hiển thị lỗi cho lần click thứ 2"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra lưu thông tin audit khi chỉnh sửa vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Mô tả audit\"",
+    "Click nút \"Lưu\"",
+    "Kiểm tra bản ghi vai trò trong CSDL/API"
+   ],
+   "ket_qua": [
+    "Người cập nhật = sa.test01@momora.vn",
+    "Thời gian cập nhật = thời điểm lưu (GMT+7)",
+    "Người tạo/Thời gian tạo không thay đổi"
+   ],
+   "ghi_chu": "Kiểm tra qua DB/API.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Audit Log"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra Tên vai trò mặc định \"Super Admin\" là read-only khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Super Admin\"",
+    "Thử sửa ô Tên vai trò"
+   ],
+   "ket_qua": [
+    "Ô Tên vai trò không cho nhập/sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra danh sách quyền vai trò mặc định \"Super Admin\" là read-only khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Super Admin\"",
+    "Thử click các checkbox quyền và checkbox nhóm"
+   ],
+   "ket_qua": [
+    "Các checkbox quyền không thay đổi trạng thái"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1; Ma trận #14"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra sửa Mô tả vai trò mặc định \"Super Admin\" thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Super Admin\"",
+    "Sửa Mô tả thành \"Mô tả Super Admin - cập nhật\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Mô tả mới hiển thị ở danh sách vai trò dòng \"Super Admin\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1; Ma trận #13"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra Tên vai trò mặc định \"Khách hàng (chính)\" là read-only khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Khách hàng (chính)\"",
+    "Thử sửa ô Tên vai trò"
+   ],
+   "ket_qua": [
+    "Ô Tên vai trò không cho nhập/sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra danh sách quyền vai trò mặc định \"Khách hàng (chính)\" là read-only khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Khách hàng (chính)\"",
+    "Thử click các checkbox quyền và checkbox nhóm"
+   ],
+   "ket_qua": [
+    "Các checkbox quyền không thay đổi trạng thái"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1; Ma trận #14"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra sửa Mô tả vai trò mặc định \"Khách hàng (chính)\" thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Khách hàng (chính)\"",
+    "Sửa Mô tả thành \"Mô tả Khách hàng (chính) - cập nhật\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Mô tả mới hiển thị ở danh sách vai trò dòng \"Khách hàng (chính)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1; Ma trận #13"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra Tên vai trò mặc định \"Khách hàng (người thân)\" là read-only khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Khách hàng (người thân)\"",
+    "Thử sửa ô Tên vai trò"
+   ],
+   "ket_qua": [
+    "Ô Tên vai trò không cho nhập/sửa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra danh sách quyền vai trò mặc định \"Khách hàng (người thân)\" là read-only khi chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Khách hàng (người thân)\"",
+    "Thử click các checkbox quyền và checkbox nhóm"
+   ],
+   "ket_qua": [
+    "Các checkbox quyền không thay đổi trạng thái"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-04: SRS 1.1 cho phép sửa danh sách quyền của Khách hàng (người thân), SRS 4.1 và ma trận #14 thì không.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1; Ma trận #14"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra sửa Mô tả vai trò mặc định \"Khách hàng (người thân)\" thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Khách hàng (người thân)\"",
+    "Sửa Mô tả thành \"Mô tả Khách hàng (người thân) - cập nhật\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\"",
+    "Mô tả mới hiển thị ở danh sách vai trò dòng \"Khách hàng (người thân)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1; Ma trận #13"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Vai trò \"Vai trò Kiểm thử 15\" chỉ có quyền Xem danh sách và chi tiết camera, gán cho NV nv.test03@momora.vn đang đăng nhập ở trình duyệt B",
+   "mo_ta": "Kiểm tra thêm quyền có hiệu lực với NV thuộc vai trò sau khi tải lại trang",
+   "buoc": [
+    "Trình duyệt A: Super Admin thêm quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" cho \"Vai trò Kiểm thử 15\", Lưu",
+    "Trình duyệt B: nv.test03 nhấn F5",
+    "Quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar của nv.test03 hiển thị menu Quản lý tài khoản > \"Tài khoản khách hàng\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1 (Điều kiện đầu ra)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Vai trò \"Vai trò Kiểm thử 15\" có quyền Xem danh sách TK khách hàng và Xem camera, gán cho NV nv.test03 đang đăng nhập",
+   "mo_ta": "Kiểm tra bỏ quyền làm menu tương ứng bị ẩn với NV thuộc vai trò sau khi tải lại trang",
+   "buoc": [
+    "Trình duyệt A: Super Admin bỏ quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" của \"Vai trò Kiểm thử 15\", Lưu",
+    "Trình duyệt B: nv.test03 nhấn F5"
+   ],
+   "ket_qua": [
+    "Sidebar của nv.test03 không còn menu \"Tài khoản khách hàng\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. NV nv.test03 (vai trò \"Vai trò Kiểm thử 15\" có quyền Xem TK khách hàng) đang mở màn Danh sách khách hàng",
+   "mo_ta": "Kiểm tra NV đang ở màn hình bị mất quyền khi chuyển màn kế tiếp",
+   "buoc": [
+    "Trình duyệt A: Super Admin bỏ quyền Xem danh sách TK khách hàng của vai trò, Lưu",
+    "Trình duyệt B: nv.test03 click một menu khác rồi thử quay lại màn Danh sách khách hàng bằng URL"
+   ],
+   "ket_qua": [
+    "nv.test03 không còn truy cập được màn Danh sách khách hàng",
+    "Menu Tài khoản khách hàng bị ẩn sau khi chuyển màn"
+   ],
+   "ghi_chu": "SRS không mô tả hành vi khi người dùng đứng yên trên màn hình đã bị mất quyền.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. NV nv.test03 thuộc \"Vai trò Kiểm thử 15\" có quyền Xem và Thêm TK khách hàng",
+   "mo_ta": "Kiểm tra bỏ quyền thao tác làm nút tương ứng bị ẩn",
+   "buoc": [
+    "Super Admin bỏ quyền \"Thêm tài khoản khách hàng\" của \"Vai trò Kiểm thử 15\", Lưu",
+    "nv.test03 nhấn F5 tại màn Danh sách khách hàng"
+   ],
+   "ket_qua": [
+    "Không còn nút \"Thêm tài khoản người thân\"",
+    "Danh sách khách hàng vẫn xem được"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1; srs_chung - Bố cục"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. NV nv.test03 đang đăng nhập, thuộc \"Vai trò Kiểm thử 15\"",
+   "mo_ta": "Kiểm tra quyền mới chưa áp dụng khi NV chưa tải lại trang hoặc chuyển màn",
+   "buoc": [
+    "Super Admin thêm quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" cho \"Vai trò Kiểm thử 15\"",
+    "nv.test03 không thao tác, quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar của nv.test03 chưa thay đổi cho tới khi tải lại trang hoặc chuyển màn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. \"Vai trò Kiểm thử 15\" gán cho 2 NV nv.test03 và nv.test04",
+   "mo_ta": "Kiểm tra thay đổi quyền áp dụng cho mọi tài khoản thuộc vai trò",
+   "buoc": [
+    "Super Admin thêm quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" cho vai trò, Lưu",
+    "Đăng nhập lần lượt nv.test03 và nv.test04"
+   ],
+   "ket_qua": [
+    "Cả 2 NV đều thấy menu \"Tài khoản khách hàng\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 4.1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. \"Vai trò Kiểm thử 15\" gán cho NV nv.test03",
+   "mo_ta": "Kiểm tra đổi tên vai trò cập nhật ở Danh sách nhân viên",
+   "buoc": [
+    "Đổi tên \"Vai trò Kiểm thử 15\" thành \"Vai trò Kiểm thử 15 Mới\", Lưu",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên"
+   ],
+   "ket_qua": [
+    "Cột Vai trò hệ thống của nv.test03 hiển thị \"Vai trò Kiểm thử 15 Mới\"",
+    "nv.test03 vẫn giữ nguyên quyền như trước"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại \"Vai trò Kiểm thử 15\"",
+   "mo_ta": "Kiểm tra đổi tên vai trò cập nhật trong dropdown Vai trò của drawer Thêm tài khoản nhân viên",
+   "buoc": [
+    "Đổi tên \"Vai trò Kiểm thử 15\" thành \"Vai trò Kiểm thử 15 Mới\", Lưu",
+    "Mở drawer Thêm tài khoản nhân viên, mở dropdown Vai trò hệ thống"
+   ],
+   "ket_qua": [
+    "Dropdown hiển thị \"Vai trò Kiểm thử 15 Mới\", không còn tên cũ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 3.1"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Có Super Admin thứ 2 sa.test02",
+   "mo_ta": "Kiểm tra lưu khi vai trò đã bị người khác xóa",
+   "buoc": [
+    "Trình duyệt A: sa.test01 mở Chỉnh sửa \"Vai trò Kiểm thử 01\", sửa Mô tả",
+    "Trình duyệt B: sa.test02 xóa \"Vai trò Kiểm thử 01\"",
+    "Trình duyệt A: click Lưu"
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Vai trò không còn tồn tại.\"",
+    "Tải lại màn hình, vai trò không còn trong danh sách"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.1 (Ngoại lệ)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra popup cảnh báo khi click menu khác lúc có thay đổi chưa lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Chưa lưu\"",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị popup xác nhận \"Dữ liệu chưa được lưu. Bạn có chắc chắn muốn thoát không?\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.1 (Ngoại lệ)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra đồng ý thoát tại popup cảnh báo dữ liệu chưa lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Chưa lưu\"",
+    "Click menu khác trên Sidebar",
+    "Click nút đồng ý thoát trên popup"
+   ],
+   "ket_qua": [
+    "Chuyển sang màn hình đã chọn",
+    "Mô tả vai trò vẫn là \"Vai trò dùng cho kiểm thử\" (không lưu)"
+   ],
+   "ghi_chu": "SRS chưa nêu tên nút trên popup.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.1 (Ngoại lệ)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra hủy thoát tại popup cảnh báo dữ liệu chưa lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Chưa lưu\"",
+    "Click menu khác trên Sidebar",
+    "Click nút hủy trên popup"
+   ],
+   "ket_qua": [
+    "Popup đóng, ở lại màn Chỉnh sửa",
+    "Ô Mô tả vẫn là \"Chưa lưu\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS VT 4.1 (Ngoại lệ)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra popup cảnh báo khi click Back trình duyệt lúc có thay đổi chưa lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Bỏ tích quyền \"Thêm tài khoản khách hàng\"",
+    "Click nút Back của trình duyệt"
+   ],
+   "ket_qua": [
+    "Hiển thị popup \"Dữ liệu chưa được lưu. Bạn có chắc chắn muốn thoát không?\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.1 (Ngoại lệ)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra cảnh báo khi đóng tab hoặc nhấn F5 lúc có thay đổi chưa lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Chưa lưu\"",
+    "Nhấn F5"
+   ],
+   "ket_qua": [
+    "Trình duyệt hiển thị hộp thoại xác nhận rời trang",
+    "Chọn ở lại: dữ liệu đang sửa giữ nguyên"
+   ],
+   "ghi_chu": "Giả định dùng cảnh báo mặc định của trình duyệt (beforeunload).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.1 (Ngoại lệ)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra rời màn khi không có thay đổi thì không hiện popup cảnh báo",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Click menu khác trên Sidebar"
+   ],
+   "ket_qua": [
+    "Chuyển màn ngay, không hiển thị popup cảnh báo"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS VT 4.1"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào. Có Super Admin thứ 2 sa.test02",
+   "mo_ta": "Kiểm tra 2 Super Admin cùng chỉnh sửa một vai trò",
+   "buoc": [
+    "Trình duyệt A và B cùng mở Chỉnh sửa \"Vai trò Kiểm thử 01\"",
+    "Trình duyệt A: sửa Mô tả \"Mô tả A\", Lưu",
+    "Trình duyệt B: sửa Mô tả \"Mô tả B\", Lưu",
+    "Mở lại Chi tiết vai trò"
+   ],
+   "ket_qua": [
+    "Cả 2 lần lưu không gây lỗi máy chủ",
+    "Mô tả cuối cùng là \"Mô tả B\" (lần lưu sau ghi đè)"
+   ],
+   "ghi_chu": "SRS chưa quy định xử lý xung đột chỉnh sửa đồng thời; giả định lần lưu sau ghi đè.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "huong-dan Bước 6"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra mất kết nối mạng khi Lưu chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Sửa Mô tả thành \"Mô tả mạng\"",
+    "Ngắt kết nối mạng",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Vẫn ở màn Chỉnh sửa, dữ liệu đang sửa giữ nguyên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "NV nv.qtphu@momora.vn có vai trò \"Quản trị phụ\" được cấp quyền \"Xem danh sách vai trò\", \"Chỉnh sửa mô tả vai trò\", \"Phân quyền cho vai trò\"",
+   "mo_ta": "Kiểm tra không được phân quyền cho vai trò của chính mình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của nv.qtphu@momora.vn",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Quản trị phụ\""
+   ],
+   "ket_qua": [
+    "Các checkbox quyền của vai trò \"Quản trị phụ\" ở trạng thái read-only"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03: ràng buộc chỉ có trong ma trận, SRS chưa mô tả UI.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #14"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "NV nv.qtphu@momora.vn có vai trò \"Quản trị phụ\" được cấp quyền \"Phân quyền cho vai trò\". Tồn tại \"Vai trò Kiểm thử 01\"",
+   "mo_ta": "Kiểm tra được phân quyền cho vai trò khác vai trò của chính mình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của nv.qtphu@momora.vn",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Tích thêm quyền \"Xem sơ đồ camera\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Cập nhật vai trò thành công.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #14"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "NV nv.mota@momora.vn có vai trò được cấp \"Xem danh sách vai trò\" và \"Chỉnh sửa mô tả vai trò\", không có \"Phân quyền cho vai trò\"",
+   "mo_ta": "Kiểm tra chỉ sửa được mô tả khi không có quyền Phân quyền cho vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của nv.mota@momora.vn",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\""
+   ],
+   "ket_qua": [
+    "Ô Mô tả cho phép sửa",
+    "Các checkbox quyền ở trạng thái read-only"
+   ],
+   "ghi_chu": "Giả định quyền #13 và #14 tách biệt trên UI; SRS chưa mô tả.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #13, #14"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "NV nv.it01@momora.vn có vai trò mặc định IT vận hành",
+   "mo_ta": "Kiểm tra IT vận hành không có chức năng chỉnh sửa vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của nv.it01@momora.vn",
+    "Click menu Quản lý vai trò trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị icon Chỉnh sửa trên danh sách",
+    "Chi tiết vai trò không có nút \"Chỉnh sửa\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #13, #14"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "NV nv.xemvt@momora.vn chỉ có quyền \"Xem danh sách vai trò\"",
+   "mo_ta": "Kiểm tra gọi trực tiếp URL/API chỉnh sửa vai trò khi không có quyền",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của nv.xemvt@momora.vn",
+    "Mở trực tiếp URL chế độ chỉnh sửa của \"Vai trò Kiểm thử 01\" (hoặc gửi request API cập nhật vai trò)"
+   ],
+   "ket_qua": [
+    "Hệ thống chặn, không cho sửa",
+    "API trả về lỗi 403, dữ liệu vai trò không đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #13, #14"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra gọi API sửa quyền của vai trò Super Admin",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Gửi request API cập nhật danh sách quyền của vai trò Super Admin (bỏ 1 quyền)"
+   ],
+   "ket_qua": [
+    "API từ chối yêu cầu",
+    "Vai trò Super Admin vẫn đủ 22 quyền"
+   ],
+   "ghi_chu": "Kiểm tra bảo vệ phía server, không chỉ ẩn trên UI.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS VT 1.1; 4.1"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Tồn tại vai trò \"Vai trò Kiểm thử 01\" (mô tả \"Vai trò dùng cho kiểm thử\", 3 quyền: Xem danh sách và chi tiết TK khách hàng, Thêm TK khách hàng, Xem danh sách và chi tiết camera), chưa gán cho tài khoản nào",
+   "mo_ta": "Kiểm tra nhập mã script (XSS) khi sửa Tên vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click icon Chỉnh sửa trên dòng \"Vai trò Kiểm thử 01\"",
+    "Xóa Tên hiện tại",
+    "Nhập Tên: \"<script>alert(1)</script>\"",
+    "Click nút \"Lưu\"",
+    "Quan sát danh sách vai trò và Danh sách nhân viên"
+   ],
+   "ket_qua": [
+    "Không thực thi script",
+    "Tên hiển thị nguyên văn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "huong-dan Bước 5"
+  }
+ ]
+}

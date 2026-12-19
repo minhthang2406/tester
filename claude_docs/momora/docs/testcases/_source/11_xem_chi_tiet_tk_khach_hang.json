@@ -1,0 +1,1297 @@
+{
+ "file": "11_xem_chi_tiet_tk_khach_hang",
+ "ma": "KH_CT",
+ "module": "Quản lý tài khoản khách hàng",
+ "chuc_nang": "Xem chi tiết tài khoản khách hàng",
+ "nguon": [
+  "docs/web_momora_quan_ly_tk.docx mục 2.2",
+  "pdr/srs_tai_khoan_khach_hang.md mục 2",
+  "pdr/srs_chung.md",
+  "pdr/ma_tran_phan_quyen.md quyền #6-10",
+  "Figma section 413-51020 (Chi tiết tài khoản KH)"
+ ],
+ "tom_tat": "Màn Chi tiết của TK chính gồm header (ảnh, họ tên, mã gia đình, nút Chỉnh sửa/Khóa/Mở khóa/Xóa theo trạng thái và quyền), khối Thông tin tài khoản, khối Tài khoản liên kết (TK phụ) và khối Thông tin bé đồng bộ từ MySpa (chỉ hiển thị), kèm Camera kết nối và Xem cam.",
+ "gia_dinh": [
+  "Bộ dữ liệu test (giả, không dùng dữ liệu khách thật): KH-A = TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'; KH-B = TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ; KH-C = TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa); KH-D = TK chính 'Đỗ Thị Nhiều Bé' (SĐT 0901000004, Mã gia đình FAM-TEST-04, Hoạt động) có 4 bé và 4 TK phụ; KH-E = TK chính 'Vũ Thị Đủ Phụ' (SĐT 0901000005, Mã gia đình FAM-TEST-05, Hoạt động) đã có 5 TK phụ. Mỗi TC nhắc lại dữ liệu cần dùng ở cột Tiền điều kiện.",
+  "Domain email tổ chức Momora giả định là momora.vn (theo dữ liệu mẫu trên Figma).",
+  "Tên vai trò dùng theo SRS v1.2: CSKH (trước là Lễ tân), IT vận hành (trước là Nhân viên IT).",
+  "Khi TK không có email, trường Email hiển thị \"-\".",
+  "Click toggle Trạng thái mở popup xác nhận Khóa/Mở khóa (SRS chưa mô tả hành vi toggle).",
+  "Ngày kết thúc thời hạn gán camera vẫn được tính là còn hiệu lực.",
+  "Truy cập Chi tiết của TK không tồn tại/đã xóa hiển thị toast \"Tài khoản không còn tồn tại.\" như chức năng Chỉnh sửa."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-24",
+  "Q-25"
+ ],
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra mở màn Chi tiết tài khoản bằng cách click Họ và tên TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình Chi tiết tài khoản khách hàng",
+    "Header hiển thị Họ và tên \"Trần Thị Mẹ Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1; SRS QLTK 2.1.2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra mở màn Chi tiết tài khoản bằng icon Xem chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon Xem chi tiết trên dòng \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình Chi tiết tài khoản khách hàng của \"Trần Thị Mẹ Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra dòng TK phụ không có icon Xem chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click icon (+) trên dòng \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Dòng TK phụ \"Nguyễn Văn Bố Test\" không hiển thị icon Xem chi tiết"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.2 (Chi tiết chỉ áp dụng TK chính)"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra breadcrumb trên màn Chi tiết tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Hiển thị breadcrumb \"Quản lý tài khoản > Tài khoản khách hàng > Chi tiết tài khoản\""
+   ],
+   "ghi_chu": "SRS không mô tả breadcrumb, theo Figma (Q-24)",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma (Chi tiết tài khoản KH, section 413-51020)"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra click breadcrumb Tài khoản khách hàng quay về danh sách",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click \"Tài khoản khách hàng\" trên breadcrumb"
+   ],
+   "ket_qua": [
+    "Quay về màn hình \"Danh sách khách hàng\""
+   ],
+   "ghi_chu": "Theo Figma (Q-24)",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma (Chi tiết tài khoản KH, section 413-51020)"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra nút Back trình duyệt từ màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click nút Back của trình duyệt"
+   ],
+   "ket_qua": [
+    "Quay về màn hình \"Danh sách khách hàng\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra nhấn F5 trên màn Chi tiết tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Nhấn F5"
+   ],
+   "ket_qua": [
+    "Trang tải lại vẫn hiển thị Chi tiết của đúng TK \"Trần Thị Mẹ Test\"",
+    "Dữ liệu hiển thị không thay đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra tab mặc định khi mở màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Hiển thị 2 tab \"Thông tin\" và \"Camera\"",
+    "Tab \"Thông tin\" được chọn mặc định"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: SRS không mô tả tab Camera; Figma có tab \"Thông tin\" / \"Camera\"",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma (Chi tiết tài khoản KH, section 413-51020)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có ảnh đại diện",
+   "mo_ta": "Kiểm tra hiển thị ảnh đại diện ở header khi TK có ảnh",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Header hiển thị ảnh đại diện của TK"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ, không có ảnh đại diện",
+   "mo_ta": "Kiểm tra hiển thị avatar chữ viết tắt khi TK không có ảnh",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Phạm Thị Không Phụ\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Header hiển thị avatar dạng chữ viết tắt lấy từ Họ và tên \"Phạm Thị Không Phụ\"",
+    "Không hiển thị khung ảnh trống/ảnh lỗi"
+   ],
+   "ghi_chu": "SRS chưa quy định cách lấy chữ viết tắt (chữ đầu của tên hay họ + tên)",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị Họ và tên ở header",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Header hiển thị Họ và tên \"Trần Thị Mẹ Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị Mã gia đình ở header",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Dưới Họ và tên ở header hiển thị Mã gia đình \"FAM-TEST-01\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị nút Chỉnh sửa ở header",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Header hiển thị nút \"Chỉnh sửa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra nút Khóa tài khoản ở header khi TK đang Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Header hiển thị nút \"Khóa tài khoản\"",
+    "Không hiển thị nút \"Mở khóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra nút Mở khóa tài khoản ở header khi TK Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Header hiển thị nút \"Mở khóa tài khoản\"",
+    "Không hiển thị nút \"Khóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra nút Xóa tài khoản hiển thị ở header khi TK Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Header hiển thị nút \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra nút Xóa tài khoản không hiển thị ở header khi TK Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Header không hiển thị nút \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Header #6; SRS QLTK 2.2.2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị nút Chỉnh sửa trong khối Thông tin tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Khối \"Thông tin tài khoản\" hiển thị nút \"Chỉnh sửa\""
+   ],
+   "ghi_chu": "SRS có 2 nút Chỉnh sửa (header và khối); Figma chỉ thấy nút ở header - cần BA xác nhận",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị Họ và tên trong khối Thông tin tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Họ và tên hiển thị \"Trần Thị Mẹ Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị Số điện thoại trong khối Thông tin tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Số điện thoại hiển thị \"0901000001\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: Figma hiển thị SĐT dạng \"+84 123 456 789\"",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #3; srs_chung - Định dạng SĐT"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra icon copy nhanh SĐT",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click icon copy cạnh Số điện thoại",
+    "Dán (Ctrl/Cmd+V) vào ô tìm kiếm bất kỳ"
+   ],
+   "ket_qua": [
+    "Giá trị dán ra là \"0901000001\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có email \"me.test@gmail.com\"",
+   "mo_ta": "Kiểm tra hiển thị Email trong khối Thông tin tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Email hiển thị \"me.test@gmail.com\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có email \"me.test@gmail.com\"",
+   "mo_ta": "Kiểm tra icon copy nhanh Email",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click icon copy cạnh Email",
+    "Dán (Ctrl/Cmd+V) vào ô tìm kiếm bất kỳ"
+   ],
+   "ket_qua": [
+    "Giá trị dán ra là \"me.test@gmail.com\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ, không có email",
+   "mo_ta": "Kiểm tra hiển thị trường Email khi TK không có email",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Phạm Thị Không Phụ\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Email hiển thị \"-\"",
+    "Không hiển thị icon copy Email"
+   ],
+   "ghi_chu": "Giả định hiển thị \"-\" như quy ước trường Camera kết nối; SRS chưa mô tả",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị Vai trò hệ thống của TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Vai trò hệ thống hiển thị \"Khách hàng (Chính)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra toggle Trạng thái khi TK Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Toggle Trạng thái ở trạng thái bật, nhãn \"Hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra toggle Trạng thái khi TK Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Toggle Trạng thái ở trạng thái tắt, nhãn \"Đã khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị Họ và tên TK phụ trong khối Tài khoản liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Khối \"Tài khoản liên kết\" có 2 dòng: \"Nguyễn Văn Bố Test\" và \"Lê Thị Bà Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối TK liên kết #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị avatar chữ viết tắt của TK phụ trong khối Tài khoản liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Mỗi dòng TK phụ hiển thị avatar dạng chữ viết tắt"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối TK liên kết #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị SĐT TK phụ trong khối Tài khoản liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Dòng \"Nguyễn Văn Bố Test\" hiển thị \"0902000001\"",
+    "Dòng \"Lê Thị Bà Test\" hiển thị \"0902000002\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối TK liên kết #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị Mối quan hệ với TK chính trong khối Tài khoản liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Dòng \"Nguyễn Văn Bố Test\" hiển thị \"Bố\"",
+    "Dòng \"Lê Thị Bà Test\" hiển thị \"Bà ngoại\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối TK liên kết #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra khối Tài khoản liên kết khi TK chính chưa có TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Phạm Thị Không Phụ\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Khối \"Tài khoản liên kết\" hiển thị \"Chưa có tài khoản liên kết.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối TK liên kết #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Vũ Thị Đủ Phụ' (SĐT 0901000005, Mã gia đình FAM-TEST-05, Hoạt động) đã có 5 TK phụ",
+   "mo_ta": "Kiểm tra khối Tài khoản liên kết hiển thị đủ khi TK chính có 5 TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Vũ Thị Đủ Phụ\""
+   ],
+   "ket_qua": [
+    "Khối \"Tài khoản liên kết\" hiển thị đủ 5 dòng TK phụ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối TK liên kết #1; SRS QLTK 2.3.1 (tối đa 5)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra hiển thị Họ và tên bé",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Khối Thông tin bé hiển thị Họ và tên \"Nguyễn Bé Một\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra hiển thị Mã khách hàng của bé",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Mã khách hàng hiển thị \"BE-TEST-01\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra định dạng Ngày sinh của bé",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Ngày sinh hiển thị \"05/10/2026\" (định dạng DD/MM/YYYY)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #3; srs_chung - Định dạng ngày"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra hiển thị Giới tính bé là Nam",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Giới tính hiển thị \"Nam\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Hai' giới tính Nữ",
+   "mo_ta": "Kiểm tra hiển thị Giới tính bé là Nữ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Khối của bé \"Nguyễn Bé Hai\" hiển thị Giới tính \"Nữ\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra hiển thị Mã nôi của bé",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Mã nôi hiển thị \"N-TEST-01\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra hiển thị Vị trí phòng nôi của bé",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Vị trí hiển thị \"Phòng A\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra hiển thị Camera kết nối đang gán trong thời hạn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Camera kết nối hiển thị \"CAM-TEST-01\"",
+    "Cạnh tên camera có liên kết \"Xem cam\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #7"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Hai' chưa được gán camera",
+   "mo_ta": "Kiểm tra Camera kết nối hiển thị \"-\" khi bé chưa được gán camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Camera kết nối của bé \"Nguyễn Bé Hai\" hiển thị \"-\"",
+    "Không hiển thị liên kết \"Xem cam\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #7"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' được gán 2 camera 'CAM-TEST-01' và 'CAM-TEST-02' trong thời hạn",
+   "mo_ta": "Kiểm tra hiển thị khi bé được gán nhiều camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Camera kết nối hiển thị 2 dòng \"CAM-TEST-01\" và \"CAM-TEST-02\"",
+    "Mỗi dòng có liên kết \"Xem cam\" riêng"
+   ],
+   "ghi_chu": "Theo Figma (CAM01-BabyRoom [1], [2])",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #7; Figma (Chi tiết tài khoản KH, section 413-51020)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra hiển thị mỗi bé một khối thông tin khi TK có nhiều bé",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Hiển thị 2 khối thông tin bé riêng biệt (\"Thông tin bé 01\" cho \"Nguyễn Bé Một\", \"Thông tin bé 02\" cho \"Nguyễn Bé Hai\")"
+   ],
+   "ghi_chu": "Tiêu đề khối theo Figma \"Thông tin bé 01\"",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Figma (Chi tiết tài khoản KH, section 413-51020)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra dữ liệu bé chỉ hiển thị, không cho chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click vào lần lượt từng trường trong khối Thông tin bé"
+   ],
+   "ket_qua": [
+    "Các trường không phải ô nhập liệu, không chỉnh sửa được",
+    "Khối Thông tin bé không có nút Chỉnh sửa/Lưu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1 Điều kiện đặc biệt; srs_chung - Đồng bộ dữ liệu"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra click Xem cam mở popup xem live camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click \"Xem cam\" cạnh \"CAM-TEST-01\""
+   ],
+   "ket_qua": [
+    "Hiển thị popup xem trực tiếp camera \"CAM-TEST-01\"",
+    "Luồng hình ảnh live được phát"
+   ],
+   "ghi_chu": "Cần camera test online. Ma trận #17: xem trực tiếp tự dừng sau 10 phút xem liên tục",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.2; SRS QLTK 2.2.4 Khối Thông tin bé #7"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực",
+   "mo_ta": "Kiểm tra đóng popup xem live camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click \"Xem cam\" cạnh \"CAM-TEST-01\"",
+    "Click icon đóng (X) của popup"
+   ],
+   "ket_qua": [
+    "Popup đóng lại",
+    "Màn Chi tiết tài khoản vẫn giữ nguyên"
+   ],
+   "ghi_chu": "Giả định popup có icon X",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.2.2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra click Chỉnh sửa ở header mở drawer Chỉnh sửa tài khoản chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click nút \"Chỉnh sửa\" ở header"
+   ],
+   "ket_qua": [
+    "Hiển thị drawer \"Chỉnh sửa tài khoản\"",
+    "Dữ liệu hiện tại của \"Trần Thị Mẹ Test\" được điền sẵn",
+    "Khối TK phụ liên kết hiển thị 2 TK phụ hiện có"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.2; SRS QLTK 2.4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra click Khóa tài khoản ở header mở popup xác nhận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click nút \"Khóa tài khoản\" ở header"
+   ],
+   "ket_qua": [
+    "Hiển thị popup \"Khóa tài khoản\" với nội dung \"Bạn có chắc chắn muốn khóa tài khoản Trần Thị Mẹ Test (0901000001)? Sau khi khóa, người dùng sẽ không thể đăng nhập vào hệ thống.Tài khoản liên kết với tài khoản này cũng sẽ bị khóa.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.2; SRS QLTK 2.5.4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra click Mở khóa tài khoản ở header mở popup xác nhận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\" trên danh sách",
+    "Click nút \"Mở khóa tài khoản\" ở header"
+   ],
+   "ket_qua": [
+    "Hiển thị popup \"Mở khóa tài khoản\" với nội dung \"Bạn có chắc chắn muốn mở khóa tài khoản Hoàng Thị Khóa Test (0901000003)? Tài khoản liên kết với tài khoản này cũng sẽ được mở khóa.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.2; SRS QLTK 2.6.4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra click Xóa tài khoản ở header mở popup xác nhận",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\" trên danh sách",
+    "Click nút \"Xóa tài khoản\" ở header"
+   ],
+   "ket_qua": [
+    "Hiển thị popup \"Xóa tài khoản\" với nội dung \"Bạn có chắc chắn muốn xóa tài khoản Hoàng Thị Khóa Test (0901000003)? Tài khoản liên kết với tài khoản này cũng sẽ bị xóa. Tài khoản đã xóa sẽ không thể khôi phục.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.2; SRS QLTK 2.7.4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra click toggle Trạng thái trên màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click toggle Trạng thái"
+   ],
+   "ket_qua": [
+    "Hiển thị popup xác nhận \"Khóa tài khoản\" (không đổi trạng thái ngay khi chưa xác nhận)"
+   ],
+   "ghi_chu": "SRS chỉ ghi toggle theo trạng thái, không mô tả hành vi khi click - cần BA xác nhận toggle chỉ hiển thị hay thao tác được",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #6"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Đang có tab Camera theo Figma",
+   "mo_ta": "Kiểm tra chuyển sang tab Camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click tab \"Camera\""
+   ],
+   "ket_qua": [
+    "Hiển thị nội dung tab Camera của TK \"Trần Thị Mẹ Test\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-24: tab Camera chưa có trong SRS; nội dung thuộc chức năng Gán camera",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma (Chi tiết tài khoản KH, section 413-51020)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra màn Chi tiết cập nhật sau khi khóa tài khoản thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click \"Khóa tài khoản\" ở header",
+    "Click \"Khóa tài khoản\" trên popup xác nhận"
+   ],
+   "ket_qua": [
+    "Toggle Trạng thái chuyển sang \"Đã khóa\"",
+    "Header hiển thị nút \"Mở khóa tài khoản\" và \"Xóa tài khoản\"",
+    "Hai TK phụ trong khối Tài khoản liên kết chuyển trạng thái Đã khóa (kiểm tra ở Danh sách)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.2; SRS QLTK 2.5"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra màn Chi tiết cập nhật sau khi chỉnh sửa Họ và tên thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Click \"Chỉnh sửa\" ở header",
+    "Sửa Họ và tên thành \"Trần Thị Mẹ Sửa\"",
+    "Click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Toast \"Cập nhật tài khoản thành công.\"",
+    "Header và khối Thông tin tài khoản hiển thị \"Trần Thị Mẹ Sửa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.4.2 bước 4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực; thời hạn gán camera kết thúc hôm nay",
+   "mo_ta": "Kiểm tra Camera kết nối vẫn hiển thị vào ngày kết thúc thời hạn (biên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Camera kết nối hiển thị \"CAM-TEST-01\""
+   ],
+   "ghi_chu": "Giả định ngày kết thúc được tính là còn hiệu lực",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #7 (trong thời hạn hiệu lực)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' có lượt gán camera 'CAM-TEST-01' kết thúc hôm qua",
+   "mo_ta": "Kiểm tra Camera kết nối hiển thị \"-\" khi lượt gán đã hết thời hạn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Camera kết nối hiển thị \"-\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #7"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' có lượt gán camera 'CAM-TEST-01' bắt đầu từ ngày mai",
+   "mo_ta": "Kiểm tra Camera kết nối hiển thị \"-\" khi lượt gán chưa tới ngày bắt đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Camera kết nối hiển thị \"-\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin bé #7"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động); bé 'Nguyễn Bé Một' (Mã KH BE-TEST-01, sinh 05/10/2026, Nam, Mã nôi N-TEST-01, Phòng A) đang được gán camera 'CAM-TEST-01' trong thời hạn hiệu lực. Môi trường có MySpa test",
+   "mo_ta": "Kiểm tra thông tin bé cập nhật theo dữ liệu đồng bộ từ MySpa",
+   "buoc": [
+    "Trên MySpa đổi Ngày sinh bé \"Nguyễn Bé Một\" thành 06/10/2026",
+    "Chờ đồng bộ",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách"
+   ],
+   "ket_qua": [
+    "Trường Ngày sinh hiển thị \"06/10/2026\""
+   ],
+   "ghi_chu": "Cần môi trường MySpa test",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Đồng bộ dữ liệu"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra truy cập URL Chi tiết với mã tài khoản không tồn tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Nhập URL màn Chi tiết tài khoản khách hàng với mã tài khoản không tồn tại (vd 999999999)"
+   ],
+   "ket_qua": [
+    "Không hiển thị dữ liệu chi tiết",
+    "Hiển thị toast \"Tài khoản không còn tồn tại.\" và chuyển về Danh sách khách hàng"
+   ],
+   "ghi_chu": "SRS chưa mô tả cho màn Chi tiết - giả định dùng thông báo của chức năng Chỉnh sửa",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.1 Ngoại lệ (áp dụng tương tự)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Đinh Thị Đã Xóa' đã bị xóa, biết URL Chi tiết cũ",
+   "mo_ta": "Kiểm tra truy cập URL Chi tiết của tài khoản đã bị xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Nhập URL màn Chi tiết của TK \"Đinh Thị Đã Xóa\""
+   ],
+   "ket_qua": [
+    "Không hiển thị dữ liệu của TK đã xóa",
+    "Hiển thị toast \"Tài khoản không còn tồn tại.\" và chuyển về Danh sách khách hàng"
+   ],
+   "ghi_chu": "Giả định như TC trên",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.1 Ngoại lệ (áp dụng tương tự)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai', biết mã tài khoản của TK phụ \"Nguyễn Văn Bố Test\"",
+   "mo_ta": "Kiểm tra truy cập URL Chi tiết bằng mã tài khoản của TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Nhập URL màn Chi tiết tài khoản khách hàng với mã tài khoản của \"Nguyễn Văn Bố Test\""
+   ],
+   "ket_qua": [
+    "Không hiển thị màn Chi tiết cho TK phụ (Chi tiết chỉ áp dụng TK chính)"
+   ],
+   "ghi_chu": "Hành vi cụ thể cần BA xác nhận",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.1.2"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'. Người dùng thứ 2 sa2.test@momora.vn (Super Admin) ở trình duyệt khác",
+   "mo_ta": "Kiểm tra thao tác Chỉnh sửa trên màn Chi tiết khi TK đã bị người khác xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\" trên danh sách",
+    "Ở trình duyệt 2: khóa rồi xóa TK \"Trần Thị Mẹ Test\"",
+    "Ở trình duyệt 1: click \"Chỉnh sửa\", sửa Họ và tên, click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Tài khoản không còn tồn tại.\"",
+    "Hệ thống tải lại danh sách, không còn TK \"Trần Thị Mẹ Test\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.4.1 Ngoại lệ"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra thông báo khi máy chủ lỗi lúc tải màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Giả lập API chi tiết tài khoản trả lỗi 500",
+    "Click Họ và tên \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\" ở góc trên bên phải, tự đóng sau 3 giây"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò 'VT Xem KH' chỉ được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" (kh.xem@momora.vn). Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra vai trò có quyền Xem mở được màn Chi tiết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.xem@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Hiển thị màn Chi tiết tài khoản của \"Trần Thị Mẹ Test\" với đầy đủ khối thông tin"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1; Ma trận #6"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng kh.khong@momora.vn không có quyền Xem TK khách hàng. Biết URL Chi tiết của KH-A",
+   "mo_ta": "Kiểm tra chặn truy cập URL Chi tiết khi không có quyền Xem",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.khong@momora.vn",
+    "Nhập trực tiếp URL Chi tiết của TK \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Không hiển thị dữ liệu chi tiết khách hàng",
+    "Hệ thống chặn truy cập (chuyển về Trang chủ hoặc thông báo không có quyền)"
+   ],
+   "ghi_chu": "SRS chưa mô tả màn/thông báo khi không có quyền",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6; srs_chung - Bố cục"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò 'VT Xem KH' chỉ được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" (kh.xem@momora.vn). Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra nút Chỉnh sửa ở header bị ẩn khi không có quyền Chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.xem@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Header không hiển thị nút \"Chỉnh sửa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1 Điều kiện đặc biệt; Ma trận #8"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò 'VT Xem KH' chỉ được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" (kh.xem@momora.vn). Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra nút Chỉnh sửa trong khối Thông tin tài khoản bị ẩn khi không có quyền Chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.xem@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Khối \"Thông tin tài khoản\" không hiển thị nút \"Chỉnh sửa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.4 Khối Thông tin TK #1"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò 'VT Xem KH' chỉ được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" (kh.xem@momora.vn). Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra nút Khóa tài khoản bị ẩn khi không có quyền Khóa/Mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.xem@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Header không hiển thị nút \"Khóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1 Điều kiện đặc biệt; Ma trận #9"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò 'VT Xem KH' chỉ được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" (kh.xem@momora.vn). Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra nút Mở khóa tài khoản bị ẩn khi không có quyền Khóa/Mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.xem@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\""
+   ],
+   "ket_qua": [
+    "Header không hiển thị nút \"Mở khóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #9"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò 'VT Xem KH' chỉ được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" (kh.xem@momora.vn). Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra nút Xóa tài khoản bị ẩn khi không có quyền Xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.xem@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\""
+   ],
+   "ket_qua": [
+    "Header không hiển thị nút \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.2.1 Điều kiện đặc biệt; Ma trận #10"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò 'VT Xem KH' chỉ được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\" (kh.xem@momora.vn). Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra toggle Trạng thái không thao tác được khi không có quyền Khóa/Mở khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.xem@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Trần Thị Mẹ Test\"",
+    "Click toggle Trạng thái"
+   ],
+   "ket_qua": [
+    "Toggle không đổi trạng thái",
+    "Không hiển thị popup Khóa tài khoản"
+   ],
+   "ghi_chu": "Phụ thuộc câu trả lời về hành vi toggle",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận #9"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò mặc định CSKH (cskh.test@momora.vn). Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra vai trò CSKH mặc định trên màn Chi tiết TK Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\""
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Chỉnh sửa\" và \"Mở khóa tài khoản\"",
+    "Không hiển thị nút \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS 2.6.1 chỉ cho Super Admin Mở khóa; ma trận cấp CSKH",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #8-10"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò mặc định IT vận hành (it.test@momora.vn). Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra vai trò IT vận hành mặc định trên màn Chi tiết TK Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click Họ và tên \"Hoàng Thị Khóa Test\""
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Chỉnh sửa\", \"Mở khóa tài khoản\", \"Xóa tài khoản\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS không cấp IT vận hành các thao tác này",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #8-10"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người dùng chưa đăng nhập. Biết URL Chi tiết của KH-A",
+   "mo_ta": "Kiểm tra truy cập URL Chi tiết khi chưa đăng nhập",
+   "buoc": [
+    "Mở trình duyệt ở chế độ ẩn danh",
+    "Nhập URL Chi tiết của TK \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Chuyển về màn hình Đăng nhập",
+    "Không hiển thị dữ liệu khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS Đăng nhập 1.1"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Hồ sơ đồng bộ từ MySpa có tên bé chứa thẻ \"<img src=x onerror=alert(1)>\"",
+   "mo_ta": "Kiểm tra dữ liệu bé chứa mã HTML/script không bị thực thi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Mở Chi tiết TK chính của hồ sơ trên"
+   ],
+   "ket_qua": [
+    "Tên bé hiển thị dạng văn bản nguyên văn",
+    "Không có hộp thoại alert bật lên"
+   ],
+   "ghi_chu": "Cần chuẩn bị dữ liệu qua MySpa test hoặc DB",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "huong-dan mục 2 bước 5"
+  }
+ ]
+}

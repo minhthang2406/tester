@@ -1,0 +1,2689 @@
+{
+ "file": "12_them_tk_nguoi_than",
+ "ma": "KH_THEM",
+ "module": "Quản lý tài khoản khách hàng",
+ "chuc_nang": "Thêm tài khoản người thân (TK phụ)",
+ "nguon": [
+  "docs/web_momora_quan_ly_tk.docx mục 2.3",
+  "pdr/srs_tai_khoan_khach_hang.md mục 0 (R1-R12), mục 3",
+  "pdr/srs_chung.md",
+  "pdr/ma_tran_phan_quyen.md quyền #7",
+  "Figma section 413-51020, frame 413-51205 (drawer TK người thân)"
+ ],
+ "tom_tat": "Người dùng có quyền Thêm tạo TK App cho người thân (vai trò Khách hàng (người thân)), liên kết với 1 TK chính Hoạt động (tối đa 5 TK phụ/TK chính); TK mới ở trạng thái Hoạt động, nhận Mã gia đình và kế thừa camera, khung giờ, thời hạn đang gán cho TK chính.",
+ "gia_dinh": [
+  "Bộ dữ liệu test (giả, không dùng dữ liệu khách thật): KH-A = TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'; KH-B = TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ; KH-C = TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa); KH-D = TK chính 'Đỗ Thị Nhiều Bé' (SĐT 0901000004, Mã gia đình FAM-TEST-04, Hoạt động) có 4 bé và 4 TK phụ; KH-E = TK chính 'Vũ Thị Đủ Phụ' (SĐT 0901000005, Mã gia đình FAM-TEST-05, Hoạt động) đã có 5 TK phụ. Mỗi TC nhắc lại dữ liệu cần dùng ở cột Tiền điều kiện.",
+  "Domain email tổ chức Momora giả định là momora.vn (theo dữ liệu mẫu trên Figma).",
+  "Tên vai trò dùng theo SRS v1.2: CSKH (trước là Lễ tân), IT vận hành (trước là Nhân viên IT).",
+  "Trường Mối quan hệ (Bố, Bà ngoại, Ông ngoại, Bà nội, Ông nội) là bắt buộc, chọn trên dòng TK chính đã chọn (Q-19).",
+  "Họ và tên chứa số/ký tự đặc biệt/emoji bị chặn bằng lỗi inline (SRS chưa có câu lỗi - Q-19).",
+  "SĐT của TK đã xóa được phép dùng lại; SĐT chỉ kiểm tra trùng với tài khoản khách hàng, không với tài khoản nhân viên.",
+  "Email không kiểm tra trùng; email thiếu đuôi tên miền (vd nguoithan@gmail) là không hợp lệ.",
+  "Drawer Thêm chưa có frame riêng trên Figma; bố cục giả định giống drawer Chỉnh sửa TK người thân (413-51205).",
+  "Việc kiểm tra kế thừa camera/khung giờ/thời hạn thực hiện qua màn Gán camera, API hoặc App (chưa có SRS)."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-14",
+  "Q-15",
+  "Q-18",
+  "Q-19"
+ ],
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra mở drawer Thêm tài khoản người thân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Hiển thị drawer \"Thêm tài khoản người thân\" bên phải màn hình",
+    "Màn Danh sách khách hàng phía sau bị làm mờ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra đóng drawer bằng nút Hủy khi chưa nhập dữ liệu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Click nút \"Hủy\""
+   ],
+   "ket_qua": [
+    "Drawer đóng lại",
+    "Quay về màn Danh sách khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #7"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra đóng drawer bằng icon X",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Click icon X ở góc drawer"
+   ],
+   "ket_qua": [
+    "Drawer đóng lại",
+    "Quay về màn Danh sách khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #7"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra click Hủy sau khi đã nhập dữ liệu không tạo tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Hủy\""
+   ],
+   "ket_qua": [
+    "Drawer đóng lại",
+    "Không có TK \"Nguyễn Văn Người Thân\" trong danh sách",
+    "Mở rộng \"Phạm Thị Không Phụ\" vẫn không có TK phụ nào"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.4 #7"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra click icon X sau khi đã nhập dữ liệu không tạo tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click icon X"
+   ],
+   "ket_qua": [
+    "Drawer đóng lại",
+    "Không có TK \"Nguyễn Văn Người Thân\" trong danh sách"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #7"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra mở lại drawer sau khi Hủy không còn giữ dữ liệu cũ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000001\"",
+    "Click nút \"Hủy\"",
+    "Click lại nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Các trường Họ và tên, Số điện thoại, Email, Liên kết trống",
+    "Vai trò hệ thống vẫn là \"Khách hàng (người thân)\""
+   ],
+   "ghi_chu": "Giả định drawer reset dữ liệu khi mở lại",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra tiêu đề drawer",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Tiêu đề drawer hiển thị \"Thêm tài khoản người thân\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra giá trị mặc định của trường Vai trò hệ thống",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Trường Vai trò hệ thống hiển thị sẵn \"Khách hàng (người thân)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #2; SRS QLTK 2.3.2 bước 1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra trường Vai trò hệ thống không cho chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Click vào trường Vai trò hệ thống"
+   ],
+   "ket_qua": [
+    "Trường ở trạng thái disable (nền xám)",
+    "Không mở danh sách lựa chọn, giá trị giữ \"Khách hàng (người thân)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhãn trường Vai trò hệ thống có dấu * bắt buộc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Nhãn \"Vai trò hệ thống\" có dấu * màu đỏ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhãn trường Họ và tên có dấu * bắt buộc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Nhãn \"Họ và tên\" có dấu * màu đỏ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra placeholder trường Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Trường Họ và tên hiển thị placeholder \"Nhập họ và tên người thân\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhãn trường Số điện thoại có dấu * bắt buộc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Nhãn \"Số điện thoại\" có dấu * màu đỏ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra placeholder trường Số điện thoại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Trường Số điện thoại hiển thị placeholder \"XXXX XXX XXX\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhãn trường Email không có dấu * bắt buộc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Nhãn \"Email\" không có dấu *"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra placeholder trường Email",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Trường Email hiển thị placeholder \"Nhập email\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhãn trường Liên kết với tài khoản chính có dấu * bắt buộc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Nhãn trường Liên kết với tài khoản chính có dấu * màu đỏ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra placeholder trường Liên kết với tài khoản chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Trường hiển thị placeholder \"Tìm tên khách hàng, SĐT hoặc mã gia đình\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra hiển thị nút Hủy và nút Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Cuối drawer hiển thị nút \"Hủy\" và nút \"Lưu\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #7, #8"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra trạng thái nút Lưu khi vừa mở drawer",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" ở trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #8 (Enable khi có ít nhất 1 thay đổi)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nút Lưu enable khi nhập 1 trường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" chuyển sang trạng thái enable"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #8"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra lỗi inline hiển thị chữ đỏ ngay dưới trường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Để trống Họ và tên",
+    "Nhập Số điện thoại \"0903000001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Thông báo \"Họ và tên không được để trống.\" hiển thị chữ đỏ ngay dưới trường Họ và tên",
+    "Drawer không đóng"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra để trống Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Để trống Họ và tên",
+    "Nhập Số điện thoại \"0903000001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Họ và tên không được để trống.\" dưới trường Họ và tên",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên chỉ gồm khoảng trắng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên gồm 5 khoảng trắng",
+    "Nhập Số điện thoại \"0903000001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Họ và tên không được để trống.\"",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #3; srs_chung - trim"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên 1 ký tự (biên dưới)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"A\"",
+    "Nhập Số điện thoại \"0903000100\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công, toast \"Thêm tài khoản thành công.\"",
+    "Họ và tên lưu là \"A\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên 99 ký tự (max-1)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên là chuỗi chữ cái có dấu và khoảng trắng dài 99 ký tự",
+    "Nhập Số điện thoại \"0903000002\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Họ và tên lưu đủ 99 ký tự"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #3 (Max 100)"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên 100 ký tự (biên max)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên là chuỗi chữ cái có dấu và khoảng trắng dài 100 ký tự",
+    "Nhập Số điện thoại \"0903000003\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Họ và tên lưu đủ 100 ký tự"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên 101 ký tự (vượt max)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên là chuỗi chữ cái dài 101 ký tự",
+    "Nhập Số điện thoại \"0903000004\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Họ và tên không được vượt quá 100 ký tự.\" dưới trường Họ và tên",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên 100 ký tự kèm khoảng trắng đầu và cuối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên gồm 1 khoảng trắng + chuỗi 100 ký tự chữ cái + 1 khoảng trắng (102 ký tự)",
+    "Nhập Số điện thoại \"0903000005\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công (hệ thống loại bỏ khoảng trắng đầu/cuối trước khi kiểm tra)",
+    "Họ và tên lưu 100 ký tự, không có khoảng trắng đầu/cuối"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - trim; SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên tiếng Việt có dấu hợp lệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Thị Ánh Tuyết Ưng\"",
+    "Nhập Số điện thoại \"0903000006\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Họ và tên hiển thị đúng \"Nguyễn Thị Ánh Tuyết Ưng\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên chứa chữ số",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn 2\"",
+    "Nhập Số điện thoại \"0903000007\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Họ và tên",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-19: SRS chưa có câu lỗi cho ký tự không hợp lệ",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #3 (chỉ chữ cái và khoảng trắng)"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên chứa ký tự đặc biệt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn @#$\"",
+    "Nhập Số điện thoại \"0903000008\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Họ và tên",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-19",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên chứa emoji",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn 😀\"",
+    "Nhập Số điện thoại \"0903000009\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới trường Họ và tên",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-19",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Họ và tên có khoảng trắng đầu và cuối được loại bỏ khi lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"   Nguyễn Văn Trim   \"",
+    "Nhập Số điện thoại \"0903000010\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Họ và tên hiển thị trong danh sách là \"Nguyễn Văn Trim\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - trim"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra lỗi Họ và tên tự xóa khi người dùng sửa giá trị",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Để trống Họ và tên",
+    "Nhập Số điện thoại \"0903000011\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Nhập Họ và tên \"Nguyễn Văn Sửa\""
+   ],
+   "ket_qua": [
+    "Thông báo \"Họ và tên không được để trống.\" biến mất ngay khi nhập"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra để trống Số điện thoại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Để trống Số điện thoại",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại không được để trống.\" dưới trường Số điện thoại",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại 9 chữ số (thiếu 1)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"090300001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng số 0.\" dưới trường Số điện thoại",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại 10 chữ số bắt đầu bằng 0 (hợp lệ)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000012\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "SĐT hiển thị \"0903000012\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại 11 chữ số (thừa 1)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"09030000123\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng số 0.\" dưới trường Số điện thoại",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại 10 chữ số không bắt đầu bằng 0",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"9030000123\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng số 0.\" dưới trường Số điện thoại",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại chứa chữ cái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"09030a0012\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng số 0.\" dưới trường Số điện thoại",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại chứa ký tự đặc biệt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903-000-012\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng số 0.\" dưới trường Số điện thoại",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại dạng đầu số quốc tế +84",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"+84903000012\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng số 0.\" dưới trường Số điện thoại",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại có khoảng trắng ở giữa được tự loại bỏ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903 000 013\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "SĐT lưu và hiển thị là \"0903000013\" (không có khoảng trắng)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Định dạng SĐT"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Số điện thoại có khoảng trắng đầu và cuối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"  0903000014  \"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "SĐT lưu là \"0903000014\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Định dạng SĐT"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra Số điện thoại trùng với SĐT của một TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0901000001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại đã được sử dụng cho tài khoản khác.\" dưới trường Số điện thoại",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Tồn tại TK phụ \"Nguyễn Văn Bố Test\" (0902000001, Hoạt động)",
+   "mo_ta": "Kiểm tra Số điện thoại trùng với SĐT của một TK phụ khác",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0902000001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại đã được sử dụng cho tài khoản khác.\"",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Tồn tại TK phụ \"Lê Thị Bà Test\" (0902000002, Đã khóa)",
+   "mo_ta": "Kiểm tra Số điện thoại trùng với SĐT của TK đang Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0902000002\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại đã được sử dụng cho tài khoản khác.\"",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra phát hiện trùng SĐT khi nhập kèm khoảng trắng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0901 000 001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Số điện thoại đã được sử dụng cho tài khoản khác.\" (so sánh sau khi loại bỏ khoảng trắng)",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Định dạng SĐT; SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. TK phụ \"Trịnh Văn Đã Xóa\" (0903000099) đã bị xóa khỏi hệ thống",
+   "mo_ta": "Kiểm tra Số điện thoại trùng với SĐT của TK đã bị xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000099\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công (TK đã xóa không còn tồn tại trên hệ thống)"
+   ],
+   "ghi_chu": "Giả định SĐT của TK đã xóa được dùng lại - cần BA xác nhận",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Tồn tại TK nhân viên có SĐT 0904000001",
+   "mo_ta": "Kiểm tra Số điện thoại trùng với SĐT của một tài khoản nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0904000001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công (chỉ kiểm tra trùng với tài khoản khách khác)"
+   ],
+   "ghi_chu": "Giả định theo câu chữ SRS \"tài khoản khách khác\" - cần BA xác nhận",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra lỗi Số điện thoại tự xóa khi người dùng sửa giá trị",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"090300001\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Sửa Số điện thoại thành \"0903000015\""
+   ],
+   "ket_qua": [
+    "Thông báo lỗi dưới trường Số điện thoại biến mất"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra để trống Email (trường không bắt buộc)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000016\"",
+    "Để trống Email",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công, toast \"Thêm tài khoản thành công.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Email đúng định dạng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000017\"",
+    "Nhập Email \"nguoithan.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Email lưu là \"nguoithan.test@gmail.com\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Email sai định dạng: thiếu ký tự @",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000018\"",
+    "Nhập Email \"nguoithan.gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Email không hợp lệ.\" dưới trường Email",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Email sai định dạng: thiếu tên miền",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000018\"",
+    "Nhập Email \"nguoithan@\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Email không hợp lệ.\" dưới trường Email",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Email sai định dạng: thiếu phần tên trước @",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000018\"",
+    "Nhập Email \"@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Email không hợp lệ.\" dưới trường Email",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Email sai định dạng: có khoảng trắng ở giữa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000018\"",
+    "Nhập Email \"nguoi than@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Email không hợp lệ.\" dưới trường Email",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Email sai định dạng: có 2 ký tự @",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000018\"",
+    "Nhập Email \"nguoithan@@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Email không hợp lệ.\" dưới trường Email",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Email sai định dạng: thiếu phần đuôi tên miền",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000018\"",
+    "Nhập Email \"nguoithan@gmail\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Email không hợp lệ.\" dưới trường Email",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu; giả định email không có đuôi tên miền là không hợp lệ",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Tồn tại TK khác có email \"trung.email@gmail.com\"",
+   "mo_ta": "Kiểm tra Email trùng với email của tài khoản khác",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000019\"",
+    "Nhập Email \"trung.email@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công (SRS không yêu cầu email duy nhất)"
+   ],
+   "ghi_chu": "Giả định không kiểm tra trùng email - cần BA xác nhận",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Email",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra Email có khoảng trắng đầu và cuối được loại bỏ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000020\"",
+    "Nhập Email \"  trim.email@gmail.com  \"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Email lưu là \"trim.email@gmail.com\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - trim"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhập 1 ký tự chưa hiển thị gợi ý (dưới ngưỡng)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"P\" vào trường Liên kết với tài khoản chính"
+   ],
+   "ket_qua": [
+    "Không hiển thị danh sách gợi ý"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6 (gợi ý sau tối thiểu 2 ký tự)"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhập 2 ký tự hiển thị gợi ý (đúng ngưỡng)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Ph\" vào trường Liên kết với tài khoản chính"
+   ],
+   "ket_qua": [
+    "Hiển thị danh sách gợi ý TK chính có Họ tên/SĐT/Mã gia đình chứa \"Ph\", gồm \"Phạm Thị Không Phụ\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra gợi ý theo Họ và tên TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Không Phụ\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Gợi ý hiển thị \"Phạm Thị Không Phụ\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra gợi ý theo SĐT TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"0901000002\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Gợi ý hiển thị \"Phạm Thị Không Phụ\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra gợi ý theo Mã gia đình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"FAM-TEST-02\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Gợi ý hiển thị \"Phạm Thị Không Phụ\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra gợi ý không phân biệt dấu và hoa thường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"PHAM THI KHONG\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Gợi ý hiển thị \"Phạm Thị Không Phụ\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Ô tìm kiếm"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra mỗi dòng gợi ý gồm Họ và tên và SĐT",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Dòng gợi ý hiển thị Họ và tên \"Phạm Thị Không Phụ\" và SĐT \"0901000002\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Có 12 TK chính Hoạt động có Họ và tên chứa \"Gợi Ý\"",
+   "mo_ta": "Kiểm tra danh sách gợi ý tối đa 10 kết quả",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Gợi Ý\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Danh sách gợi ý hiển thị đúng 10 kết quả"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Hoàng Thị Khóa Test' (SĐT 0901000003, Mã gia đình FAM-TEST-03, Đã khóa)",
+   "mo_ta": "Kiểm tra TK chính Đã khóa không xuất hiện trong gợi ý",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Hoàng Thị Khóa\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Không có \"Hoàng Thị Khóa Test\" trong danh sách gợi ý"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.4 #6 (chỉ TK chính Đang hoạt động)"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động) có 2 TK phụ: 'Nguyễn Văn Bố Test' (0902000001, Bố, Hoạt động) và 'Lê Thị Bà Test' (0902000002, Bà ngoại, Đã khóa); 2 bé 'Nguyễn Bé Một', 'Nguyễn Bé Hai'",
+   "mo_ta": "Kiểm tra TK phụ không xuất hiện trong gợi ý",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Nguyễn Văn Bố\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Không có \"Nguyễn Văn Bố Test\" trong danh sách gợi ý"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. TK chính \"Đinh Thị Đã Xóa\" đã bị xóa",
+   "mo_ta": "Kiểm tra TK chính đã xóa không xuất hiện trong gợi ý",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Đinh Thị Đã Xóa\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Không có \"Đinh Thị Đã Xóa\" trong danh sách gợi ý"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra từ khóa không khớp TK chính nào",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"XYZ Không Tồn Tại\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Hiển thị \"Không tìm thấy kết quả.\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-15",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Ô tìm kiếm"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra chọn 1 TK chính từ gợi ý",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\""
+   ],
+   "ket_qua": [
+    "TK \"Phạm Thị Không Phụ\" hiển thị ở bảng liên kết bên dưới (Họ và tên, Mã gia đình FAM-TEST-02)",
+    "Dòng có dropdown Mối quan hệ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 2; Figma 413-51205"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra chỉ chọn được 1 TK chính khi thêm mới",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Nhập \"Trần Thị Mẹ\" vào trường Liên kết, chọn \"Trần Thị Mẹ Test\""
+   ],
+   "ket_qua": [
+    "Bảng liên kết chỉ có 1 TK chính",
+    "TK chính vừa chọn sau thay thế TK chọn trước (hoặc ô tìm kiếm bị khóa sau khi đã chọn 1 TK)"
+   ],
+   "ghi_chu": "SRS bước 2 lại ghi \"Tại từng dòng tài khoản chính đã chọn\" - cần BA xác nhận số TK chính được chọn khi thêm mới",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6 (Chọn 1 giá trị)"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra không chọn TK chính khi Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000021\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Vui lòng chọn tài khoản chính để liên kết.\" dưới trường Liên kết",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra chỉ nhập từ khóa nhưng không chọn gợi ý khi Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000022\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết, không chọn gợi ý",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Vui lòng chọn tài khoản chính để liên kết.\"",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Vũ Thị Đủ Phụ' (SĐT 0901000005, Mã gia đình FAM-TEST-05, Hoạt động) đã có 5 TK phụ",
+   "mo_ta": "Kiểm tra liên kết với TK chính đã đủ 5 TK phụ (vượt biên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000023\"",
+    "Nhập \"Vũ Thị Đủ\" vào trường Liên kết, chọn \"Vũ Thị Đủ Phụ\"",
+    "Chọn Mối quan hệ \"Ông nội\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Tài khoản chính đã liên kết tối đa 5 tài khoản người thân.\" dưới trường Liên kết",
+    "Không tạo tài khoản",
+    "\"Vũ Thị Đủ Phụ\" vẫn có 5 TK phụ"
+   ],
+   "ghi_chu": "SRS chưa rõ TK chính đã đủ 5 có còn xuất hiện trong gợi ý không (\"thỏa mãn điều kiện\")",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 3; SRS QLTK 2.3.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Đỗ Thị Nhiều Bé' (SĐT 0901000004, Mã gia đình FAM-TEST-04, Hoạt động) có 4 bé và 4 TK phụ",
+   "mo_ta": "Kiểm tra liên kết với TK chính đang có 4 TK phụ (biên max-1)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Thứ Năm\"",
+    "Nhập Số điện thoại \"0903000024\"",
+    "Nhập \"Đỗ Thị Nhiều\" vào trường Liên kết, chọn \"Đỗ Thị Nhiều Bé\"",
+    "Chọn Mối quan hệ \"Ông ngoại\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "\"Đỗ Thị Nhiều Bé\" có 5 TK phụ, trong đó có \"Nguyễn Văn Thứ Năm\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.1 Điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra liên kết với TK chính chưa có TK phụ nào (biên dưới)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Đầu Tiên\"",
+    "Nhập Số điện thoại \"0903000025\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "\"Phạm Thị Không Phụ\" có 1 TK phụ \"Nguyễn Văn Đầu Tiên\"",
+    "Dòng \"Phạm Thị Không Phụ\" xuất hiện icon mở rộng (+)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Liên kết với tài khoản chính",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra gỡ TK chính đã chọn khỏi bảng liên kết",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Click icon gỡ (thùng rác) trên dòng \"Phạm Thị Không Phụ\""
+   ],
+   "ket_qua": [
+    "Dòng \"Phạm Thị Không Phụ\" bị xóa khỏi bảng liên kết",
+    "Ô tìm kiếm Liên kết cho phép chọn lại"
+   ],
+   "ghi_chu": "Theo thiết kế drawer Chỉnh sửa TK phụ (có icon gỡ); drawer Thêm chưa có frame Figma",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma 413-51205"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mối quan hệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra danh sách giá trị của dropdown Mối quan hệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Click dropdown Mối quan hệ"
+   ],
+   "ket_qua": [
+    "Dropdown hiển thị đúng 5 giá trị: \"Bố\", \"Bà ngoại\", \"Ông ngoại\", \"Bà nội\", \"Ông nội\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-19: bảng trường Thêm TK phụ chưa liệt kê trường Mối quan hệ",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.4 bảng TK phụ #5; SRS QLTK 2.3.2 bước 2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mối quan hệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra lưu Mối quan hệ \"Bố\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Người Thân Bố\"",
+    "Nhập Số điện thoại \"0903000026\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Chọn Mối quan hệ \"Bố\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Mở rộng \"Phạm Thị Không Phụ\", dòng TK phụ mới hiển thị Mối quan hệ \"Bố\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.1.4 bảng TK phụ #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mối quan hệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra lưu Mối quan hệ \"Bà ngoại\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Người Thân Bà Ngoại\"",
+    "Nhập Số điện thoại \"0903000027\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Chọn Mối quan hệ \"Bà ngoại\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Mở rộng \"Phạm Thị Không Phụ\", dòng TK phụ mới hiển thị Mối quan hệ \"Bà ngoại\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.4 bảng TK phụ #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mối quan hệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra lưu Mối quan hệ \"Ông ngoại\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Người Thân Ông Ngoại\"",
+    "Nhập Số điện thoại \"0903000028\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Chọn Mối quan hệ \"Ông ngoại\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Mở rộng \"Phạm Thị Không Phụ\", dòng TK phụ mới hiển thị Mối quan hệ \"Ông ngoại\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.4 bảng TK phụ #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mối quan hệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra lưu Mối quan hệ \"Bà nội\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Người Thân Bà Nội\"",
+    "Nhập Số điện thoại \"0903000029\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Chọn Mối quan hệ \"Bà nội\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Mở rộng \"Phạm Thị Không Phụ\", dòng TK phụ mới hiển thị Mối quan hệ \"Bà nội\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.4 bảng TK phụ #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mối quan hệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra lưu Mối quan hệ \"Ông nội\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Người Thân Ông Nội\"",
+    "Nhập Số điện thoại \"0903000030\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Chọn Mối quan hệ \"Ông nội\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Mở rộng \"Phạm Thị Không Phụ\", dòng TK phụ mới hiển thị Mối quan hệ \"Ông nội\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.1.4 bảng TK phụ #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mối quan hệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra không chọn Mối quan hệ khi Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000031\"",
+    "Nhập \"Phạm Thị\", chọn \"Phạm Thị Không Phụ\"",
+    "Không chọn Mối quan hệ",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline yêu cầu chọn Mối quan hệ",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-19: chưa rõ Mối quan hệ có bắt buộc, giá trị mặc định và câu lỗi",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra thêm tài khoản người thân thành công với đầy đủ thông tin",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000032\"",
+    "Nhập Email \"nguoithan.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Thêm tài khoản thành công.\"",
+    "Drawer đóng lại",
+    "Màn Danh sách khách hàng được tải lại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra vị trí và thời gian tự đóng của toast thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000033\"",
+    "Nhập Email \"nguoithan.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Toast \"Thêm tài khoản thành công.\" hiển thị ở góc trên bên phải màn hình",
+    "Toast tự đóng sau 3 giây"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra trạng thái mặc định của TK phụ vừa tạo",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Trạng Thái\"",
+    "Nhập Số điện thoại \"0903000034\"",
+    "Nhập Email \"nguoithan.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Click icon (+) trên dòng \"Phạm Thị Không Phụ\""
+   ],
+   "ket_qua": [
+    "Dòng \"Nguyễn Văn Trạng Thái\" hiển thị trạng thái \"Hoạt động\" (chấm xanh lá)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra vai trò của TK phụ vừa tạo",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Vai Trò\"",
+    "Nhập Số điện thoại \"0903000035\"",
+    "Nhập Email \"nguoithan.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Chọn Vai trò = \"Khách hàng phụ\", click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "\"Nguyễn Văn Vai Trò\" xuất hiện trong kết quả lọc Khách hàng phụ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra TK phụ vừa tạo được gắn Mã gia đình của TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Mã GĐ\"",
+    "Nhập Số điện thoại \"0903000036\"",
+    "Nhập Email \"nguoithan.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Nhập \"FAM-TEST-02\" vào ô tìm kiếm, click \"Tìm kiếm\""
+   ],
+   "ket_qua": [
+    "Kết quả hiển thị \"Phạm Thị Không Phụ\" ở trạng thái mở rộng",
+    "TK phụ \"Nguyễn Văn Mã GĐ\" hiển thị bên dưới (cùng Mã gia đình FAM-TEST-02)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Hệ thống có nhiều TK chính tạo sau KH-B",
+   "mo_ta": "Kiểm tra vị trí hiển thị tài khoản mới trong danh sách",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Đầu Trang\"",
+    "Nhập Số điện thoại \"0903000037\"",
+    "Nhập Email \"nguoithan.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "TK mới hiển thị ở đầu Danh sách khách hàng (theo SRS: \"hiển thị ở đầu Danh sách khách hàng\")"
+   ],
+   "ghi_chu": "Cần BA xác nhận: danh sách nhóm theo TK chính nên TK phụ mới hiển thị dưới TK chính - TK chính \"Phạm Thị Không Phụ\" có được đưa lên đầu danh sách không?",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra dữ liệu TK phụ được lưu đúng như đã nhập",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Lưu Đúng\"",
+    "Nhập Số điện thoại \"0903000038\"",
+    "Nhập Email \"luudung.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Click icon (+) trên dòng \"Phạm Thị Không Phụ\"",
+    "Click icon Chỉnh sửa trên dòng \"Nguyễn Văn Lưu Đúng\""
+   ],
+   "ket_qua": [
+    "Drawer Chỉnh sửa hiển thị Họ và tên \"Nguyễn Văn Lưu Đúng\", SĐT \"0903000038\", Email \"luudung.test@gmail.com\"",
+    "Liên kết TK chính \"Phạm Thị Không Phụ\" với Mối quan hệ \"Bố\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra ghi nhận Người tạo và Thời gian tạo",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Audit\"",
+    "Nhập Số điện thoại \"0903000039\"",
+    "Nhập Email \"nguoithan.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Bản ghi TK \"Nguyễn Văn Audit\" lưu Người tạo = sa.test@momora.vn",
+    "Thời gian tạo = thời điểm Lưu theo giờ server GMT+7"
+   ],
+   "ghi_chu": "Kiểm tra qua DB/API vì UI chưa hiển thị trường audit",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 4; srs_chung - Audit Log"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Tồn tại TK chính 'Trần Thị Mẹ Test' (SĐT 0901000001, Mã gia đình FAM-TEST-01, Mã KH KH-TEST-01, Phòng 201, Hoạt động)",
+   "mo_ta": "Kiểm tra drawer không đóng và giữ dữ liệu khi có lỗi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Giữ Dữ Liệu\"",
+    "Nhập Số điện thoại \"0901000001\" (trùng)",
+    "Nhập Email \"giu.test@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi trùng SĐT",
+    "Drawer không đóng",
+    "Họ và tên, Email, TK chính đã chọn vẫn giữ nguyên giá trị đã nhập"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra hiển thị đồng thời nhiều lỗi khi nhiều trường không hợp lệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Để trống Họ và tên",
+    "Nhập Số điện thoại \"123\"",
+    "Nhập Email \"abc\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Dưới Họ và tên: \"Họ và tên không được để trống.\"",
+    "Dưới Số điện thoại: \"Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số, bắt đầu bằng số 0.\"",
+    "Dưới Email: \"Email không hợp lệ.\"",
+    "Dưới Liên kết: \"Vui lòng chọn tài khoản chính để liên kết.\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: nếu nút Lưu bị disable khi dữ liệu chưa hợp lệ thì thông báo lỗi không hiển thị khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 3"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ đang được gán camera 'CAM-TEST-02', khung giờ xem 08:00-20:00, thời hạn 01/11/2026-30/11/2026",
+   "mo_ta": "Kiểm tra TK phụ mới kế thừa camera đang gán cho TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Kế Thừa\"",
+    "Nhập Số điện thoại \"0903000040\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Mở cấu hình gán camera của \"Nguyễn Văn Kế Thừa\" (hoặc kiểm tra qua API quyền xem)"
+   ],
+   "ket_qua": [
+    "TK \"Nguyễn Văn Kế Thừa\" có quyền xem camera \"CAM-TEST-02\""
+   ],
+   "ghi_chu": "Cách kiểm tra phụ thuộc chức năng Gán camera (chưa có SRS) hoặc App",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.1 Điều kiện đầu ra; SRS QLTK 2.3.2 bước 4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ đang được gán camera 'CAM-TEST-02', khung giờ xem 08:00-20:00, thời hạn 01/11/2026-30/11/2026",
+   "mo_ta": "Kiểm tra TK phụ mới kế thừa khung giờ xem của TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Khung Giờ\"",
+    "Nhập Số điện thoại \"0903000041\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Quyền xem camera của TK phụ có khung giờ 08:00-20:00 giống TK chính"
+   ],
+   "ghi_chu": "Kiểm tra qua cấu hình gán camera/API/App",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ đang được gán camera 'CAM-TEST-02', khung giờ xem 08:00-20:00, thời hạn 01/11/2026-30/11/2026",
+   "mo_ta": "Kiểm tra TK phụ mới kế thừa thời hạn hiệu lực của TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Thời Hạn\"",
+    "Nhập Số điện thoại \"0903000042\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Quyền xem camera của TK phụ có thời hạn 01/11/2026-30/11/2026 giống TK chính"
+   ],
+   "ghi_chu": "Kiểm tra qua cấu hình gán camera/API/App",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ đang được gán 2 camera 'CAM-TEST-02' và 'CAM-TEST-03'",
+   "mo_ta": "Kiểm tra TK phụ kế thừa toàn bộ camera khi TK chính được gán nhiều camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Hai Cam\"",
+    "Nhập Số điện thoại \"0903000043\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "TK phụ có quyền xem cả \"CAM-TEST-02\" và \"CAM-TEST-03\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.2 bước 4 (kế thừa toàn bộ camera)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ; TK chính chưa được gán camera nào",
+   "mo_ta": "Kiểm tra thêm TK phụ khi TK chính chưa được gán camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Chưa Cam\"",
+    "Nhập Số điện thoại \"0903000044\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "TK phụ không có quyền xem camera nào"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.1 Điều kiện đầu ra (nếu có)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra TK phụ mới hiển thị trong khối Tài khoản liên kết ở Chi tiết TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Liên Kết\"",
+    "Nhập Số điện thoại \"0903000045\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Click Họ và tên \"Phạm Thị Không Phụ\""
+   ],
+   "ket_qua": [
+    "Khối Tài khoản liên kết hiển thị \"Nguyễn Văn Liên Kết\", SĐT \"0903000045\", Mối quan hệ \"Bố\"",
+    "Không còn dòng \"Chưa có tài khoản liên kết.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.2.4"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ đang được gán camera 'CAM-TEST-02', khung giờ xem 08:00-20:00, thời hạn 01/11/2026-30/11/2026. Có App Momora bản test",
+   "mo_ta": "Kiểm tra TK phụ mới đăng nhập được App Momora và xem được camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn App\"",
+    "Nhập Số điện thoại \"0903000046\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Mở App Momora, đăng nhập bằng SĐT \"0903000046\" (OTP)",
+    "Mở danh sách camera trong khung giờ 08:00-20:00"
+   ],
+   "ket_qua": [
+    "Đăng nhập App thành công",
+    "Xem được camera \"CAM-TEST-02\""
+   ],
+   "ghi_chu": "Cần App Momora; cách đăng nhập App theo kickoff (SĐT + OTP) - chưa có SRS App",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.1 Điều kiện đầu ra; Ma trận #29"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng ở Trang chủ không tăng khi thêm TK phụ",
+   "buoc": [
+    "Ghi nhận giá trị card \"Tài khoản khách hàng\" ở Trang chủ",
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Đếm\"",
+    "Nhập Số điện thoại \"0903000047\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Click Trang chủ"
+   ],
+   "ket_qua": [
+    "Giá trị card không thay đổi (card chỉ đếm TK chính đang Hoạt động)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS Đăng nhập 2.2 (card đếm TK chính)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Môi trường có MySpa test",
+   "mo_ta": "Kiểm tra đồng bộ MySpa không ghi đè hoặc xóa TK phụ tạo trên Web",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Đồng Bộ\"",
+    "Nhập Số điện thoại \"0903000048\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\"",
+    "Trên MySpa cập nhật thông tin hồ sơ của \"Phạm Thị Không Phụ\"",
+    "Chờ đồng bộ",
+    "Mở lại Danh sách khách hàng, mở rộng \"Phạm Thị Không Phụ\""
+   ],
+   "ket_qua": [
+    "TK phụ \"Nguyễn Văn Đồng Bộ\" vẫn tồn tại, giữ nguyên Họ tên, SĐT, Mối quan hệ"
+   ],
+   "ghi_chu": "Cần môi trường MySpa test",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Đồng bộ dữ liệu"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra double click nút Lưu chỉ tạo 1 tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Hai Lần\"",
+    "Nhập Số điện thoại \"0903000049\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Double click nhanh nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Chỉ tạo 1 TK \"Nguyễn Văn Hai Lần\"",
+    "Không hiển thị lỗi trùng SĐT cho lần click thứ 2"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "huong-dan mục 3 (submit 2 lần)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra thông báo khi máy chủ lỗi lúc Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000050\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Giả lập API thêm tài khoản trả lỗi 500",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Drawer không đóng, dữ liệu đã nhập được giữ",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra thông báo khi mất mạng lúc Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000051\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Ngắt kết nối mạng (DevTools > Offline)",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Drawer không đóng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "srs_chung - Thông báo"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Người dùng thứ 2 sa2.test@momora.vn (Super Admin) ở trình duyệt khác",
+   "mo_ta": "Kiểm tra Lưu khi TK chính đã chọn bị người khác khóa trước đó",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000052\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Ở trình duyệt 2: khóa TK \"Phạm Thị Không Phụ\"",
+    "Ở trình duyệt 1: click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Không tạo TK phụ liên kết với TK chính đã khóa",
+    "Hiển thị thông báo lỗi cho trường Liên kết"
+   ],
+   "ghi_chu": "SRS chưa mô tả thông báo cho trường hợp này - cần BA xác nhận",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #6 (chỉ TK chính Đang hoạt động)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Đỗ Thị Nhiều Bé' (SĐT 0901000004, Mã gia đình FAM-TEST-04, Hoạt động) có 4 bé và 4 TK phụ. Người dùng thứ 2 sa2.test@momora.vn ở trình duyệt khác",
+   "mo_ta": "Kiểm tra 2 người cùng thêm TK phụ vào TK chính đang có 4 TK phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Trình duyệt 1 và 2 cùng mở drawer Thêm, liên kết với \"Đỗ Thị Nhiều Bé\" (SĐT 0903000053 và 0903000054)",
+    "Trình duyệt 1 click \"Lưu\"",
+    "Trình duyệt 2 click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Trình duyệt 1: tạo thành công",
+    "Trình duyệt 2: hiển thị lỗi \"Tài khoản chính đã liên kết tối đa 5 tài khoản người thân.\"",
+    "\"Đỗ Thị Nhiều Bé\" có đúng 5 TK phụ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.1 Điều kiện đặc biệt; huong-dan bước 6 (concurrency)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ. Người dùng thứ 2 sa2.test@momora.vn ở trình duyệt khác",
+   "mo_ta": "Kiểm tra 2 người cùng thêm TK phụ với cùng một SĐT",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Trình duyệt 1 và 2 cùng nhập SĐT \"0903000055\", liên kết \"Phạm Thị Không Phụ\"",
+    "Trình duyệt 1 click \"Lưu\"",
+    "Trình duyệt 2 click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Trình duyệt 1: tạo thành công",
+    "Trình duyệt 2: hiển thị lỗi \"Số điện thoại đã được sử dụng cho tài khoản khác.\"",
+    "Hệ thống chỉ có 1 TK với SĐT 0903000055"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 2.3.4 #4; huong-dan bước 6"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhấn F5 khi đang nhập dữ liệu trên drawer",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000056\"",
+    "Nhấn F5"
+   ],
+   "ket_qua": [
+    "Trang tải lại, drawer đóng",
+    "Không tạo tài khoản với SĐT 0903000056"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "huong-dan mục 3 (F5)"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhấn Back trình duyệt khi drawer đang mở",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000057\"",
+    "Click nút Back của trình duyệt"
+   ],
+   "ket_qua": [
+    "Không tạo tài khoản với SĐT 0903000057",
+    "Không hiển thị lỗi hệ thống"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "huong-dan mục 3 (back button)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Vai trò tùy chỉnh 'VT Thêm KH' được cấp quyền Xem và Thêm tài khoản khách hàng (kh.them@momora.vn). Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra vai trò có quyền Thêm tạo được TK người thân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.them@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Quyền Thêm\"",
+    "Nhập Số điện thoại \"0903000058\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công, toast \"Thêm tài khoản thành công.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #7"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng kh.xem@momora.vn chỉ có quyền Xem TK khách hàng",
+   "mo_ta": "Kiểm tra nút Thêm tài khoản người thân bị ẩn khi không có quyền Thêm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google kh.xem@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị nút \"Thêm tài khoản người thân\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.1.4 Header #2; Ma trận #7"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng kh.xem@momora.vn chỉ có quyền Xem TK khách hàng. Công cụ gọi API (Postman) với token phiên của kh.xem",
+   "mo_ta": "Kiểm tra chặn gọi trực tiếp API thêm TK người thân khi không có quyền Thêm",
+   "buoc": [
+    "Đăng nhập bằng kh.xem@momora.vn, lấy token phiên",
+    "Gọi API thêm TK người thân với dữ liệu hợp lệ (SĐT 0903000059, liên kết FAM-TEST-02)"
+   ],
+   "ket_qua": [
+    "API trả lỗi không có quyền (HTTP 403)",
+    "Không tạo tài khoản với SĐT 0903000059"
+   ],
+   "ghi_chu": "Cần tài liệu API",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #7"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò mặc định CSKH (cskh.test@momora.vn). Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra vai trò CSKH mặc định thêm được TK người thân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google cskh.test@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn CSKH Thêm\"",
+    "Nhập Số điện thoại \"0903000060\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Tạo tài khoản thành công",
+    "Người tạo ghi nhận là cskh.test@momora.vn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 2.3.1 Tác nhân; Ma trận #7"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Người dùng có vai trò mặc định IT vận hành (it.test@momora.vn). Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra vai trò IT vận hành mặc định với chức năng Thêm TK người thân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google it.test@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Thêm tài khoản người thân\" và thêm được tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: ma trận cấp IT vận hành quyền Thêm TK KH; SRS 2.3.1 chỉ ghi Super Admin, CSKH",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #7; SRS QLTK 2.3.1 Tác nhân"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Vai trò 'VT Thêm KH' của kh.them@momora.vn đang có quyền Thêm; người dùng đang mở drawer Thêm",
+   "mo_ta": "Kiểm tra thu hồi quyền Thêm trong khi người dùng đang mở drawer",
+   "buoc": [
+    "Đăng nhập bằng kh.them@momora.vn, mở drawer Thêm, nhập dữ liệu hợp lệ (SĐT 0903000061)",
+    "Super Admin bỏ quyền \"Thêm tài khoản khách hàng\" của vai trò 'VT Thêm KH' và Lưu",
+    "Người dùng kh.them click \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống từ chối tạo tài khoản",
+    "Không có TK với SĐT 0903000061"
+   ],
+   "ghi_chu": "SRS ghi quyền mới có hiệu lực khi tải lại trang; phía máy chủ vẫn phải kiểm tra quyền khi lưu - cần BA xác nhận thông báo",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS Vai trò 4.1; Ma trận #7"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhập mã script vào trường Họ và tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"<script>alert(1)</script>\"",
+    "Nhập Số điện thoại \"0903000062\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới Họ và tên (ký tự không hợp lệ)",
+    "Không có hộp thoại alert bật lên",
+    "Không tạo tài khoản"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-19 về câu lỗi",
+   "uu_tien": "Cao",
+   "tham_chieu": "huong-dan bước 5"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhập mã script vào trường Email",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập Họ và tên \"Nguyễn Văn Người Thân\"",
+    "Nhập Số điện thoại \"0903000063\"",
+    "Nhập Email \"<script>alert(1)</script>@gmail.com\"",
+    "Nhập \"Phạm Thị\" vào trường Liên kết với tài khoản chính",
+    "Chọn \"Phạm Thị Không Phụ - 0901000002\" trong danh sách gợi ý",
+    "Chọn Mối quan hệ \"Bố\" trên dòng TK chính vừa chọn",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi \"Email không hợp lệ.\"",
+    "Không có hộp thoại alert bật lên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "huong-dan bước 5"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhập mã script vào ô tìm kiếm Liên kết với tài khoản chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"<img src=x onerror=alert(1)>\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Không có hộp thoại alert bật lên",
+    "Danh sách gợi ý không hiển thị kết quả"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "huong-dan bước 5"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người dùng có vai trò Super Admin (sa.test@momora.vn), trạng thái Hoạt động. Tồn tại TK chính 'Phạm Thị Không Phụ' (SĐT 0901000002, Mã gia đình FAM-TEST-02, Hoạt động) không có TK phụ",
+   "mo_ta": "Kiểm tra nhập chuỗi SQL injection vào ô tìm kiếm Liên kết với tài khoản chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản khách hàng trên Sidebar",
+    "Click nút \"Thêm tài khoản người thân\"",
+    "Nhập \"' OR '1'='1\" vào trường Liên kết"
+   ],
+   "ket_qua": [
+    "Không hiển thị toàn bộ TK chính trong gợi ý",
+    "Không hiển thị lỗi hệ thống/SQL"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "huong-dan bước 5"
+  }
+ ]
+}

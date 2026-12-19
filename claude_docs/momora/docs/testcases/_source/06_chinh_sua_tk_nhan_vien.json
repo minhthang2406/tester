@@ -1,0 +1,1276 @@
+{
+ "file": "06_chinh_sua_tk_nhan_vien",
+ "ma": "NV_SUA",
+ "chuc_nang": "Chỉnh sửa tài khoản nhân viên",
+ "nguon": [
+  "docs/web_momora_quan_ly_tk.docx mục 1.3",
+  "pdr/srs_tai_khoan_nhan_vien.md mục 3",
+  "pdr/srs_chung.md",
+  "pdr/ma_tran_phan_quyen.md #3",
+  "Figma frame [Tài khoản]-Nhân viên-Chỉnh sửa (section 413-51019)"
+ ],
+ "tom_tat": "Người có quyền Chỉnh sửa TK nhân viên mở drawer \"Chỉnh sửa tài khoản\" với dữ liệu hiện tại, sửa Họ và tên, Số điện thoại, Mã nhân viên, Vai trò (Email chỉ đọc); kiểm tra như Thêm mới, lưu thành công thì danh sách cập nhật và quyền mới có hiệu lực khi người dùng tải lại trang.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là @momora.vn (theo dữ liệu mẫu trên Figma).",
+  "Bộ dữ liệu test: Super Admin sa.test01@momora.vn và sa.test02@momora.vn; IT vận hành it.test01@momora.vn; CSKH cskh.test01@momora.vn; TK nhân viên Hoạt động nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH); TK nhân viên Đã khóa nv.khoa01@momora.vn (Họ tên \"Lê Văn Khóa\", Mã NV \"NV0102\", SĐT 0901234562, vai trò CSKH).",
+  "Vai trò được cấu hình được: TC phân quyền viết theo quyền trong ma trận (vai trò có/không có quyền), riêng mapping mặc định IT vận hành/CSKH viết theo ma trận phân quyền v1.",
+  "Tên vai trò dùng theo SRS v1.2: CSKH (trước là Lễ tân), IT vận hành (trước là Nhân viên IT).",
+  "Câu thông báo thành công giả định là \"Cập nhật tài khoản thành công.\".",
+  "Các ràng buộc \"không tự đổi vai trò của mình\" và \"không đổi vai trò Super Admin hoạt động cuối cùng\" lấy từ ma trận phân quyền."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01",
+  "Q-03",
+  "Q-12",
+  "Q-14",
+  "Q-16",
+  "Q-23"
+ ],
+ "module": "Quản lý tài khoản nhân viên",
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra mở drawer Chỉnh sửa tài khoản từ icon Chỉnh sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị drawer \"Chỉnh sửa tài khoản\" ở bên phải màn hình",
+    "Drawer hiển thị dữ liệu hiện tại của TK nv.hoatdong01"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra mở drawer Chỉnh sửa cho tài khoản Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.khoa01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị drawer \"Chỉnh sửa tài khoản\" với dữ liệu hiện tại của TK nv.khoa01"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.1; Figma 408-35187 (icon sửa ở dòng Đã khóa)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra tiêu đề drawer",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Tiêu đề drawer hiển thị \"Chỉnh sửa tài khoản\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.3.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra dòng phụ đề của drawer",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Dòng phụ đề hiển thị \"Áp dụng cho tài khoản Trần Thị Kiểm Thử (nv.hoatdong01@momora.vn)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra trường Họ và tên hiển thị dữ liệu hiện tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Ô Họ và tên hiển thị \"Trần Thị Kiểm Thử\", nhãn có dấu *"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra trường Email đăng nhập hiển thị dữ liệu hiện tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Ô Email đăng nhập hiển thị \"nv.hoatdong01@momora.vn\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra trường Email đăng nhập ở trạng thái chỉ đọc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Click vào ô Email đăng nhập và thử nhập ký tự"
+   ],
+   "ket_qua": [
+    "Ô Email đăng nhập ở trạng thái disable (nền xám)",
+    "Không nhập/sửa được nội dung"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.4 #3; Figma frame \"[Tài khoản]-Nhân viên-Chỉnh sửa\""
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra trường Số điện thoại hiển thị dữ liệu hiện tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Ô Số điện thoại hiển thị \"0901234561\", nhãn có dấu *"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra trường Mã nhân viên hiển thị dữ liệu hiện tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Ô Mã nhân viên hiển thị \"NV0101\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại TK nv.khongma01@momora.vn không có Mã nhân viên",
+   "mo_ta": "Kiểm tra trường Mã nhân viên trống khi tài khoản chưa có Mã nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.khongma01"
+   ],
+   "ket_qua": [
+    "Ô Mã nhân viên trống, hiển thị placeholder \"Nhập mã nhân viên\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.3.4 #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra trường Vai trò hệ thống hiển thị dữ liệu hiện tại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Ô Vai trò hệ thống hiển thị tag \"CSKH\", nhãn có dấu *"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra dropdown Vai trò hệ thống chỉ hiển thị vai trò nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Click dropdown Vai trò hệ thống"
+   ],
+   "ket_qua": [
+    "Hiển thị các vai trò nhân viên",
+    "Không hiển thị \"Khách hàng (chính)\", \"Khách hàng (người thân)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.4 #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra hiển thị nút \"Hủy\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Hủy\" ở chân drawer"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.3.4 #7"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra hiển thị nút \"Lưu\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị nút \"Lưu\" ở chân drawer"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.3.4 #8"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra hiển thị icon X đóng drawer",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị icon X ở góc trên bên phải drawer"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra xóa trống Họ và tên khi click Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Xóa toàn bộ nội dung ô Họ và tên",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới ô Họ và tên: \"Vui lòng nhập Họ và tên.\"",
+    "Drawer không đóng, dữ liệu không thay đổi"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: SRS ghi nút Lưu chỉ enable khi có thay đổi và dữ liệu hợp lệ, nếu đúng như vậy thì thông báo này không xuất hiện khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 3; SRS QLTK 1.2.4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra Họ và tên chỉ gồm khoảng trắng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên thành \"     \"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống coi Họ và tên là trống, hiển thị \"Vui lòng nhập Họ và tên.\" (hoặc nút Lưu disable)"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: SRS ghi nút Lưu chỉ enable khi có thay đổi và dữ liệu hợp lệ, nếu đúng như vậy thì thông báo này không xuất hiện khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - trim"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra Họ và tên có khoảng trắng đầu và cuối được loại bỏ khi lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên thành \"  Trần Thị Sửa Trim  \"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công",
+    "Danh sách hiển thị Họ và tên \"Trần Thị Sửa Trim\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - trim"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Họ và tên",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra lỗi inline Họ và tên tự xóa khi nhập lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Xóa trống Họ và tên",
+    "Click nút \"Lưu\"",
+    "Nhập lại \"Trần Thị Kiểm Thử\""
+   ],
+   "ket_qua": [
+    "Lỗi \"Vui lòng nhập Họ và tên.\" biến mất"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: SRS ghi nút Lưu chỉ enable khi có thay đổi và dữ liệu hợp lệ, nếu đúng như vậy thì thông báo này không xuất hiện khi click Lưu",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra xóa trống Số điện thoại khi click Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Xóa toàn bộ nội dung ô Số điện thoại",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới ô Số điện thoại: \"Vui lòng nhập Số điện thoại.\"",
+    "Drawer không đóng"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: SRS ghi nút Lưu chỉ enable khi có thay đổi và dữ liệu hợp lệ, nếu đúng như vậy thì thông báo này không xuất hiện khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.2.4"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Số điện thoại không hợp lệ - 9 chữ số (dưới biên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"090123456\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới ô Số điện thoại: \"Số điện thoại không hợp lệ.\"",
+    "Drawer không đóng, dữ liệu không thay đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.2.4 Thông báo lỗi #3; SRS chung - Định dạng dữ liệu"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Số điện thoại không hợp lệ - 11 chữ số (trên biên)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"09012345678\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới ô Số điện thoại: \"Số điện thoại không hợp lệ.\"",
+    "Drawer không đóng, dữ liệu không thay đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.2.4 Thông báo lỗi #3; SRS chung - Định dạng dữ liệu"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Số điện thoại không hợp lệ - không bắt đầu bằng 0",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"9012345678\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới ô Số điện thoại: \"Số điện thoại không hợp lệ.\"",
+    "Drawer không đóng, dữ liệu không thay đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.2.4 Thông báo lỗi #3; SRS chung - Định dạng dữ liệu"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Số điện thoại không hợp lệ - chứa chữ cái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"09012abc67\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới ô Số điện thoại: \"Số điện thoại không hợp lệ.\"",
+    "Drawer không đóng, dữ liệu không thay đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.2.4 Thông báo lỗi #3; SRS chung - Định dạng dữ liệu"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Số điện thoại không hợp lệ - chứa ký tự đặc biệt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"090.123.4567\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới ô Số điện thoại: \"Số điện thoại không hợp lệ.\"",
+    "Drawer không đóng, dữ liệu không thay đổi"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.2.4 Thông báo lỗi #3; SRS chung - Định dạng dữ liệu"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Số điện thoại hợp lệ 10 chữ số bắt đầu bằng 0",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"0909876543\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast thông báo cập nhật thành công ở góc trên bên phải",
+    "Drawer đóng",
+    "Cột Số điện thoại của TK hiển thị 0909876543"
+   ],
+   "ghi_chu": "SRS NV không ghi nguyên văn thông báo; giả định \"Cập nhật tài khoản thành công.\" như màn khách hàng",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 3"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Số điện thoại",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Số điện thoại có khoảng trắng được tự loại bỏ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"0909 876 544\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công",
+    "Số điện thoại được lưu là \"0909876544\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Định dạng dữ liệu"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mã nhân viên",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Mã nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Mã nhân viên thành \"NV0999\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công",
+    "Cột Mã nhân viên hiển thị \"NV0999\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mã nhân viên",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra xóa trống Mã nhân viên (trường không bắt buộc)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Xóa toàn bộ nội dung ô Mã nhân viên",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công",
+    "Cột Mã nhân viên của TK để trống"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #5"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Mã nhân viên",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra Mã nhân viên có khoảng trắng đầu và cuối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Mã nhân viên thành \"  NV0998  \"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công, Mã nhân viên lưu là \"NV0998\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - trim"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Vai trò hệ thống",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra gỡ hết vai trò khi click Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Click icon X trên tag \"CSKH\" để gỡ vai trò",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị lỗi inline dưới Vai trò hệ thống: \"Vui lòng nhập Vai trò hệ thống.\"",
+    "Drawer không đóng, vai trò không thay đổi"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: SRS ghi nút Lưu chỉ enable khi có thay đổi và dữ liệu hợp lệ, nếu đúng như vậy thì thông báo này không xuất hiện khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.2.4 #6"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Vai trò hệ thống",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra đổi sang vai trò khác",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Gỡ tag \"CSKH\"",
+    "Chọn Vai trò hệ thống = \"IT vận hành\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast thông báo cập nhật thành công ở góc trên bên phải",
+    "Cột Vai trò hệ thống của TK hiển thị \"IT vận hành\""
+   ],
+   "ghi_chu": "SRS NV không ghi nguyên văn thông báo; giả định \"Cập nhật tài khoản thành công.\" như màn khách hàng",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 2"
+  },
+  {
+   "nhom": "Kiểm tra dữ liệu - Vai trò hệ thống",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra thêm vai trò thứ hai cho tài khoản",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Chọn thêm Vai trò hệ thống = \"IT vận hành\" (giữ \"CSKH\")",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công",
+    "Cột Vai trò hệ thống hiển thị 2 tag \"CSKH\", \"IT vận hành\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-23",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Figma - drawer sửa có multi-select"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra nút Lưu disable khi chưa có thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn"
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" ở trạng thái disable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra nút Lưu enable khi thay đổi 1 trường hợp lệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên thành \"Trần Thị Kiểm Thử Sửa\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" chuyển sang trạng thái enable"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra nút Lưu khi sửa rồi đổi lại đúng giá trị ban đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên thành \"Trần Thị Kiểm Thử Sửa\"",
+    "Sửa Họ và tên lại thành \"Trần Thị Kiểm Thử\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" trở về trạng thái disable (không còn thay đổi)"
+   ],
+   "ghi_chu": "Giả định so sánh với dữ liệu ban đầu",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.3.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra nút Lưu disable khi có thay đổi nhưng dữ liệu không hợp lệ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"090123456\""
+   ],
+   "ket_qua": [
+    "Nút \"Lưu\" ở trạng thái disable"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: SRS ghi nút Lưu chỉ enable khi có thay đổi và dữ liệu hợp lệ, nếu đúng như vậy thì thông báo này không xuất hiện khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa Họ và tên thành công",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên thành \"Trần Thị Đã Sửa\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast thông báo cập nhật thành công ở góc trên bên phải",
+    "Drawer đóng",
+    "Danh sách hiển thị Họ và tên mới \"Trần Thị Đã Sửa\""
+   ],
+   "ghi_chu": "SRS NV không ghi nguyên văn thông báo; giả định \"Cập nhật tài khoản thành công.\" như màn khách hàng",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa đồng thời nhiều trường",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Trần Thị Sửa Nhiều\"",
+    "Sửa Số điện thoại = \"0909876545\"",
+    "Sửa Mã nhân viên = \"NV0997\"",
+    "Đổi Vai trò = \"IT vận hành\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công",
+    "Dòng TK hiển thị đúng cả 4 giá trị mới",
+    "Email đăng nhập giữ nguyên \"nv.hoatdong01@momora.vn\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra dữ liệu sau khi lưu hiển thị đúng khi mở lại drawer",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Trần Thị Mở Lại\"",
+    "Click nút \"Lưu\"",
+    "Click lại icon Chỉnh sửa tại dòng TK nv.hoatdong01"
+   ],
+   "ket_qua": [
+    "Drawer hiển thị Họ và tên \"Trần Thị Mở Lại\"",
+    "Phụ đề cập nhật \"Áp dụng cho tài khoản Trần Thị Mở Lại (nv.hoatdong01@momora.vn)\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra click \"Hủy\" không lưu thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên thành \"Tên Không Lưu\"",
+    "Click nút \"Hủy\""
+   ],
+   "ket_qua": [
+    "Drawer đóng",
+    "Danh sách vẫn hiển thị Họ và tên \"Trần Thị Kiểm Thử\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra click icon X không lưu thay đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Số điện thoại thành \"0909876546\"",
+    "Click icon X"
+   ],
+   "ket_qua": [
+    "Drawer đóng",
+    "Số điện thoại vẫn là 0901234561"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 4"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra drawer không đóng và giữ dữ liệu khi có lỗi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Trần Thị Giữ\"",
+    "Sửa Số điện thoại = \"123\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Drawer không đóng",
+    "Ô Họ và tên vẫn là \"Trần Thị Giữ\"",
+    "Ô Số điện thoại hiển thị lỗi"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-14: SRS ghi nút Lưu chỉ enable khi có thay đổi và dữ liệu hợp lệ, nếu đúng như vậy thì thông báo này không xuất hiện khi click Lưu",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.2 bước 3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn trạng thái Đã khóa",
+   "mo_ta": "Kiểm tra sửa tài khoản Đã khóa không làm thay đổi trạng thái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.khoa01",
+    "Sửa Họ và tên thành \"Lê Văn Khóa Sửa\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công",
+    "TK nv.khoa01 vẫn ở trạng thái \"Đã khóa\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra vị trí tài khoản trong danh sách không đổi sau khi sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Trần Thị Vị Trí\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "TK nv.hoatdong01 vẫn ở vị trí cũ trong danh sách (sắp xếp theo thời gian tạo, không theo thời gian cập nhật)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS chung - Danh sách"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra double click nút Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Trần Thị Double\"",
+    "Double click nhanh nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Chỉ gửi 1 lần cập nhật, không hiển thị lỗi",
+    "Dữ liệu cập nhật đúng \"Trần Thị Double\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra ghi nhận Người cập nhật và Thời gian cập nhật",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Trần Thị Audit\"",
+    "Click nút \"Lưu\"",
+    "Kiểm tra bản ghi TK trong CSDL/API"
+   ],
+   "ket_qua": [
+    "Người cập nhật = sa.test01@momora.vn",
+    "Thời gian cập nhật = thời điểm click Lưu (giờ server, GMT+7)",
+    "Người tạo, Thời gian tạo không thay đổi"
+   ],
+   "ghi_chu": "Giao diện không hiển thị audit; kiểm tra qua DB/API",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Audit Log"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động). NV nv.hoatdong01 đang đăng nhập Web ở trình duyệt khác",
+   "mo_ta": "Kiểm tra menu của nhân viên thay đổi theo vai trò mới sau khi tải lại trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Đổi vai trò từ \"CSKH\" sang \"IT vận hành\"",
+    "Click nút \"Lưu\"",
+    "Tại trình duyệt của nv.hoatdong01, nhấn F5"
+   ],
+   "ket_qua": [
+    "Sidebar của nv.hoatdong01 hiển thị menu theo quyền của IT vận hành (có Tài khoản nhân viên, Quản lý vai trò)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS Vai trò 4.1 Điều kiện đầu ra; Ma trận phân quyền"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. TK it.doivt01@momora.vn vai trò IT vận hành đang đăng nhập ở trình duyệt khác",
+   "mo_ta": "Kiểm tra nhân viên mất quyền truy cập sau khi bị đổi sang vai trò ít quyền hơn",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK it.doivt01",
+    "Đổi vai trò sang \"CSKH\"",
+    "Click nút \"Lưu\"",
+    "Tại trình duyệt của it.doivt01, đang ở màn Danh sách nhân viên, nhấn F5"
+   ],
+   "ket_qua": [
+    "it.doivt01 không còn thấy menu \"Tài khoản nhân viên\"",
+    "Màn Danh sách nhân viên không còn truy cập được (bị chặn/chuyển màn)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS Vai trò 4.1; Ma trận phân quyền #1"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. TK nv.moi01@momora.vn tự tạo khi đăng nhập lần đầu, chưa có vai trò",
+   "mo_ta": "Kiểm tra gán vai trò cho tài khoản tự tạo chưa có vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.moi01",
+    "Chọn Vai trò hệ thống = \"CSKH\"",
+    "Click nút \"Lưu\"",
+    "nv.moi01 tải lại trang ở trình duyệt của mình"
+   ],
+   "ket_qua": [
+    "Cập nhật thành công, cột Vai trò hiển thị \"CSKH\"",
+    "nv.moi01 thấy menu theo quyền CSKH, không còn thông báo chưa được phân quyền"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-12",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1 Điều kiện đầu ra"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra số tài khoản theo vai trò cập nhật trên màn Quản lý vai trò sau khi đổi vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Đổi vai trò từ \"CSKH\" sang \"IT vận hành\"",
+    "Click nút \"Lưu\"",
+    "Click menu Quản lý vai trò"
+   ],
+   "ket_qua": [
+    "Cột Tài khoản của vai trò CSKH giảm 1, của IT vận hành tăng 1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS Vai trò 1.4 #6"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra Họ và tên mới hiển thị ở lời chào Trang chủ của nhân viên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Trần Thị Lời Chào\"",
+    "Click nút \"Lưu\"",
+    "Đăng nhập bằng tài khoản Google nv.hoatdong01 ở trình duyệt khác"
+   ],
+   "ket_qua": [
+    "Trang chủ hiển thị \"Xin chào, Trần Thị Lời Chào!\""
+   ],
+   "ghi_chu": "Giả định Họ và tên trên Web không bị ghi đè bởi tên Google khi đăng nhập",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Header"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra không cho phép tự đổi vai trò của chính mình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK của chính mình (sa.test01@momora.vn)",
+    "Gỡ vai trò \"Super Admin\", chọn \"CSKH\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống không cho đổi vai trò (trường Vai trò bị khóa hoặc hiển thị thông báo lỗi)",
+    "Vai trò của sa.test01 vẫn là Super Admin"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03: ràng buộc có trong ma trận phân quyền, SRS chưa mô tả cách chặn và câu thông báo",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Hệ thống chỉ còn 1 Super Admin Hoạt động là sa.test01@momora.vn; it.test01@momora.vn là IT vận hành có quyền Chỉnh sửa TK nhân viên",
+   "mo_ta": "Kiểm tra không cho phép đổi vai trò của Super Admin hoạt động cuối cùng",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google it.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK sa.test01@momora.vn",
+    "Đổi vai trò sang \"CSKH\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hệ thống chặn thao tác và hiển thị thông báo lỗi",
+    "sa.test01@momora.vn vẫn giữ vai trò Super Admin"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03: ràng buộc có trong ma trận phân quyền, SRS chưa mô tả cách chặn và câu thông báo",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Có 2 Super Admin Hoạt động: sa.test01@momora.vn và sa.test02@momora.vn",
+   "mo_ta": "Kiểm tra đổi vai trò của một Super Admin khi vẫn còn Super Admin khác hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK sa.test02@momora.vn",
+    "Đổi vai trò sang \"IT vận hành\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công",
+    "sa.test02@momora.vn có vai trò IT vận hành"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03: ràng buộc có trong ma trận phân quyền, SRS chưa mô tả cách chặn và câu thông báo",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động",
+   "mo_ta": "Kiểm tra được phép sửa Họ và tên của chính mình",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK sa.test01@momora.vn",
+    "Sửa Họ và tên = \"Super Admin Test Sửa\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công (ràng buộc chỉ áp dụng cho vai trò)"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-03: ràng buộc có trong ma trận phân quyền, SRS chưa mô tả cách chặn và câu thông báo",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra thông báo khi mất kết nối máy chủ lúc click Lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Trần Thị Mất Mạng\"",
+    "Ngắt kết nối mạng",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị toast: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Drawer không đóng, dữ liệu chưa được cập nhật"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động). sa.test02@momora.vn đăng nhập ở trình duyệt khác",
+   "mo_ta": "Kiểm tra 2 người cùng sửa một tài khoản",
+   "buoc": [
+    "sa.test01 và sa.test02@momora.vn cùng mở drawer Chỉnh sửa TK nv.hoatdong01",
+    "sa.test02@momora.vn sửa Họ và tên = \"Tên Người Hai\" và click Lưu",
+    "sa.test01 sửa Số điện thoại = \"0909876547\" và click Lưu",
+    "Tải lại danh sách"
+   ],
+   "ket_qua": [
+    "Cả 2 lần lưu không gây lỗi hệ thống",
+    "Dữ liệu cuối cùng phản ánh lần lưu sau (hoặc hệ thống cảnh báo dữ liệu đã bị thay đổi)"
+   ],
+   "ghi_chu": "Câu hỏi mới: SRS chưa quy định xử lý xung đột khi 2 người cùng sửa",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.3.2"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.khoa01@momora.vn; sa.test02@momora.vn đăng nhập ở trình duyệt khác",
+   "mo_ta": "Kiểm tra lưu khi tài khoản đã bị người khác xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.khoa01",
+    "sa.test02@momora.vn xóa TK nv.khoa01",
+    "sa.test01 sửa Họ và tên và click Lưu"
+   ],
+   "ket_qua": [
+    "Hệ thống không cập nhật",
+    "Hiển thị thông báo tài khoản không còn tồn tại và tải lại danh sách"
+   ],
+   "ghi_chu": "Câu hỏi mới: SRS TK nhân viên chưa có ngoại lệ này (TK khách hàng dùng toast \"Tài khoản không còn tồn tại.\")",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.2"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động). sa.test02@momora.vn đăng nhập ở trình duyệt khác",
+   "mo_ta": "Kiểm tra lưu khi tài khoản bị người khác khóa trong lúc đang sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "sa.test02@momora.vn khóa TK nv.hoatdong01",
+    "sa.test01 sửa Họ và tên = \"Trần Thị Bị Khóa\" và click Lưu"
+   ],
+   "ket_qua": [
+    "Cập nhật Họ và tên thành công",
+    "TK vẫn ở trạng thái \"Đã khóa\" (thao tác sửa không mở khóa tài khoản)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS QLTK 1.3.2"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra nhấn F5 khi đang sửa chưa lưu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"Tên F5\"",
+    "Nhấn F5"
+   ],
+   "ket_qua": [
+    "Trang tải lại, drawer đóng",
+    "Họ và tên vẫn là \"Trần Thị Kiểm Thử\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Hướng dẫn viết TC - Checklist"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq04@momora.vn gán vai trò có quyền Xem và Chỉnh sửa TK nhân viên",
+   "mo_ta": "Kiểm tra vai trò có quyền Chỉnh sửa sửa được tài khoản nhân viên",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq04@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01",
+    "Sửa Họ và tên = \"Sửa Bởi PQ04\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Hiển thị icon Chỉnh sửa",
+    "Cập nhật thành công"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq01@momora.vn có quyền Xem nhưng không có quyền Chỉnh sửa TK nhân viên",
+   "mo_ta": "Kiểm tra vai trò không có quyền Chỉnh sửa không thấy icon Chỉnh sửa",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar"
+   ],
+   "ket_qua": [
+    "Không hiển thị icon Chỉnh sửa trên các dòng tài khoản"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK nv.pq01@momora.vn không có quyền Chỉnh sửa TK nhân viên",
+   "mo_ta": "Kiểm tra gọi trực tiếp API cập nhật tài khoản nhân viên khi không có quyền",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google nv.pq01@momora.vn",
+    "Gửi trực tiếp request API cập nhật TK nv.hoatdong01 (token của nv.pq01)"
+   ],
+   "ket_qua": [
+    "API trả về lỗi không có quyền (HTTP 403)",
+    "Dữ liệu TK không thay đổi"
+   ],
+   "ghi_chu": "Cần tài liệu API để thực hiện",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "TK it.test01@momora.vn có vai trò mặc định IT vận hành",
+   "mo_ta": "Kiểm tra vai trò IT vận hành mặc định sửa được tài khoản nhân viên",
+   "buoc": [
+    "Đăng nhập bằng tài khoản Google it.test01@momora.vn",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01",
+    "Sửa Mã nhân viên = \"NV0996\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Cập nhật thành công"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS QLTK 1.3 chỉ ghi tác nhân Super Admin",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận phân quyền #3"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra không sửa được Email đăng nhập qua API",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Gửi request API cập nhật TK nv.hoatdong01 với Email = \"nv.doiemail@momora.vn\""
+   ],
+   "ket_qua": [
+    "Hệ thống từ chối hoặc bỏ qua thay đổi Email",
+    "Email đăng nhập vẫn là \"nv.hoatdong01@momora.vn\""
+   ],
+   "ghi_chu": "Cần tài liệu API để thực hiện",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS QLTK 1.3.4 #3"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra sửa trường Email bị disable bằng DevTools",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Dùng DevTools gỡ thuộc tính disabled của ô Email, sửa thành \"nv.devtools@momora.vn\"",
+    "Sửa Họ và tên để enable nút Lưu",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Email đăng nhập không bị thay đổi",
+    "Danh sách vẫn hiển thị \"nv.hoatdong01@momora.vn\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS QLTK 1.3.4 #3"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Người thực hiện: Super Admin (sa.test01@momora.vn) trạng thái Hoạt động. Tồn tại nv.hoatdong01@momora.vn (Họ tên \"Trần Thị Kiểm Thử\", Mã NV \"NV0101\", SĐT 0901234561, vai trò CSKH, Hoạt động)",
+   "mo_ta": "Kiểm tra nhập script (XSS) vào Họ và tên khi sửa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click menu Quản lý tài khoản > Tài khoản nhân viên trên Sidebar",
+    "Click icon Chỉnh sửa tại dòng TK nv.hoatdong01@momora.vn",
+    "Sửa Họ và tên = \"<img src=x onerror=alert(1)>\"",
+    "Click nút \"Lưu\""
+   ],
+   "ket_qua": [
+    "Không có hộp thoại alert bật lên",
+    "Nếu lưu được, Họ và tên hiển thị nguyên văn dạng văn bản ở danh sách và phụ đề drawer"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Hướng dẫn viết TC - Bước 5"
+  }
+ ]
+}

@@ -1,0 +1,2454 @@
+{
+ "file": "epic_2_trang_chu",
+ "ma": "EP2",
+ "module": "Epic 2 - Trang chủ",
+ "chuc_nang": "Epic 2: Trang chủ - cập nhật thời gian thực, trạng thái camera, card thống kê, bảng camera",
+ "nguon": [
+  "docs/testcases_from_ai_team/epic-2-test-cases.md",
+  "SRS Đăng nhập v1.2 mục 2 (Trang chủ)",
+  "Figma node 398:10672, 401:28970"
+ ],
+ "tom_tat": "Trang chủ Web quản trị Momora hiển thị 3 card thống kê (Tài khoản khách hàng, Camera hoạt động, Camera không hoạt động) và bảng Danh sách camera (Tên camera, Trạng thái) có sắp xếp, phân trang, tự cập nhật thời gian thực khi camera đổi trạng thái hoặc quyền thay đổi. Bộ test gồm nhóm K của Epic 2 đã chuẩn hóa sang ngôn ngữ người dùng, tách nhỏ, cộng các test case bổ sung từ bộ chức năng.",
+ "gia_dinh": [
+  "Epic 2 chỉ kiểm trên giao diện Web. Các thao tác không có màn ở giai đoạn này (làm camera mất kết nối / kết nối lại, chuyển chế độ Bảo trì, thêm/xóa camera, thêm TK khách hàng chính, gán/gỡ quyền, khóa tài khoản) do Dev hoặc tester giả lập; ghi chú trong từng TC.",
+  "Bộ dữ liệu chuẩn: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\", mã thiết bị stream-test-NN hiển thị ở dòng phụ; 18 Hoạt động, 4 Không hoạt động (02, 09, 17, 24), 3 Bảo trì (03, 04, 12). Camera Thử 03 và 12 trực tuyến, Camera Thử 04 ngoại tuyến (cùng chế độ Bảo trì).",
+  "Thứ tự bảng mong đợi ở 10 dòng/trang: Trang 1: 02, 09, 17, 24, 01, 03, 04, 05, 06, 07; Trang 2: 08, 10, 11, 12, 13, 14, 15, 16, 18, 19; Trang 3: 20, 21, 22, 23, 25 (đều là Camera Thử NN).",
+  "Bộ sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính (stream-sx-14, KHĐ), Đồi Thông (sx-13, KHĐ), an khang (sx-12), Ăng Ten (sx-11), Ấm Áp (sx-10), bình minh (sx-08), Bình Minh (sx-09), Cầu Thang (sx-16, Bảo trì), Dương Liễu (sx-07), Đông Hà (sx-06), Em Bé (sx-05), Êm Đềm (sx-04), Ốc Đảo (sx-03), yên bình (sx-02), ZEN (sx-01). Thứ tự mong đợi: đúng như liệt kê.",
+  "Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào.",
+  "TK khách hàng: Khách Thử 01, 02, 03 (TK chính Hoạt động), Khách Thử 04 (TK chính Đã khóa), Khách Thử 05, 06 (TK phụ liên kết Khách Thử 01). Card Tài khoản khách hàng mong đợi: 03.",
+  "Tài khoản nhân viên (domain @momora.vn theo bộ chức năng): sa.test01 (Super Admin), nv.cam (chỉ quyền Xem camera), nv.kh (chỉ quyền Xem TK khách hàng), nv.chuaquyen (chưa có vai trò), nv.tam (chỉ quyền Xem camera, dùng cho test khóa / gỡ quyền).",
+  "Trạng thái camera hiển thị theo hai trục (kết nối, chế độ vận hành): Bảo trì được ưu tiên hiển thị; camera Bảo trì không tính vào hai card camera (trả lời Q-26).",
+  "Kết quả mong muốn viết theo Epic; chỗ khác SRS/Figma ghi trong cột Ghi chú \"Chờ xác nhận M.. / Q-..\" (xem pdr/review_testcases_ai_team.md)."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-10",
+  "Q-11",
+  "Q-26",
+  "Q-27",
+  "Q-28",
+  "Q-32",
+  "Q-62",
+  "Q-63",
+  "Q-64",
+  "Q-65",
+  "Q-67"
+ ],
+ "bo_qua": [
+  "DB / migration / ràng buộc dữ liệu (nhóm X): TC-2.2-01, 02, 04",
+  "Đọc code / mã nguồn (nhóm X): TC-2.1-01; TC-2.2-06, 18; TC-2.3-05; TC-2.4-18, 27",
+  "CI / lint / nhánh thử của Dev (nhóm X): TC-2.2-07; TC-2.3-24",
+  "Cấu hình / dữ liệu seed (nhóm X): TC-2.1-23, 25; TC-2.3-25",
+  "Luồng sự kiện thời gian thực, kết nối lại, làm mới dự phòng (nhóm B): TC-2.1-02, 03, 04, 05, 06, 07, 08, 09, 10, 14, 15, 16, 17, 19, 20, 21, 22, 24",
+  "Webhook Ant Media, trạng thái camera, thứ tự sự kiện, phát sự kiện thêm/xóa camera (nhóm B): TC-2.2-03, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31",
+  "Kiểm số liệu và quyền ở mức dữ liệu trả về (nhóm B): TC-2.3-02, 04, 09; TC-2.4-03, 04 (phần giao diện của TC-2.3-02, 2.4-03, 2.4-04 đã được viết lại ở mức người dùng trong các TC bổ sung)"
+ ],
+ "testcases": [
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra dữ liệu Trang chủ tự cập nhật, không bị tải lại trang và giữ nguyên trang đang xem khi camera mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 10 dòng/trang, click nút > để sang trang 2 của bảng Danh sách camera",
+    "Cuộn trang xuống cuối rồi cuộn lên vị trí giữa trang",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Dữ liệu card và bảng tự cập nhật, không phải bấm F5",
+    "Trình duyệt không tải lại trang (không có hiện tượng trang nháy trắng)",
+    "Bảng vẫn ở trang 2 và vị trí cuộn trang được giữ nguyên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-11 (AC5); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ, thấy 3 card và bảng Danh sách camera. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera hoạt động và Camera không hoạt động tự đổi số khi camera mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát 2 card camera trên Trang chủ"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động tự đổi từ \"18\" thành \"17\"",
+    "Card Camera không hoạt động tự đổi từ \"04\" thành \"05\"",
+    "Không phải tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-11 (AC5); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge của Camera Thử 01 trong bảng tự đổi khi camera mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 50 dòng/trang ở ô số bản ghi/trang",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát dòng Camera Thử 01 trong bảng"
+   ],
+   "ket_qua": [
+    "Badge của Camera Thử 01 tự đổi từ \"Hoạt động\" thành \"Không hoạt động\"",
+    "Không phải tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-11 (AC5); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.chuaquyen@momora.vn đang ở Trang chủ ở trình duyệt A (chưa có vai trò: chỉ có lời chào và thông báo chưa phân quyền; Sidebar chỉ có logo, thông tin người dùng, Đăng xuất). Super Admin sa.test01@momora.vn sẵn sàng. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra thông báo chưa phân quyền tự biến mất khi tài khoản đang mở Trang chủ được cấp vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chưa có vai trò (nv.chuaquyen@momora.vn)",
+    "Nhờ Dev cấp vai trò Super Admin cho nv.chuaquyen@momora.vn (giai đoạn này chưa có màn gán vai trò)",
+    "Không thao tác ở trình duyệt A, quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Thông báo \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\" tự biến mất",
+    "Trang không bị tải lại"
+   ],
+   "ghi_chu": "Quyền mới có hiệu lực ngay (Epic); SRS Vai trò 4.1 ghi có hiệu lực khi tải lại trang hoặc chuyển màn kế tiếp.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-12 (AC5); SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.chuaquyen@momora.vn đang ở Trang chủ ở trình duyệt A (chưa có vai trò: chỉ có lời chào và thông báo chưa phân quyền; Sidebar chỉ có logo, thông tin người dùng, Đăng xuất). Super Admin sa.test01@momora.vn sẵn sàng. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra Sidebar tự hiện menu khi tài khoản đang mở Trang chủ được cấp vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chưa có vai trò (nv.chuaquyen@momora.vn)",
+    "Nhờ Dev cấp vai trò Super Admin cho nv.chuaquyen@momora.vn (giai đoạn này chưa có màn gán vai trò)",
+    "Không thao tác ở trình duyệt A, quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar tự hiện thêm menu \"Quản lý tài khoản\", \"Quản lý vai trò\", \"Quản lý camera\"",
+    "Trang không bị tải lại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-12 (AC5)"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.chuaquyen@momora.vn đang ở Trang chủ ở trình duyệt A (chưa có vai trò: chỉ có lời chào và thông báo chưa phân quyền; Sidebar chỉ có logo, thông tin người dùng, Đăng xuất). Super Admin sa.test01@momora.vn sẵn sàng. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra Trang chủ tự hiện 3 card và khu Danh sách camera khi tài khoản đang mở Trang chủ được cấp vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chưa có vai trò (nv.chuaquyen@momora.vn)",
+    "Nhờ Dev cấp vai trò Super Admin cho nv.chuaquyen@momora.vn (giai đoạn này chưa có màn gán vai trò)",
+    "Không thao tác ở trình duyệt A, quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ tự hiện 3 card Tài khoản khách hàng, Camera hoạt động, Camera không hoạt động",
+    "Trang chủ tự hiện khu Danh sách camera",
+    "Trang không bị tải lại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-12 (AC5)"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.tam@momora.vn (chỉ có quyền Xem danh sách và chi tiết camera) đang mở Trang chủ ở 2 tab cùng trình duyệt. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra cả 2 tab tự chuyển về màn Đăng nhập khi tài khoản đang đăng nhập bị khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản nv.tam@momora.vn, mở Trang chủ ở 2 tab",
+    "Nhờ Dev khóa tài khoản nv.tam@momora.vn (giai đoạn này chưa có màn khóa tài khoản nhân viên)",
+    "Không thao tác, quan sát cả 2 tab"
+   ],
+   "ket_qua": [
+    "Cả 2 tab tự chuyển về màn Đăng nhập",
+    "Không hiện dữ liệu Trang chủ sau khi chuyển"
+   ],
+   "ghi_chu": "Chờ xác nhận M8: SRS Quản lý TK ghi phiên bị hủy ở lần thao tác kế tiếp; Epic 2 chuyển về Đăng nhập ngay.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-13 (AC5); SRS QLTK 1.4.2"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.tam@momora.vn (chỉ có quyền Xem danh sách và chi tiết camera) đang mở Trang chủ ở 2 tab cùng trình duyệt. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra mở lại Trang chủ sau khi tài khoản bị khóa thì về màn Đăng nhập",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản nv.tam@momora.vn, mở Trang chủ ở 2 tab",
+    "Nhờ Dev khóa tài khoản nv.tam@momora.vn (giai đoạn này chưa có màn khóa tài khoản nhân viên)",
+    "Ở một tab, mở lại đường dẫn Trang chủ của Web quản trị"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển về màn Đăng nhập",
+    "Không hiện dữ liệu Trang chủ dù thoáng qua"
+   ],
+   "ghi_chu": "Chờ xác nhận M8: SRS Quản lý TK ghi phiên bị hủy ở lần thao tác kế tiếp; Epic 2 chuyển về Đăng nhập ngay.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-13 (AC5); SRS QLTK 1.4.2"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.tam@momora.vn (chỉ có quyền Xem danh sách và chi tiết camera) đang mở Trang chủ ở 2 tab cùng trình duyệt. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra thông báo khi tài khoản bị khóa đăng nhập lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản nv.tam@momora.vn, mở Trang chủ",
+    "Nhờ Dev khóa tài khoản nv.tam@momora.vn (giai đoạn này chưa có màn khóa tài khoản nhân viên)",
+    "Click nút \"Đăng nhập với Google\", chọn tài khoản nv.tam@momora.vn"
+   ],
+   "ket_qua": [
+    "Ở lại màn Đăng nhập",
+    "Hiển thị thông báo inline dưới nút: \"Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "Chờ xác nhận M8: SRS Quản lý TK ghi phiên bị hủy ở lần thao tác kế tiếp; Epic 2 chuyển về Đăng nhập ngay.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.1-13 (AC5); SRS ĐN 1.1.4"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card và badge tự cập nhật khi camera mất kết nối rồi kết nối lại trên Mozilla Firefox (bản 105 trở lên)",
+   "buoc": [
+    "Mở Web quản trị Momora trên Mozilla Firefox (bản 105 trở lên), đăng nhập bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Quan sát card và badge Camera Thử 01",
+    "Kết nối lại Camera Thử 01 (bật lại camera hoặc nhờ Dev giả lập camera kết nối lại)",
+    "Quan sát card và badge Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Sau khi mất kết nối: badge Camera Thử 01 là \"Không hoạt động\", card Camera hoạt động là \"17\", card Camera không hoạt động là \"05\"",
+    "Sau khi kết nối lại: badge Camera Thử 01 là \"Hoạt động\", card trở về \"18\" và \"04\"",
+    "Cả hai lần đổi không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.1-18 (AC5)"
+  },
+  {
+   "nhom": "Story 2.1 - Cập nhật thời gian thực",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card và badge tự cập nhật khi camera mất kết nối rồi kết nối lại trên Safari (bản 15 trở lên)",
+   "buoc": [
+    "Mở Web quản trị Momora trên Safari (bản 15 trở lên), đăng nhập bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Quan sát card và badge Camera Thử 01",
+    "Kết nối lại Camera Thử 01 (bật lại camera hoặc nhờ Dev giả lập camera kết nối lại)",
+    "Quan sát card và badge Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Sau khi mất kết nối: badge Camera Thử 01 là \"Không hoạt động\", card Camera hoạt động là \"17\", card Camera không hoạt động là \"05\"",
+    "Sau khi kết nối lại: badge Camera Thử 01 là \"Hoạt động\", card trở về \"18\" và \"04\"",
+    "Cả hai lần đổi không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.1-18 (AC5)"
+  },
+  {
+   "nhom": "Story 2.2 - Trạng thái camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge của Camera Thử 01 (camera trực tuyến, chế độ bình thường) hiển thị \"Hoạt động\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 50 dòng/trang ở ô số bản ghi/trang",
+    "Quan sát badge trạng thái của dòng Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Badge trạng thái của Camera Thử 01 hiển thị \"Hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.2-05 (AC2); SRS ĐN 2.4 (Trạng thái)"
+  },
+  {
+   "nhom": "Story 2.2 - Trạng thái camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge của Camera Thử 02 (camera ngoại tuyến, chế độ bình thường) hiển thị \"Không hoạt động\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 50 dòng/trang ở ô số bản ghi/trang",
+    "Quan sát badge trạng thái của dòng Camera Thử 02"
+   ],
+   "ket_qua": [
+    "Badge trạng thái của Camera Thử 02 hiển thị \"Không hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.2-05 (AC2); SRS ĐN 2.4 (Trạng thái)"
+  },
+  {
+   "nhom": "Story 2.2 - Trạng thái camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge của Camera Thử 03 (camera trực tuyến, chế độ Bảo trì) hiển thị \"Bảo trì\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 50 dòng/trang ở ô số bản ghi/trang",
+    "Quan sát badge trạng thái của dòng Camera Thử 03"
+   ],
+   "ket_qua": [
+    "Badge trạng thái của Camera Thử 03 hiển thị \"Bảo trì\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.2-05 (AC2); SRS ĐN 2.4 (Trạng thái)"
+  },
+  {
+   "nhom": "Story 2.2 - Trạng thái camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge của Camera Thử 04 (camera ngoại tuyến, chế độ Bảo trì) hiển thị \"Bảo trì\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 50 dòng/trang ở ô số bản ghi/trang",
+    "Quan sát badge trạng thái của dòng Camera Thử 04"
+   ],
+   "ket_qua": [
+    "Badge trạng thái của Camera Thử 04 hiển thị \"Bảo trì\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.2-05 (AC2); SRS ĐN 2.4 (Trạng thái)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra số liệu card Tài khoản khách hàng bằng số TK chính Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng hiển thị \"03\" (Khách Thử 01, 02, 03)"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-11: Figma đặt tên card đầu là \"Tài khoản mẹ\", SRS và Epic là \"Tài khoản khách hàng\".",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-01 (AC1); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra số liệu card Camera hoạt động bằng số camera Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động hiển thị \"18\"",
+    "3 camera Bảo trì không nằm trong số này"
+   ],
+   "ghi_chu": "Trả lời Q-26: camera Bảo trì không tính vào 2 card camera.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-01 (AC1); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra số liệu card Camera không hoạt động bằng số camera Không hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động hiển thị \"04\"",
+    "3 camera Bảo trì không nằm trong số này"
+   ],
+   "ghi_chu": "Trả lời Q-26.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-01 (AC1); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera hoạt động không tính camera vừa chuyển sang Bảo trì",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chuyển Camera Thử 01 và Camera Thử 02 sang chế độ Bảo trì (nhờ Dev thực hiện khi chưa có màn chỉnh sửa camera)",
+    "Tải lại Trang chủ",
+    "Quan sát card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động hiển thị \"17\""
+   ],
+   "ghi_chu": "Chuyển chế độ Bảo trì tạm nhờ Dev thực hiện vì chưa có màn chỉnh sửa camera (Q-65).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.3-03 (AC1)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera không hoạt động không tính camera vừa chuyển sang Bảo trì",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chuyển Camera Thử 01 và Camera Thử 02 sang chế độ Bảo trì (nhờ Dev thực hiện khi chưa có màn chỉnh sửa camera)",
+    "Tải lại Trang chủ",
+    "Quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động hiển thị \"03\"",
+    "Tổng hai card camera là 20, ít hơn 25 camera đúng bằng 5 camera Bảo trì"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.3-03 (AC1)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.cam@momora.vn chỉ có quyền Xem danh sách và chi tiết camera. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền Xem camera thấy hai card camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chỉ có quyền Xem danh sách và chi tiết camera (nv.cam@momora.vn)",
+    "Quan sát hàng card trên Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ hiển thị card Camera hoạt động và card Camera không hoạt động"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-06 (AC2); Ma trận #16"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.cam@momora.vn chỉ có quyền Xem danh sách và chi tiết camera. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền Xem camera không thấy card Tài khoản khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chỉ có quyền Xem danh sách và chi tiết camera (nv.cam@momora.vn)",
+    "Quan sát hàng card trên Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ không hiển thị card Tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-06 (AC2); Ma trận #6"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.kh@momora.vn chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền Xem tài khoản khách hàng thấy card Tài khoản khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng (nv.kh@momora.vn)",
+    "Quan sát hàng card trên Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ hiển thị card Tài khoản khách hàng với số \"03\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-07 (AC2); Ma trận #6"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.kh@momora.vn chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền Xem tài khoản khách hàng không thấy hai card camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng (nv.kh@momora.vn)",
+    "Quan sát hàng card trên Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ không hiển thị card Camera hoạt động và card Camera không hoạt động"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-07 (AC2); Ma trận #16"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.chuaquyen@momora.vn chưa có vai trò. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra thông báo chưa phân quyền trên Trang chủ của tài khoản chưa có vai trò",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chưa có vai trò (nv.chuaquyen@momora.vn)",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ hiển thị lời chào và thông báo \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-08 (AC2); SRS ĐN 1.1.2"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.chuaquyen@momora.vn chưa có vai trò. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra Trang chủ của tài khoản chưa có vai trò không hiển thị card nào",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chưa có vai trò (nv.chuaquyen@momora.vn)",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Trang chủ không hiển thị card Tài khoản khách hàng, Camera hoạt động, Camera không hoạt động"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-08 (AC2)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.tam@momora.vn chỉ có quyền Xem danh sách và chi tiết camera, đang mở Trang chủ và thấy hai card camera. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra hai card camera biến mất sau khi tài khoản bị gỡ quyền Xem camera và tải lại trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản nv.tam@momora.vn, quan sát Trang chủ",
+    "Nhờ Dev gỡ quyền Xem danh sách và chi tiết camera khỏi vai trò của nv.tam@momora.vn",
+    "Tải lại trang (F5)"
+   ],
+   "ket_qua": [
+    "Trang chủ không còn hai card Camera hoạt động và Camera không hoạt động"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-10 (AC2)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra ba card nằm trên một hàng ở cửa sổ 1440px",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Đặt cửa sổ trình duyệt rộng 1440px",
+    "Quan sát hàng card trên Trang chủ"
+   ],
+   "ket_qua": [
+    "Ba card Tài khoản khách hàng, Camera hoạt động, Camera không hoạt động nằm trên cùng một hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-11 (AC3); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra ba card có độ rộng bằng nhau",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Đặt cửa sổ trình duyệt rộng 1440px",
+    "Quan sát độ rộng ba card"
+   ],
+   "ket_qua": [
+    "Ba card có độ rộng bằng nhau"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-11 (AC3); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng có tiêu đề, số lớn và hình minh họa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng hiển thị tiêu đề",
+    "Card hiển thị số lớn",
+    "Card hiển thị hình minh họa"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-11: Figma đặt tên card đầu là \"Tài khoản mẹ\".",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-11 (AC3); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera hoạt động có tiêu đề, số lớn và hình minh họa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động hiển thị tiêu đề",
+    "Card hiển thị số lớn",
+    "Card hiển thị hình minh họa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-11 (AC3); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera không hoạt động có tiêu đề, số lớn và hình minh họa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động hiển thị tiêu đề",
+    "Card hiển thị số lớn",
+    "Card hiển thị hình minh họa"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-11 (AC3); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra số 3 trên card Tài khoản khách hàng hiển thị \"03\" có số 0 đứng đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát số trên card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card hiển thị \"03\""
+   ],
+   "ghi_chu": "Trả lời Q-27: số luôn hiển thị 2 chữ số (Figma \"02\", \"10\").",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-12 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra số 4 trên card Camera không hoạt động hiển thị \"04\" có số 0 đứng đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát số trên card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card hiển thị \"04\""
+   ],
+   "ghi_chu": "Trả lời Q-27.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-12 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra số 18 trên card Camera hoạt động hiển thị \"18\" không thêm số 0",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát số trên card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card hiển thị \"18\" (không thêm số 0 đứng đầu)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-12 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera không hoạt động hiển thị \"05\" khi có 5 camera Không hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 05 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động hiển thị \"05\"",
+    "Số hiển thị đúng 2 chữ số, tự cập nhật không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-13 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera không hoạt động hiển thị \"09\" khi có 9 camera Không hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 05, 06, 07, 08, 10 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động hiển thị \"09\"",
+    "Số hiển thị đúng 2 chữ số, tự cập nhật không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-13 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera không hoạt động hiển thị \"10\" khi có 10 camera Không hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 05, 06, 07, 08, 10, 11 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động hiển thị \"10\"",
+    "Số hiển thị đúng 2 chữ số, tự cập nhật không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-13 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng hiển thị \"00\" khi không có dữ liệu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng hiển thị \"00\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.3-14 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào",
+   "mo_ta": "Kiểm tra card Camera hoạt động hiển thị \"00\" khi không có dữ liệu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động hiển thị \"00\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.3-14 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào",
+   "mo_ta": "Kiểm tra card Camera không hoạt động hiển thị \"00\" khi không có dữ liệu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động hiển thị \"00\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.3-14 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra nền card Camera không hoạt động nổi bật hơn hai card còn lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "So màu nền card Camera không hoạt động với hai card còn lại trên Trang chủ"
+   ],
+   "ket_qua": [
+    "Nền card Camera không hoạt động đậm hơn, nổi bật hơn nền hai card Tài khoản khách hàng và Camera hoạt động"
+   ],
+   "ghi_chu": "Chờ xác nhận M10 / Q-63: SRS ghi màu đỏ để cảnh báo, Figma 398:10672 là màu da cam/đào.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-15 (AC3); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra nền hai card Tài khoản khách hàng và Camera hoạt động đúng màu theo thiết kế Figma",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Mở Figma node 398:10672 và Trang chủ cạnh nhau",
+    "So màu nền card Tài khoản khách hàng và card Camera hoạt động với thiết kế"
+   ],
+   "ket_qua": [
+    "Nền hai card trùng màu kem trong thiết kế Figma"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-15 (AC3); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra màu nền card Camera không hoạt động đúng thiết kế (da cam/đào, không phải đỏ)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Mở Figma node 398:10672 và Trang chủ cạnh nhau",
+    "So màu nền card Camera không hoạt động với thiết kế"
+   ],
+   "ket_qua": [
+    "Nền card Camera không hoạt động trùng màu da cam/đào nhấn mạnh trong thiết kế Figma, không phải màu đỏ"
+   ],
+   "ghi_chu": "Chờ xác nhận M10 / Q-63: SRS ghi \"màu đỏ để cảnh báo\".",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - Figma 398:10672; bộ chức năng TC_TCHU_016"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tooltip icon (i) hiện khi rê chuột lên card Tài khoản khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Rê chuột lên icon (i) cạnh tên card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Hiển thị tooltip \"Tài khoản đang hoạt động\""
+   ],
+   "ghi_chu": "Tooltip có trên Figma, SRS chưa mô tả (Q-32).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-16 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tooltip icon (i) hiện khi dùng phím Tab đưa focus tới icon",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Rê chuột ra khỏi icon (i), dùng phím Tab đưa focus tới icon (i) của card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Hiển thị tooltip \"Tài khoản đang hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-16 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tooltip icon (i) đóng khi nhấn Esc",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Dùng phím Tab đưa focus tới icon (i) khi tooltip đang hiển thị",
+    "Nhấn phím Esc"
+   ],
+   "ket_qua": [
+    "Tooltip đóng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-16 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tooltip \"Xem tất cả\" khi rê chuột lên mũi tên của card Tài khoản khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Rê chuột lên mũi tên của card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Hiển thị tooltip \"Xem tất cả\""
+   ],
+   "ghi_chu": "Tooltip có trên Figma, SRS chưa mô tả (Q-32).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-17 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bấm mũi tên của card Tài khoản khách hàng mở trang \"Chức năng đang phát triển\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click mũi tên của card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Hệ thống mở trang \"Chức năng đang phát triển\""
+   ],
+   "ghi_chu": "Tạm thời, bỏ khi có màn thật (M6): sau này mũi tên mở màn Danh sách khách hàng.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-17 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra dùng phím Tab và Enter trên mũi tên của card Tài khoản khách hàng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Dùng phím Tab đưa focus tới mũi tên của card Tài khoản khách hàng",
+    "Nhấn phím Enter"
+   ],
+   "ket_qua": [
+    "Hệ thống mở trang \"Chức năng đang phát triển\""
+   ],
+   "ghi_chu": "Tạm thời, bỏ khi có màn thật (M6).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-17 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra hai card camera không có mũi tên",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Camera hoạt động và card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Hai card camera không có mũi tên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-17 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra hai card camera không bấm được",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click vào card Camera hoạt động",
+    "Click vào card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Không chuyển trang, không có phản hồi khi click"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-17 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra ba card hiện skeleton khi mạng chậm",
+   "buoc": [
+    "Giả lập mạng chậm bằng công cụ của trình duyệt",
+    "Đăng nhập bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Tải lại Trang chủ, quan sát 3 card trước khi có số liệu"
+   ],
+   "ket_qua": [
+    "Ba card hiện skeleton (khung chờ tải)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-18 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card không hiện số tạm \"00\" trước khi có dữ liệu khi mạng chậm",
+   "buoc": [
+    "Giả lập mạng chậm bằng công cụ của trình duyệt",
+    "Đăng nhập bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Tải lại Trang chủ, quan sát 3 card trước khi có số liệu"
+   ],
+   "ket_qua": [
+    "Không card nào hiện số tạm \"00\" khi chưa có dữ liệu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.3-18 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera hoạt động giảm khi camera Hoạt động mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động tự đổi từ \"18\" thành \"17\" mà không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-19 (AC4)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera không hoạt động tăng khi camera Hoạt động mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động tự đổi từ \"04\" thành \"05\" mà không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-19 (AC4)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera hoạt động tăng khi camera Không hoạt động kết nối lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Kết nối lại Camera Thử 02 (bật lại camera hoặc nhờ Dev giả lập camera kết nối lại)",
+    "Không thao tác, quan sát card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động tự đổi từ \"18\" thành \"19\" mà không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-20 (AC4)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera không hoạt động giảm khi camera Không hoạt động kết nối lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Kết nối lại Camera Thử 02 (bật lại camera hoặc nhờ Dev giả lập camera kết nối lại)",
+    "Không thao tác, quan sát card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera không hoạt động tự đổi từ \"04\" thành \"03\" mà không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-20 (AC4)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra hai card camera không đổi khi camera Bảo trì mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 03 (đang ở chế độ Bảo trì) mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát hai card camera"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động giữ \"18\"",
+    "Card Camera không hoạt động giữ \"04\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.3-21 (AC4, AC1)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng tự tăng khi có thêm TK chính Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev thêm TK khách hàng chính Hoạt động \"Khách Thử 08\" (giai đoạn này chưa có màn thêm TK chính)",
+    "Không thao tác, quan sát card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng tự đổi từ \"03\" thành \"04\" mà không cần tải lại trang"
+   ],
+   "ghi_chu": "TK chính đồng bộ từ MySpa, không tạo được trên Web (SRS QLTK).",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.3-22 (AC4)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.kh@momora.vn chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng, đang mở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền Xem khách hàng không bị ảnh hưởng khi camera mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng (nv.kh@momora.vn)",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng giữ \"03\"",
+    "Hai card camera không xuất hiện"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.3-23 (AC4, AC2)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng không tính TK chính Đã khóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát card Tài khoản khách hàng",
+    "Đối chiếu với danh sách: Khách Thử 04 là TK chính Đã khóa"
+   ],
+   "ket_qua": [
+    "Card hiển thị \"03\", không tính Khách Thử 04 (TK chính Đã khóa)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_047; SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng không tính TK chính đã xóa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev xóa TK chính \"Khách Thử 03\" (Khách Thử 03 phải ở trạng thái Đã khóa trước khi xóa)",
+    "Tải lại Trang chủ",
+    "Quan sát card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card hiển thị \"02\" (không tính TK chính đã xóa)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_049; SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng không tính TK phụ (người thân)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev thêm TK phụ Hoạt động \"Khách Thử 07\" liên kết Khách Thử 02",
+    "Tải lại Trang chủ",
+    "Quan sát card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card vẫn hiển thị \"03\" (TK phụ Khách Thử 05, 06, 07 không được tính)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_048; Epic 2 TC-2.3-02 (AC1)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng tự giảm khi khóa 1 TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev khóa TK chính Hoạt động \"Khách Thử 02\" (hoặc khóa trên màn Danh sách khách hàng nếu đã có)",
+    "Không thao tác, quan sát card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng tự đổi từ \"03\" thành \"02\" mà không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_066; SRS QLTK 2.5"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng tự tăng khi mở khóa 1 TK chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev mở khóa TK chính \"Khách Thử 04\" (hoặc mở khóa trên màn Danh sách khách hàng nếu đã có)",
+    "Không thao tác, quan sát card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng tự đổi từ \"03\" thành \"04\" mà không cần tải lại trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_067; SRS QLTK 2.6"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card Camera hoạt động hiển thị \"100\" khi có 100 camera Hoạt động",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev chuẩn bị 100 camera Hoạt động (bộ dữ liệu lớn)",
+    "Tải lại Trang chủ",
+    "Quan sát card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động hiển thị \"100\", không bị cắt hay xuống dòng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - G7; Epic 2 TC-2.3-12 (AC3)"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra thông báo lỗi khi mất kết nối mạng lúc tải Trang chủ",
+   "buoc": [
+    "Ngắt kết nối mạng của máy kiểm thử",
+    "Mở Trang chủ (đăng nhập sẵn trước khi ngắt mạng rồi tải lại trang)",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\" ở góc trên bên phải, tự đóng sau 3 giây",
+    "Không hiện số liệu sai"
+   ],
+   "ghi_chu": "Chờ xác nhận: SRS chưa mô tả hiển thị của card và bảng khi lỗi tải (Epic chỉ có skeleton và trạng thái rỗng).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_070; SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Story 2.3 - Ba card thống kê",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra card khi máy chủ lỗi lúc tải số liệu thống kê",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev giả lập máy chủ lỗi khi tải số liệu thống kê",
+    "Tải lại Trang chủ",
+    "Quan sát 3 card"
+   ],
+   "ket_qua": [
+    "Hiển thị toast \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Card không hiển thị số liệu sai"
+   ],
+   "ghi_chu": "Chờ xác nhận: trạng thái của card khi lỗi tải chưa có trong SRS và Figma.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_071; SRS chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra khu Danh sách camera nằm dưới hàng card",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát vị trí khu Danh sách camera so với hàng card"
+   ],
+   "ket_qua": [
+    "Khu Danh sách camera nằm bên dưới hàng ba card"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-01 (AC1); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tiêu đề khu Danh sách camera nằm bên trái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát tiêu đề khu Danh sách camera"
+   ],
+   "ket_qua": [
+    "Tiêu đề \"Danh sách camera\" hiển thị ở bên trái"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-01 (AC1); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra liên kết \"Xem tất cả\" nằm bên phải khu Danh sách camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát liên kết \"Xem tất cả\" ở khu Danh sách camera"
+   ],
+   "ket_qua": [
+    "Liên kết \"Xem tất cả\" hiển thị ở bên phải"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-01 (AC1); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra liên kết \"Xem tất cả\" có màu thương hiệu và gạch chân",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát màu và kiểu chữ của liên kết \"Xem tất cả\""
+   ],
+   "ket_qua": [
+    "Liên kết \"Xem tất cả\" có màu thương hiệu và có gạch chân"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-01 (AC1); Figma 398:10672"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.cam@momora.vn chỉ có quyền Xem danh sách và chi tiết camera. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tài khoản chỉ có quyền Xem camera thấy khu Danh sách camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chỉ có quyền Xem danh sách và chi tiết camera (nv.cam@momora.vn)",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Khu Danh sách camera hiển thị bên dưới hàng card",
+    "Có liên kết \"Xem tất cả\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.4-01 (AC1); Ma trận #16"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bấm \"Xem tất cả\" chuyển tới màn Danh sách camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click liên kết \"Xem tất cả\" ở khu Danh sách camera"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển tới màn Danh sách camera"
+   ],
+   "ghi_chu": "Màn Danh sách camera chưa có SRS (Q-65).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-02 (AC1); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra dùng phím Tab và Enter trên liên kết \"Xem tất cả\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Dùng phím Tab đưa focus tới liên kết \"Xem tất cả\"",
+    "Nhấn phím Enter"
+   ],
+   "ket_qua": [
+    "Hệ thống chuyển tới màn Danh sách camera"
+   ],
+   "ghi_chu": "Màn Danh sách camera chưa có SRS (Q-65).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-02 (AC1); SRS ĐN 2.2"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.kh@momora.vn chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tài khoản không có quyền Xem camera không thấy khu Danh sách camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chỉ có quyền Xem danh sách và chi tiết tài khoản khách hàng (nv.kh@momora.vn)",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Không hiển thị khu Danh sách camera",
+    "Không hiển thị liên kết \"Xem tất cả\""
+   ],
+   "ghi_chu": "Trả lời Q-28: không có quyền xem camera thì ẩn cả khu Danh sách camera.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_087; Epic 2 TC-2.4-03 (AC2)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Tài khoản nhân viên nv.chuaquyen@momora.vn chưa có vai trò. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tài khoản chưa có vai trò không thấy khu Danh sách camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của tài khoản nhân viên chưa có vai trò (nv.chuaquyen@momora.vn)",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Không hiển thị khu Danh sách camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_088; Epic 2 TC-2.4-04 (AC2)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bảng Danh sách camera chỉ có hai cột Tên camera và Trạng thái",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát tiêu đề các cột của bảng"
+   ],
+   "ket_qua": [
+    "Bảng chỉ có hai cột: \"Tên camera\", \"Trạng thái\""
+   ],
+   "ghi_chu": "Giai đoạn đầu (M11): bảng Trang chủ chỉ có 2 cột (Tên camera, Trạng thái); SRS và Figma có 8 cột.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-05 (AC3); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra ô Tên camera hiển thị tên camera ở dòng chính",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát ô Tên camera của dòng Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Dòng chính của ô hiển thị \"Camera Thử 01\""
+   ],
+   "ghi_chu": "Giai đoạn đầu (M11): bảng Trang chủ chỉ có 2 cột (Tên camera, Trạng thái); SRS và Figma có 8 cột.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-05 (AC3); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra ô Tên camera hiển thị mã thiết bị ở dòng phụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát ô Tên camera của dòng Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Dòng phụ của ô hiển thị mã thiết bị \"stream-test-01\""
+   ],
+   "ghi_chu": "Giai đoạn đầu (M11): bảng Trang chủ chỉ có 2 cột (Tên camera, Trạng thái); SRS và Figma có 8 cột.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-05 (AC3); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra Tên camera là chữ thường: không gạch chân, con trỏ không đổi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Rê chuột lên Tên camera của dòng Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Tên camera không có gạch chân",
+    "Con trỏ chuột không đổi thành hình bàn tay"
+   ],
+   "ghi_chu": "Giai đoạn đầu (M11): SRS ghi Tên camera là hyperlink, Epic để chữ thường vì chưa có màn chi tiết camera.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-06 (AC3); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bấm vào Tên camera không chuyển trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click vào Tên camera của dòng Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Không chuyển trang, vẫn ở Trang chủ"
+   ],
+   "ghi_chu": "Giai đoạn đầu (M11).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-06 (AC3)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra phím Tab không dừng ở Tên camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Dùng phím Tab đi qua các phần tử của bảng"
+   ],
+   "ket_qua": [
+    "Focus không dừng ở Tên camera"
+   ],
+   "ghi_chu": "Giai đoạn đầu (M11).",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-06 (AC3)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bảng không có các cột Nôi - Phòng, Thông tin mẹ, Bé được gán, Tài khoản người thân, Tác vụ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát tiêu đề cột của bảng, cuộn ngang bảng nếu có thanh cuộn"
+   ],
+   "ket_qua": [
+    "Bảng không có cột Nôi - Phòng",
+    "Bảng không có cột Thông tin mẹ",
+    "Bảng không có cột Bé được gán",
+    "Bảng không có cột Tài khoản người thân",
+    "Bảng không có cột Tác vụ"
+   ],
+   "ghi_chu": "Giai đoạn đầu (M11): bảng Trang chủ chỉ có 2 cột (Tên camera, Trạng thái); SRS và Figma có 8 cột.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-07 (AC3)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bảng không có cột trống thay thế cho các cột đã tách",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát toàn bộ bề ngang bảng"
+   ],
+   "ket_qua": [
+    "Bảng không có cột trống nào"
+   ],
+   "ghi_chu": "Giai đoạn đầu (M11): bảng Trang chủ chỉ có 2 cột (Tên camera, Trạng thái); SRS và Figma có 8 cột.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-07 (AC3)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge \"Hoạt động\" của Camera Thử 01 có màu xanh lá",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 50 dòng/trang",
+    "Quan sát badge trạng thái của dòng Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Badge hiển thị nhãn chữ \"Hoạt động\"",
+    "Badge có màu xanh lá"
+   ],
+   "ghi_chu": "Màu theo SRS (Hoạt động xanh lá, Không hoạt động đỏ, Bảo trì cam).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-08 (AC3); SRS ĐN 2.4 (Trạng thái)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge \"Không hoạt động\" của Camera Thử 02 có màu đỏ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 50 dòng/trang",
+    "Quan sát badge trạng thái của dòng Camera Thử 02"
+   ],
+   "ket_qua": [
+    "Badge hiển thị nhãn chữ \"Không hoạt động\"",
+    "Badge có màu đỏ"
+   ],
+   "ghi_chu": "Màu theo SRS (Hoạt động xanh lá, Không hoạt động đỏ, Bảo trì cam).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-08 (AC3); SRS ĐN 2.4 (Trạng thái)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge \"Bảo trì\" của Camera Thử 03 có màu cam",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 50 dòng/trang",
+    "Quan sát badge trạng thái của dòng Camera Thử 03"
+   ],
+   "ket_qua": [
+    "Badge hiển thị nhãn chữ \"Bảo trì\"",
+    "Badge có màu cam"
+   ],
+   "ghi_chu": "Màu theo SRS (Hoạt động xanh lá, Không hoạt động đỏ, Bảo trì cam).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-08 (AC3); SRS ĐN 2.4 (Trạng thái)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra thứ tự camera ở trang 1 (Không hoạt động trước, rồi tên A→Z)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Đọc thứ tự 10 camera ở trang 1 của bảng"
+   ],
+   "ket_qua": [
+    "Thứ tự: Camera Thử 02, 09, 17, 24, 01, 03, 04, 05, 06, 07"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.4-09 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra thứ tự camera ở trang 2",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > để sang trang 2",
+    "Đọc thứ tự camera ở trang 2"
+   ],
+   "ket_qua": [
+    "Thứ tự: Camera Thử 08, 10, 11, 12, 13, 14, 15, 16, 18, 19"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-10 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra thứ tự camera ở trang 3",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > hai lần để sang trang 3",
+    "Đọc thứ tự camera ở trang 3"
+   ],
+   "ket_qua": [
+    "Thứ tự: Camera Thử 20, 21, 22, 23, 25"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-10 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra camera vừa mất kết nối chuyển lên nhóm Không hoạt động ở trang 1",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 05 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát trang 1 của bảng"
+   ],
+   "ket_qua": [
+    "Không tải lại trang",
+    "Trang 1 thành: Camera Thử 02, 05, 09, 17, 24, 01, 03, 04, 06, 07"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.4-11 (AC4, AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra thứ tự 15 camera của bộ sắp xếp khi chọn 20 dòng/trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang ở ô số bản ghi/trang",
+    "Đọc thứ tự 15 camera"
+   ],
+   "ket_qua": [
+    "Thứ tự: Cổng Chính, Đồi Thông, an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Cầu Thang, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.4-12 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra chữ thường không bị xếp sau chữ hoa: an khang đứng trước Ăng Ten",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "So vị trí \"an khang\" và \"Ăng Ten\""
+   ],
+   "ket_qua": [
+    "\"an khang\" đứng đầu nhóm Hoạt động, trước \"Ăng Ten\""
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-13 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra chữ thường không bị xếp sau chữ hoa: yên bình đứng trước ZEN",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "So vị trí \"yên bình\" và \"ZEN\""
+   ],
+   "ket_qua": [
+    "\"yên bình\" đứng trước \"ZEN\""
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-13 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra thứ tự chữ có dấu: Ă trước Â (Ăng Ten và Ấm Áp)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "So vị trí \"Ăng Ten\" và \"Ấm Áp\""
+   ],
+   "ket_qua": [
+    "\"Ăng Ten\" đứng trước \"Ấm Áp\"",
+    "Không camera có tên có dấu nào bị dồn xuống cuối bảng sau \"ZEN\""
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-14 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra thứ tự chữ có dấu: D trước Đ (Dương Liễu và Đông Hà)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "So vị trí \"Dương Liễu\" và \"Đông Hà\""
+   ],
+   "ket_qua": [
+    "\"Dương Liễu\" đứng trước \"Đông Hà\"",
+    "Không camera có tên có dấu nào bị dồn xuống cuối bảng sau \"ZEN\""
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-14 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra thứ tự chữ có dấu: E trước Ê (Em Bé và Êm Đềm)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "So vị trí \"Em Bé\" và \"Êm Đềm\""
+   ],
+   "ket_qua": [
+    "\"Em Bé\" đứng trước \"Êm Đềm\"",
+    "Không camera có tên có dấu nào bị dồn xuống cuối bảng sau \"ZEN\""
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-14 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra thứ tự chữ có dấu: Ô sau Ê và trước Y, Z (Ốc Đảo và ZEN)",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "So vị trí \"Ốc Đảo\" và \"ZEN\""
+   ],
+   "ket_qua": [
+    "\"Ốc Đảo\" đứng sau \"Êm Đềm\" và trước \"ZEN\"",
+    "Không camera có tên có dấu nào bị dồn xuống cuối bảng sau \"ZEN\""
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-14 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra tên trùng khi không phân biệt hoa thường thì xếp theo mã thiết bị",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "Xem hai dòng \"bình minh\" (stream-sx-08) và \"Bình Minh\" (stream-sx-09)"
+   ],
+   "ket_qua": [
+    "\"bình minh\" (stream-sx-08) đứng trước \"Bình Minh\" (stream-sx-09)"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-15 (AC4)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra nhóm Không hoạt động khi camera Ấm Áp mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "Làm camera \"Ấm Áp\" (stream-sx-10) mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Quan sát nhóm Không hoạt động ở đầu bảng"
+   ],
+   "ket_qua": [
+    "Nhóm Không hoạt động thành: Ấm Áp, Cổng Chính, Đồi Thông"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-16 (AC4, AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra nhóm Không hoạt động khi hai camera Ấm Áp và Bình Minh mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "Làm camera \"Ấm Áp\" (stream-sx-10) mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Làm camera \"Bình Minh\" (stream-sx-09) mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Quan sát nhóm Không hoạt động ở đầu bảng và dòng \"bình minh\""
+   ],
+   "ket_qua": [
+    "Nhóm Không hoạt động thành: Ấm Áp, Bình Minh, Cổng Chính, Đồi Thông",
+    "\"bình minh\" (stream-sx-08) vẫn ở nhóm Hoạt động"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-16 (AC4, AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra trang 1 kết thúc ở Đông Hà khi chọn 10 dòng/trang với bộ sắp xếp",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Giữ 10 dòng/trang, quan sát trang 1"
+   ],
+   "ket_qua": [
+    "Trang 1 kết thúc ở \"Đông Hà\""
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-17 (AC4, AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn. Bộ dữ liệu sắp xếp 15 camera (thay bộ chuẩn): Cổng Chính, Đồi Thông (Không hoạt động); an khang, Ăng Ten, Ấm Áp, bình minh, Bình Minh, Dương Liễu, Đông Hà, Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN (Hoạt động); Cầu Thang (Bảo trì). Mã thiết bị dạng stream-sx-NN hiển thị ở dòng phụ",
+   "mo_ta": "Kiểm tra thứ tự liên tục qua ranh giới trang khi sang trang 2",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Giữ 10 dòng/trang, click nút > để sang trang 2"
+   ],
+   "ket_qua": [
+    "Trang 2: Em Bé, Êm Đềm, Ốc Đảo, yên bình, ZEN"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-17 (AC4, AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bảng có 10 dòng mỗi trang mặc định",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát số dòng của bảng trên Trang chủ"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị 10 dòng"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-19 (AC5); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra vùng phân trang nằm giữa, dưới bảng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát vị trí vùng phân trang"
+   ],
+   "ket_qua": [
+    "Vùng phân trang nằm ở giữa, ngay dưới bảng"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-19 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra ô số bản ghi/trang mặc định là 10",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát ô số bản ghi/trang"
+   ],
+   "ket_qua": [
+    "Ô số bản ghi/trang đang chọn 10"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-19 (AC5); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra các lựa chọn số bản ghi/trang gồm 10, 20, 50",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click ô số bản ghi/trang để mở danh sách lựa chọn"
+   ],
+   "ket_qua": [
+    "Danh sách lựa chọn gồm đúng 10, 20, 50"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-19 (AC5); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra hiển thị trang hiện tại là 1 ở trang đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát chỉ số trang ở vùng phân trang"
+   ],
+   "ket_qua": [
+    "Hiển thị trang hiện tại là 1"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-19 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra hiển thị tổng số trang là 3 với 25 camera và 10 dòng/trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát chỉ số trang ở vùng phân trang"
+   ],
+   "ket_qua": [
+    "Hiển thị tổng số trang là 3"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-19 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra nút < bị tắt ở trang đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát nút < ở trang 1"
+   ],
+   "ket_qua": [
+    "Nút < bị tắt (không bấm được)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-20 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra nút > bấm được ở trang đầu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát nút > ở trang 1"
+   ],
+   "ket_qua": [
+    "Nút > bấm được"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-20 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra nhãn của hai nút phân trang là \"Trang trước\" và \"Trang sau\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Dùng trình đọc màn hình (hoặc công cụ kiểm tra khả năng truy cập của trình duyệt) đọc nhãn nút < và nút >"
+   ],
+   "ket_qua": [
+    "Nhãn nút < là \"Trang trước\"",
+    "Nhãn nút > là \"Trang sau\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-20 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra hiển thị trang 2 trên tổng 3 và hai nút bấm được ở trang giữa",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > để sang trang 2"
+   ],
+   "ket_qua": [
+    "Hiển thị trang 2 trên tổng 3",
+    "Cả nút < và nút > đều bấm được"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-21 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra trang cuối có 5 dòng và nút > bị tắt",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > hai lần để sang trang 3"
+   ],
+   "ket_qua": [
+    "Trang 3 có 5 dòng",
+    "Hiển thị trang 3 trên tổng 3",
+    "Nút > bị tắt",
+    "Nút < bấm được"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-21 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra đổi sang 20 dòng/trang ở trang 2 thì về trang 1",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > để sang trang 2",
+    "Chọn 20 ở ô số bản ghi/trang"
+   ],
+   "ket_qua": [
+    "Bảng về trang 1",
+    "Bảng có 20 dòng"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-22 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tổng số trang và nút < khi chọn 20 dòng/trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > để sang trang 2",
+    "Chọn 20 ở ô số bản ghi/trang"
+   ],
+   "ket_qua": [
+    "Hiển thị trang 1 trên tổng 2",
+    "Nút < bị tắt"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-22 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra đổi sang 50 dòng/trang ở trang 3 thì về trang 1 và hiện đủ 25 camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > hai lần để sang trang 3",
+    "Chọn 50 ở ô số bản ghi/trang"
+   ],
+   "ket_qua": [
+    "Bảng về trang 1",
+    "Bảng có đủ 25 camera"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-23 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tổng số trang và hai nút phân trang khi chọn 50 dòng/trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > hai lần để sang trang 3",
+    "Chọn 50 ở ô số bản ghi/trang"
+   ],
+   "ket_qua": [
+    "Hiển thị trang 1 trên tổng 1",
+    "Cả nút < và nút > bị tắt"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-23 (AC5)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra dùng phím Tab và Enter trên nút > để sang trang 2",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Dùng phím Tab đưa focus tới nút >",
+    "Nhấn phím Enter"
+   ],
+   "ket_qua": [
+    "Bảng sang trang 2",
+    "Số trang hiện tại thành 2"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-24 (AC5, AC8)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra dùng phím Tab và Space trên nút < để về trang 1",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > để sang trang 2",
+    "Dùng phím Tab đưa focus tới nút <",
+    "Nhấn phím Space"
+   ],
+   "ket_qua": [
+    "Bảng về trang 1"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-10, Q-64: Epic mặc định 10 dòng/trang (10, 20, 50) hiển thị \"trang hiện tại / tổng số trang\"; SRS chung 20 dòng (10, 20, 50, 100); Figma 20/trang với nút số trang.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-24 (AC5, AC8)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra chuyển trang bằng cách bấm số trang",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click số trang 2 ở vùng phân trang"
+   ],
+   "ket_qua": [
+    "Bảng sang trang 2",
+    "Số trang hiện tại thành 2"
+   ],
+   "ghi_chu": "Chờ xác nhận M13 / Q-64: Epic chỉ mô tả nút < >, Figma có nút số trang.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_058; Figma Homepage"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bảng hiện skeleton khi mạng chậm",
+   "buoc": [
+    "Giả lập mạng chậm bằng công cụ của trình duyệt",
+    "Đăng nhập bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Tải lại Trang chủ, quan sát bảng trước khi có dữ liệu"
+   ],
+   "ket_qua": [
+    "Bảng hiện skeleton cho các hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-25 (AC6)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào",
+   "mo_ta": "Kiểm tra chữ hiển thị trong khu Danh sách camera khi không có camera nào",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát khu Danh sách camera"
+   ],
+   "ket_qua": [
+    "Khu Danh sách camera hiển thị trạng thái rỗng với dòng chữ \"Không có dữ liệu thỏa mãn điều kiện tìm kiếm.\""
+   ],
+   "ghi_chu": "Chờ xác nhận M17 / Q-67: Epic dẫn Figma 401:28970, thực tế đó là màn Quản lý camera khi tìm không ra (chữ \"Không tìm thấy camera nào\"); Trang chủ chưa có thiết kế trạng thái rỗng. Kết quả tạm theo SRS chung.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-26 (AC6); SRS chung - Danh sách"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào",
+   "mo_ta": "Kiểm tra hình minh họa trạng thái rỗng của khu Danh sách camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát khu Danh sách camera"
+   ],
+   "ket_qua": [
+    "Hiển thị hình minh họa trạng thái rỗng theo thiết kế"
+   ],
+   "ghi_chu": "Chờ xác nhận M17 / Q-67: chưa có thiết kế hình minh họa cho Trang chủ.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-26 (AC6)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào",
+   "mo_ta": "Kiểm tra khu Danh sách camera rỗng không có dòng trống và không báo lỗi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát khu Danh sách camera"
+   ],
+   "ket_qua": [
+    "Không có dòng trống nào trong bảng",
+    "Không hiển thị thông báo lỗi"
+   ],
+   "ghi_chu": "Chờ xác nhận M17 / Q-67.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-26 (AC6)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào",
+   "mo_ta": "Kiểm tra trạng thái rỗng biến mất khi có camera đầu tiên được thêm",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev thêm camera \"Camera Thử 26\" (hoặc thêm ở màn Thêm camera nếu đã có)",
+    "Không thao tác, quan sát khu Danh sách camera"
+   ],
+   "ket_qua": [
+    "Trạng thái rỗng biến mất",
+    "Không cần tải lại trang"
+   ],
+   "ghi_chu": "Chờ xác nhận M15 / Q-65: thao tác thêm/xóa camera cần màn chưa có SRS, tạm nhờ Dev thực hiện.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-28 (AC6, AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Bộ dữ liệu rỗng: môi trường không có camera nào và không có TK khách hàng chính Hoạt động nào",
+   "mo_ta": "Kiểm tra camera đầu tiên mới thêm hiển thị trong bảng với badge \"Không hoạt động\"",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhờ Dev thêm camera \"Camera Thử 26\" (hoặc thêm ở màn Thêm camera nếu đã có)",
+    "Không thao tác, quan sát bảng"
+   ],
+   "ket_qua": [
+    "Bảng có một dòng Camera Thử 26",
+    "Badge trạng thái là \"Không hoạt động\""
+   ],
+   "ghi_chu": "Chờ xác nhận M15 / Q-65: thao tác thêm/xóa camera cần màn chưa có SRS, tạm nhờ Dev thực hiện.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-28 (AC6, AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge của Camera Thử 01 đổi sau khi mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát dòng Camera Thử 01"
+   ],
+   "ket_qua": [
+    "Không tải lại trang",
+    "Badge Camera Thử 01 đổi thành \"Không hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.4-29 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra Camera Thử 01 chuyển lên nhóm Không hoạt động ở đầu bảng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 01 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát đầu bảng"
+   ],
+   "ket_qua": [
+    "Camera Thử 01 chuyển vào nhóm Không hoạt động ở đầu bảng"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Epic 2 - TC-2.4-29 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bảng giữ trang 2 và làm mới nội dung khi camera ở trang 1 mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > để sang trang 2",
+    "Làm Camera Thử 10 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát bảng"
+   ],
+   "ket_qua": [
+    "Không tải lại trang",
+    "Bảng vẫn ở trang 2",
+    "Nội dung trang 2: Camera Thử 07, 08, 11, 12, 13, 14, 15, 16, 18, 19"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-30 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra camera mất kết nối không còn ở trang 2",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Click nút > để sang trang 2",
+    "Làm Camera Thử 10 mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát bảng"
+   ],
+   "ket_qua": [
+    "Camera Thử 10 không còn ở trang 2"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-30 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bảng vẫn 20 dòng/trang khi camera kết nối lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "Kết nối lại Camera Thử 02 (bật lại camera hoặc nhờ Dev giả lập camera kết nối lại)",
+    "Không thao tác, quan sát bảng"
+   ],
+   "ket_qua": [
+    "Không tải lại trang",
+    "Bảng vẫn 20 dòng mỗi trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-31 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge Camera Thử 02 đổi và rời nhóm Không hoạt động khi kết nối lại",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Chọn 20 dòng/trang",
+    "Kết nối lại Camera Thử 02 (bật lại camera hoặc nhờ Dev giả lập camera kết nối lại)",
+    "Không thao tác, quan sát dòng Camera Thử 02"
+   ],
+   "ket_qua": [
+    "Badge Camera Thử 02 đổi thành \"Hoạt động\"",
+    "Camera Thử 02 rời nhóm Không hoạt động"
+   ],
+   "ghi_chu": "Chờ xác nhận M12 / Q-62: thứ tự sắp xếp (Không hoạt động trước, rồi tên A→Z) chưa có trong SRS; SRS chung ghi mặc định theo Thời gian tạo giảm dần.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-31 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra badge Camera Bảo trì giữ nguyên khi camera mất kết nối",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Làm Camera Thử 12 (đang ở chế độ Bảo trì, trực tuyến) mất kết nối (ngắt camera hoặc nhờ Dev giả lập camera mất kết nối)",
+    "Không thao tác, quan sát dòng Camera Thử 12"
+   ],
+   "ket_qua": [
+    "Badge Camera Thử 12 giữ \"Bảo trì\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-32 (AC7); SRS ĐN 2.4"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01). Nhờ Dev xóa trước Camera Thử 21, 22, 23, 25 (còn 21 camera)",
+   "mo_ta": "Kiểm tra bảng tự lùi về trang 2 khi trang 3 hết dòng",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Giữ 10 dòng/trang, click nút > hai lần để sang trang 3 (chỉ có Camera Thử 20, hiển thị trang 3 trên tổng 3)",
+    "Nhờ Dev xóa Camera Thử 05 (giai đoạn này chưa có màn xóa camera)",
+    "Không thao tác, quan sát bảng"
+   ],
+   "ket_qua": [
+    "Không tải lại trang",
+    "Bảng tự lùi về trang 2",
+    "Nội dung trang 2: Camera Thử 10, 11, 12, 13, 14, 15, 16, 18, 19, 20"
+   ],
+   "ghi_chu": "Chờ xác nhận M15 / Q-65: thao tác thêm/xóa camera cần màn chưa có SRS, tạm nhờ Dev thực hiện.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-33 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01). Nhờ Dev xóa trước Camera Thử 21, 22, 23, 25 (còn 21 camera)",
+   "mo_ta": "Kiểm tra tổng số trang và nút > sau khi bảng lùi về trang 2",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Giữ 10 dòng/trang, click nút > hai lần để sang trang 3",
+    "Nhờ Dev xóa Camera Thử 05",
+    "Không thao tác, quan sát vùng phân trang"
+   ],
+   "ket_qua": [
+    "Hiển thị trang 2 trên tổng 2",
+    "Nút > bị tắt"
+   ],
+   "ghi_chu": "Chờ xác nhận M15 / Q-65: thao tác thêm/xóa camera cần màn chưa có SRS, tạm nhờ Dev thực hiện.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-33 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01). Nhờ Dev xóa trước Camera Thử 21, 22, 23, 25 (còn 21 camera)",
+   "mo_ta": "Kiểm tra không hiện trạng thái rỗng khi bảng lùi về trang 2",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Giữ 10 dòng/trang, click nút > hai lần để sang trang 3",
+    "Nhờ Dev xóa Camera Thử 05",
+    "Không thao tác, quan sát bảng"
+   ],
+   "ket_qua": [
+    "Không hiển thị trạng thái rỗng"
+   ],
+   "ghi_chu": "Chờ xác nhận M15 / Q-65: thao tác thêm/xóa camera cần màn chưa có SRS, tạm nhờ Dev thực hiện.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-33 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01). Nhờ Dev xóa trước Camera Thử 21, 22, 23, 25 (còn 21 camera)",
+   "mo_ta": "Kiểm tra bảng vẫn ở trang 2 khi trang 2 còn dòng sau khi xóa camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Giữ 10 dòng/trang, click nút > để sang trang 2",
+    "Nhờ Dev xóa Camera Thử 05",
+    "Không thao tác, quan sát bảng"
+   ],
+   "ket_qua": [
+    "Bảng vẫn ở trang 2",
+    "Nội dung trang 2: Camera Thử 10, 11, 12, 13, 14, 15, 16, 18, 19, 20"
+   ],
+   "ghi_chu": "Chờ xác nhận M15 / Q-65: thao tác thêm/xóa camera cần màn chưa có SRS, tạm nhờ Dev thực hiện.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-34 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01). Nhờ Dev xóa trước Camera Thử 21, 22, 23, 25 (còn 21 camera)",
+   "mo_ta": "Kiểm tra tổng số trang thành 2 sau khi xóa camera",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Giữ 10 dòng/trang, click nút > để sang trang 2",
+    "Nhờ Dev xóa Camera Thử 05",
+    "Không thao tác, quan sát vùng phân trang"
+   ],
+   "ket_qua": [
+    "Tổng số trang thành 2"
+   ],
+   "ghi_chu": "Chờ xác nhận M15 / Q-65: thao tác thêm/xóa camera cần màn chưa có SRS, tạm nhờ Dev thực hiện.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Epic 2 - TC-2.4-34 (AC7)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra thứ tự focus bằng phím Tab trên Trang chủ",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Đưa focus tới nút Đăng xuất của Sidebar",
+    "Nhấn phím Tab liên tục tới hết trang, ghi thứ tự phần tử nhận focus"
+   ],
+   "ket_qua": [
+    "Thứ tự: icon (i) và mũi tên của card Tài khoản khách hàng, \"Xem tất cả\", các phần tử trong bảng (nếu có), ô số dòng/trang, nút < (nếu bấm được), nút >"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-35 (AC8)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra vòng focus luôn thấy rõ ở mọi bước khi dùng phím Tab",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Nhấn phím Tab liên tục tới hết trang, quan sát vòng focus ở mỗi bước"
+   ],
+   "ket_qua": [
+    "Vòng focus thấy rõ ở mọi phần tử nhận focus"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-35 (AC8)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã đăng nhập, đang ở Trang chủ. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra ba trạng thái camera vẫn phân biệt được nhờ nhãn chữ khi không có màu",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Bật chế độ xem thang xám hoặc mô phỏng mù màu của trình duyệt",
+    "Chọn 50 dòng/trang, xem badge của Camera Thử 01, 02, 03"
+   ],
+   "ket_qua": [
+    "Ba trạng thái vẫn phân biệt được nhờ nhãn chữ \"Hoạt động\", \"Không hoạt động\", \"Bảo trì\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Epic 2 - TC-2.4-36 (AC8)"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Có camera \"Camera Thử Có Tên Rất Dài ...\" (tên dài 100 ký tự). Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tên camera rất dài bị cắt gọn và hiển thị đầy đủ khi rê chuột",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát ô Tên camera của camera có tên dài",
+    "Rê chuột lên tên camera đó"
+   ],
+   "ket_qua": [
+    "Tên camera bị cắt gọn bằng dấu \"…\", không làm vỡ bố cục bảng",
+    "Rê chuột hiển thị tên đầy đủ"
+   ],
+   "ghi_chu": "Chờ xác nhận: SRS và Epic chưa mô tả cách hiển thị tên camera dài và tooltip.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - G7"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Super Admin sa.test01@momora.vn đã có tài khoản. Có camera tên \"<b>Test</b><script>alert(1)</script>\". Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra tên camera chứa HTML hoặc script không bị thực thi",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Quan sát ô Tên camera của camera có tên chứa HTML/script"
+   ],
+   "ket_qua": [
+    "Tên camera hiển thị nguyên văn dạng chữ \"<b>Test</b><script>alert(1)</script>\"",
+    "Không có chữ in đậm, không có hộp thoại nào bật lên"
+   ],
+   "ghi_chu": "Tên camera nhập từ màn Thêm camera hoặc do Dev chuẩn bị.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bổ sung - G7"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra hiển thị Trang chủ trên Microsoft Edge",
+   "buoc": [
+    "Mở Web quản trị Momora trên Microsoft Edge, đăng nhập bằng tài khoản Super Admin sa.test01@momora.vn",
+    "Quan sát 3 card, bảng và phân trang"
+   ],
+   "ket_qua": [
+    "Ba card, bảng Danh sách camera và phân trang hiển thị đúng bố cục",
+    "Dữ liệu tự cập nhật khi camera mất kết nối"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_096"
+  },
+  {
+   "nhom": "Story 2.4 - Bảng camera",
+   "tien_dieu_kien": "Đã có tài khoản Super Admin sa.test01@momora.vn trạng thái Hoạt động. Dữ liệu chuẩn Epic 2 đã nạp: 25 camera \"Camera Thử 01\"…\"Camera Thử 25\" (18 Hoạt động; 4 Không hoạt động là Camera Thử 02, 09, 17, 24; 3 Bảo trì là Camera Thử 03, 04, 12); 3 TK khách hàng chính Hoạt động (Khách Thử 01, 02, 03), 1 TK chính Đã khóa (Khách Thử 04), 2 TK phụ (Khách Thử 05, 06 liên kết Khách Thử 01)",
+   "mo_ta": "Kiểm tra bố cục Trang chủ ở độ phân giải 1920px",
+   "buoc": [
+    "Đăng nhập Web quản trị Momora bằng tài khoản Google của Super Admin (sa.test01@momora.vn)",
+    "Đặt cửa sổ trình duyệt rộng 1920px",
+    "Quan sát 3 card, bảng và phân trang"
+   ],
+   "ket_qua": [
+    "Bố cục hiển thị đầy đủ, không vỡ, không có thanh cuộn ngang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bổ sung - bộ chức năng TC_TCHU_100"
+  }
+ ]
+}

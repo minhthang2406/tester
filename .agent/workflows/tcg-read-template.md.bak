@@ -1,0 +1,14 @@
+---
+description: Phân tích bố cục file template.pptx và lưu cấu trúc vào template.md
+---
+
+Thực hiện quy trình phân tích template slide TCG:
+
+1. **Đọc ngữ cảnh đầu vào:**
+   - Tìm và đọc file `./claude_docs/tcg/temp/template.pptx` (sử dụng thư viện `python-pptx` qua terminal để kiểm tra danh sách Slide Layouts, Placeholders, kích thước, font chữ, màu sắc và cấu trúc từng slide mẫu)[cite: 1].
+
+2. **Xử lý:**
+   - Phân tích chi tiết bố cục (layout), vị trí các khung chứa văn bản/hình ảnh và mục đích sử dụng của từng slide trong file `template.pptx`[cite: 1].
+
+3. **Đầu ra:**
+   - Lưu toàn bộ nội dung phân tích bố cục và cấu trúc file template vào `./claude_docs/tcg/template.md`[cite: 1].

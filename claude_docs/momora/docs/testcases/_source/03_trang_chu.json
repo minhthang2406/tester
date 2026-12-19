@@ -1,0 +1,1590 @@
+{
+ "file": "03_trang_chu",
+ "ma": "TCHU",
+ "module": "Đăng nhập & Trang chủ",
+ "chuc_nang": "Trang chủ",
+ "nguon": [
+  "docs/web_momora_dang_nhap_v1.2.docx mục 2",
+  "pdr/srs_dang_nhap_trang_chu.md",
+  "pdr/srs_chung.md",
+  "docs/ma_tran_phan_quyen.xlsx",
+  "docs/figma/dang_nhap/homepage1.png, homepage2.png"
+ ],
+ "tom_tat": "Sau khi đăng nhập, người dùng vào Trang chủ: lời chào theo họ tên, 3 card thống kê realtime (TK chính đang Hoạt động, camera online, camera offline màu đỏ) và Danh sách camera kèm tác vụ theo quyền; Sidebar có 2 trạng thái mở rộng/thu gọn, menu hiển thị theo quyền Xem.",
+ "gia_dinh": [
+  "Domain email tổ chức Momora là @momora.vn (theo dữ liệu mẫu trên Figma). Tài khoản Google ngoài tổ chức dùng @gmail.com.",
+  "Dữ liệu đếm cho card thống kê được chuẩn bị trước với số lượng đã biết (12 TK chính Hoạt động, 3 Đã khóa, 8 TK phụ; 20 camera Active, 2 Offline, 1 Bảo trì).",
+  "Click mũi tên trên card Tài khoản khách hàng chuyển tới Danh sách khách hàng (chỉ có trên Figma).",
+  "Click Tên camera mở chi tiết camera (chưa có SRS Quản lý camera).",
+  "Đổi số bản ghi/trang thì quay về trang 1; nút < / > disable ở trang đầu/cuối.",
+  "Lượt gán có Ngày bắt đầu trong tương lai hoặc đã hết hạn không được coi là đang hiệu lực.",
+  "Vai trò tùy chỉnh dùng cho test phân quyền được Super Admin tạo sẵn với từng tổ hợp quyền cần kiểm tra."
+ ],
+ "cau_hoi_lien_quan": [
+  "Q-01 (quyền mặc định IT vận hành, CSKH)",
+  "Q-10 (phân trang mặc định 10 hay 20)",
+  "Q-11 (tên card, Sidebar không có Trang chủ)",
+  "Q-15 (câu thông báo danh sách rỗng)",
+  "Q-24 (Figma thiếu trạng thái chưa phân quyền)",
+  "Câu hỏi mới: camera Bảo trì tính vào card nào; định dạng số \"02\"; khu vực camera/card khi không có quyền xem camera"
+ ],
+ "testcases": [
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Chưa đăng nhập. Tồn tại tài khoản Super Admin Hoạt động",
+   "mo_ta": "Kiểm tra hệ thống tự chuyển vào Trang chủ sau khi đăng nhập thành công",
+   "buoc": [
+    "Truy cập đường dẫn Web quản trị Momora (môi trường test)",
+    "Click nút \"Đăng nhập với Google\"",
+    "Tại cửa sổ chọn tài khoản Google, chọn tài khoản nv.superadmin01@momora.vn"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình Trang chủ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.2 bước 1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra điều hướng về Trang chủ từ menu Trang chủ trên Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Click menu Quản lý vai trò trên Sidebar",
+    "Click menu \"Trang chủ\" trên Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình Trang chủ"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-11: Figma không có mục \"Trang chủ\" trên Sidebar. Nếu thiết kế bỏ mục này, kiểm tra cách quay về Trang chủ (vd click logo).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung - Sidebar"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra điều hướng tới Danh sách nhân viên từ Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click menu Quản lý tài khoản > Tài khoản nhân viên"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình \"Danh sách nhân viên\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.2 bước 2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra điều hướng tới Danh sách khách hàng từ Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click menu Quản lý tài khoản > Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình \"Danh sách khách hàng\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.2 bước 2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra điều hướng tới Quản lý vai trò từ Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click menu Quản lý vai trò"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình \"Quản lý vai trò\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.2 bước 2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra điều hướng tới Quản lý camera từ Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click menu Quản lý camera"
+   ],
+   "ket_qua": [
+    "Hiển thị màn hình Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.2 bước 2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra điều hướng khi click \"Xem tất cả\" tại khu vực Danh sách camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click link \"Xem tất cả\" ở góc phải tiêu đề \"Danh sách camera\""
+   ],
+   "ket_qua": [
+    "Chuyển đến chức năng Danh sách camera (Quản lý camera)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.2 bước 2"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra điều hướng khi click mũi tên trên card Tài khoản khách hàng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click icon mũi tên (→) ở góc phải card \"Tài khoản mẹ\""
+   ],
+   "ket_qua": [
+    "Chuyển đến màn hình Danh sách khách hàng"
+   ],
+   "ghi_chu": "Chỉ có trên Figma (tooltip \"Xem tất cả\"), SRS chưa mô tả đích điều hướng; giả định là Danh sách khách hàng.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra điều hướng khi click Tên camera trong Danh sách camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click Tên camera (hyperlink) của dòng đầu tiên"
+   ],
+   "ket_qua": [
+    "Chuyển đến màn hình chi tiết của đúng camera vừa click"
+   ],
+   "ghi_chu": "Giả định: hyperlink mở Chi tiết camera (chưa có SRS Quản lý camera).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #1"
+  },
+  {
+   "nhom": "Điều hướng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Có camera Active chưa gán tài khoản",
+   "mo_ta": "Kiểm tra điều hướng khi click icon Gán tài khoản",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click icon Gán tài khoản tại cột Tác vụ của camera chưa gán"
+   ],
+   "ket_qua": [
+    "Mở màn hình gán camera cho đúng camera đã chọn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #7"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra hiển thị lời chào ở header Trang chủ",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát lời chào ở header Trang chủ"
+   ],
+   "ket_qua": [
+    "Header hiển thị \"Xin chào, Nguyễn Văn Quản Trị!\" (đúng Họ và tên của người đang đăng nhập)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Header #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra hiển thị tên card Tài khoản khách hàng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát tên card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card đầu tiên hiển thị tên \"Tài khoản khách hàng\""
+   ],
+   "ghi_chu": "Chờ xác nhận Q-11: Figma đặt tên card là \"Tài khoản mẹ\".",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Khu vực Thống kê #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra tooltip icon (i) trên card Tài khoản khách hàng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, di chuột (hover) vào icon (i) trên card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Hover icon (i) cạnh tên card hiển thị tooltip \"Tài khoản đang hoạt động\""
+   ],
+   "ghi_chu": "Chỉ có trên Figma, SRS chưa mô tả.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra hiển thị tên card Camera hoạt động",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát tên card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card thứ hai hiển thị tên \"Camera hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Khu vực Thống kê #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra hiển thị tên card Camera không hoạt động",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát tên card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card thứ ba hiển thị tên \"Camera không hoạt động\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Khu vực Thống kê #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra card Camera không hoạt động hiển thị màu đỏ cảnh báo",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát card Camera không hoạt động hiển thị màu đỏ cảnh báo"
+   ],
+   "ket_qua": [
+    "Card \"Camera không hoạt động\" hiển thị màu đỏ cảnh báo, phân biệt với 2 card còn lại"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Khu vực Thống kê #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra định dạng số trên card thống kê khi giá trị nhỏ hơn 10",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát định dạng số trên card thống kê khi giá trị nhỏ hơn 10"
+   ],
+   "ket_qua": [
+    "Số liệu hiển thị dạng 2 chữ số có số 0 đứng trước (vd \"02\") theo Figma"
+   ],
+   "ghi_chu": "SRS chưa quy định định dạng số; Figma hiển thị \"02\". Cần BA xác nhận.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị tiêu đề khu vực Danh sách camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát tiêu đề khu vực Danh sách camera"
+   ],
+   "ket_qua": [
+    "Hiển thị tiêu đề \"Danh sách camera\" phía dưới 3 card thống kê"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.2; Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra hiển thị link \"Xem tất cả\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát link \"Xem tất cả\""
+   ],
+   "ket_qua": [
+    "Link \"Xem tất cả\" hiển thị ở góc phải cùng hàng với tiêu đề \"Danh sách camera\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.2 bước 2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị tiêu đề các cột của bảng Danh sách camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát tiêu đề các cột của bảng Danh sách camera"
+   ],
+   "ket_qua": [
+    "Bảng có các cột theo thứ tự: Tên camera, Nôi - Phòng, Thông tin mẹ, Bé được gán, Tài khoản người thân, Trạng thái, Tác vụ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera; Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị cột Tên camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát cột Tên camera"
+   ],
+   "ket_qua": [
+    "Mỗi dòng hiển thị Tên camera dạng hyperlink (gạch chân)",
+    "Mã thiết bị hiển thị ở dòng dưới Tên camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị cột Nôi - Phòng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát cột Nôi - Phòng"
+   ],
+   "ket_qua": [
+    "Hiển thị Mã nôi (vd \"Nôi N2011\")",
+    "Vị trí nôi (phòng) hiển thị ở dòng dưới (vd \"Phòng 201\")"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #2"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra tooltip icon (i) tại cột Nôi - Phòng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, di chuột (hover) vào icon (i) tại cột Nôi - Phòng"
+   ],
+   "ket_qua": [
+    "Hover icon (i) cạnh Mã nôi hiển thị tooltip \"Vị trí nôi\""
+   ],
+   "ghi_chu": "Chỉ có trên Figma, SRS chưa mô tả.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị cột Thông tin mẹ với camera đã gán và lượt gán đang hiệu lực",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát cột Thông tin mẹ với camera đã gán và lượt gán đang hiệu lực"
+   ],
+   "ket_qua": [
+    "Hiển thị avatar và Họ và tên của TK chính có lượt gán đang hiệu lực",
+    "Hiển thị Mã khách hàng",
+    "Hiển thị vị trí phòng của mẹ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #3"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra cột Thông tin mẹ để trống với camera chưa gán",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát cột Thông tin mẹ để trống với camera chưa gán"
+   ],
+   "ket_qua": [
+    "Dòng camera chưa gán không hiển thị thông tin mẹ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #3; Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị cột Bé được gán",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát cột Bé được gán"
+   ],
+   "ket_qua": [
+    "Mỗi bé được gán hiển thị dạng tag Họ và tên bé"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #4"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị cột Tài khoản người thân",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát cột Tài khoản người thân"
+   ],
+   "ket_qua": [
+    "Hiển thị avatar các TK phụ của TK chính, tối đa 5 avatar"
+   ],
+   "ghi_chu": "Figma hiển thị thêm nhãn \"+5\" sau dãy avatar; SRS chưa mô tả nhãn \"+N\" vì tối đa chỉ có 5 TK phụ.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra tooltip danh sách họ tên tại cột Tài khoản người thân",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, di chuột (hover) vào danh sách họ tên tại cột Tài khoản người thân"
+   ],
+   "ket_qua": [
+    "Hover dãy avatar hiển thị tooltip danh sách họ tên các TK phụ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra cột Tài khoản người thân để trống khi TK chính không có TK phụ",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát cột Tài khoản người thân để trống khi TK chính không có TK phụ"
+   ],
+   "ket_qua": [
+    "Cột Tài khoản người thân không hiển thị avatar nào"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 #5"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị trạng thái camera Active",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát trạng thái camera Active"
+   ],
+   "ket_qua": [
+    "Camera Active hiển thị nhãn \"Hoạt động\" màu xanh lá"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị trạng thái camera Offline",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát trạng thái camera Offline"
+   ],
+   "ket_qua": [
+    "Camera Offline hiển thị nhãn \"Không hoạt động\" màu đỏ"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị trạng thái camera Bảo trì",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát trạng thái camera Bảo trì"
+   ],
+   "ket_qua": [
+    "Camera Bảo trì hiển thị nhãn \"Bảo trì\" màu cam"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #6"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra tooltip icon Gán tài khoản",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, di chuột (hover) vào icon Gán tài khoản"
+   ],
+   "ket_qua": [
+    "Hover icon Gán tài khoản hiển thị tooltip \"Gắn tài khoản\""
+   ],
+   "ghi_chu": "Chỉ có trên Figma.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra menu tác vụ mở rộng (⋮) của dòng camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát menu tác vụ mở rộng (⋮) của dòng camera"
+   ],
+   "ket_qua": [
+    "Click icon ⋮ hiển thị menu gồm: Xem chi tiết, Đổi cam, Gỡ cam"
+   ],
+   "ghi_chu": "Chỉ có trên Figma (homepage2.png); SRS Trang chủ chưa mô tả menu này, thuộc chức năng Gán camera.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị điều khiển phân trang",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát điều khiển phân trang"
+   ],
+   "ket_qua": [
+    "Hiển thị nút trang trước (<), các số trang, nút trang sau (>) và ô chọn số bản ghi/trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #8"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra giá trị mặc định số bản ghi/trang của Danh sách camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát giá trị mặc định số bản ghi/trang của Danh sách camera"
+   ],
+   "ket_qua": [
+    "Ô chọn số bản ghi/trang mặc định là 10",
+    "Bảng hiển thị tối đa 10 dòng"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-10: Figma hiển thị \"20/trang\"; quy tắc chung mặc định 20.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #8"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra các lựa chọn số bản ghi/trang",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát các lựa chọn số bản ghi/trang"
+   ],
+   "ket_qua": [
+    "Dropdown có các lựa chọn 10, 20, 50"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-10: quy tắc chung có thêm lựa chọn 100.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Danh sách camera #8"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra hiển thị logo Momora trên Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát logo Momora trên Sidebar"
+   ],
+   "ket_qua": [
+    "Logo và tên \"MOMORA\" hiển thị ở đầu Sidebar"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra hiển thị Sidebar ở trạng thái mở rộng",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát sidebar ở trạng thái mở rộng"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị icon và tên của từng menu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra hiển thị thông tin người dùng ở cuối Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát thông tin người dùng ở cuối Sidebar"
+   ],
+   "ket_qua": [
+    "Cuối Sidebar hiển thị avatar, họ tên và email của người đang đăng nhập"
+   ],
+   "ghi_chu": "Chỉ có trên Figma.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Figma Homepage (docs/figma/dang_nhap/homepage1.png, homepage2.png)"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra thu gọn Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click nút thu gọn Sidebar (icon cạnh logo)"
+   ],
+   "ket_qua": [
+    "Sidebar chuyển sang trạng thái thu gọn, chỉ hiển thị icon menu",
+    "Không còn hiển thị tên menu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Sidebar đang thu gọn",
+   "mo_ta": "Kiểm tra tooltip tên menu khi hover icon ở Sidebar thu gọn",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, hover icon menu Quản lý vai trò"
+   ],
+   "ket_qua": [
+    "Hiển thị tooltip \"Quản lý vai trò\""
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Sidebar đang thu gọn",
+   "mo_ta": "Kiểm tra mở rộng lại Sidebar",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click nút mở rộng Sidebar"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị lại icon và tên menu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản nhân viên có Họ và tên dài 100 ký tự",
+   "mo_ta": "Kiểm tra lời chào khi Họ và tên người dùng rất dài",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản nhân viên có Họ và tên dài 100 ký tự",
+    "Tại Trang chủ, quan sát header Trang chủ"
+   ],
+   "ket_qua": [
+    "Lời chào hiển thị đầy đủ hoặc cắt \"…\" gọn gàng, không đè lên các card thống kê"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 Header #1"
+  },
+  {
+   "nhom": "Giao diện",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống chưa có camera nào",
+   "mo_ta": "Kiểm tra Danh sách camera khi không có dữ liệu",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát khu vực Danh sách camera"
+   ],
+   "ket_qua": [
+    "Bảng không có dòng dữ liệu, hiển thị thông báo không có dữ liệu",
+    "Card Camera hoạt động và Camera không hoạt động hiển thị 0"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-15: câu thông báo khi danh sách rỗng.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Yêu cầu chung - Danh sách"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Chuẩn bị dữ liệu đã biết: 12 TK chính Hoạt động, 3 TK chính Đã khóa, 8 TK phụ Hoạt động; 20 camera Active, 2 camera Offline, 1 camera Bảo trì",
+   "mo_ta": "Kiểm tra số liệu card Tài khoản khách hàng bằng số TK chính đang Hoạt động",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát số liệu card Tài khoản khách hàng"
+   ],
+   "ket_qua": [
+    "Card hiển thị 12"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.2 bước 2; 2.4 Thống kê #1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Chuẩn bị dữ liệu đã biết: 12 TK chính Hoạt động, 3 TK chính Đã khóa, 8 TK phụ Hoạt động; 20 camera Active, 2 camera Offline, 1 camera Bảo trì",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng không tính TK chính Đã khóa",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Quan sát số liệu card",
+    "So sánh với số TK chính trạng thái Đã khóa trong Danh sách khách hàng"
+   ],
+   "ket_qua": [
+    "Card hiển thị 12 (không cộng 3 TK chính Đã khóa)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.4 Thống kê #1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Chuẩn bị dữ liệu đã biết: 12 TK chính Hoạt động, 3 TK chính Đã khóa, 8 TK phụ Hoạt động; 20 camera Active, 2 camera Offline, 1 camera Bảo trì",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng không tính TK phụ (người thân)",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát số liệu card"
+   ],
+   "ket_qua": [
+    "Card hiển thị 12 (không cộng 8 TK phụ)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.4 Thống kê #1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Chuẩn bị dữ liệu đã biết: 12 TK chính Hoạt động, 3 TK chính Đã khóa, 8 TK phụ Hoạt động; 20 camera Active, 2 camera Offline, 1 camera Bảo trì. Có 1 TK chính đã bị xóa",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng không tính TK chính đã xóa",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát số liệu card"
+   ],
+   "ket_qua": [
+    "Card hiển thị 12"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Thống kê #1"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Chuẩn bị dữ liệu đã biết: 12 TK chính Hoạt động, 3 TK chính Đã khóa, 8 TK phụ Hoạt động; 20 camera Active, 2 camera Offline, 1 camera Bảo trì",
+   "mo_ta": "Kiểm tra số liệu card Camera hoạt động bằng số camera đang online",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát số liệu card Camera hoạt động"
+   ],
+   "ket_qua": [
+    "Card hiển thị 20"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.2 bước 2; 2.4 Thống kê #2"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Chuẩn bị dữ liệu đã biết: 12 TK chính Hoạt động, 3 TK chính Đã khóa, 8 TK phụ Hoạt động; 20 camera Active, 2 camera Offline, 1 camera Bảo trì",
+   "mo_ta": "Kiểm tra số liệu card Camera không hoạt động bằng số camera đang offline",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát số liệu card Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Card hiển thị 2"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.2 bước 2; 2.4 Thống kê #3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Chuẩn bị dữ liệu đã biết: 12 TK chính Hoạt động, 3 TK chính Đã khóa, 8 TK phụ Hoạt động; 20 camera Active, 2 camera Offline, 1 camera Bảo trì",
+   "mo_ta": "Kiểm tra camera trạng thái Bảo trì được tính vào card nào",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát 2 card Camera hoạt động và Camera không hoạt động"
+   ],
+   "ket_qua": [
+    "Camera Bảo trì được tính đúng theo quy tắc BA xác nhận; tổng 2 card khớp với quy tắc đó"
+   ],
+   "ghi_chu": "Câu hỏi mới: SRS chưa nói camera Bảo trì tính vào card nào (hay không tính).",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Thống kê #2, #3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Camera CAM-TEST-01 đang Active",
+   "mo_ta": "Kiểm tra số liệu card camera cập nhật realtime khi camera mất kết nối",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Ghi nhận số liệu 2 card camera",
+    "Ngắt nguồn/mạng của camera CAM-TEST-01",
+    "Chờ hệ thống ghi nhận Offline, không tải lại trang"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động giảm 1",
+    "Card Camera không hoạt động tăng 1",
+    "Không cần tải lại trang"
+   ],
+   "ghi_chu": "Cần hỗ trợ IT vận hành để ngắt camera thật hoặc giả lập trạng thái.",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.2 bước 2 (realtime)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Camera CAM-TEST-01 đang Offline",
+   "mo_ta": "Kiểm tra số liệu card camera cập nhật realtime khi camera kết nối lại",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Ghi nhận số liệu 2 card camera",
+    "Cấp lại nguồn/mạng cho camera CAM-TEST-01",
+    "Chờ hệ thống ghi nhận online, không tải lại trang"
+   ],
+   "ket_qua": [
+    "Card Camera hoạt động tăng 1",
+    "Card Camera không hoạt động giảm 1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.2 bước 2 (realtime)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra thứ tự sắp xếp mặc định của Danh sách camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, quan sát thứ tự các dòng trong Danh sách camera"
+   ],
+   "ket_qua": [
+    "Camera tạo mới nhất hiển thị ở đầu danh sách (sắp xếp theo Thời gian tạo giảm dần)"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung - Danh sách và phân trang"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra chuyển sang trang sau bằng nút >",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click nút > tại phân trang"
+   ],
+   "ket_qua": [
+    "Hiển thị trang 2 với các camera tiếp theo, không trùng camera ở trang 1",
+    "Số trang 2 được đánh dấu đang chọn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán. Đang ở trang 2",
+   "mo_ta": "Kiểm tra quay lại trang trước bằng nút <",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click nút < tại phân trang"
+   ],
+   "ket_qua": [
+    "Hiển thị lại trang 1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra chuyển trang bằng cách click số trang",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click số trang \"2\""
+   ],
+   "ket_qua": [
+    "Hiển thị dữ liệu trang 2"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra nút < bị vô hiệu hóa ở trang đầu",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, ở trang 1, click nút <"
+   ],
+   "ket_qua": [
+    "Nút < ở trạng thái disable, không chuyển trang"
+   ],
+   "ghi_chu": "Giả định: nút < disable ở trang đầu.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán. Đang ở trang cuối",
+   "mo_ta": "Kiểm tra nút > bị vô hiệu hóa ở trang cuối",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click nút >"
+   ],
+   "ket_qua": [
+    "Nút > ở trạng thái disable, không chuyển trang"
+   ],
+   "ghi_chu": "Giả định: nút > disable ở trang cuối.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "SRS ĐN 2.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra đổi số bản ghi/trang sang 20",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, chọn 20 tại ô số bản ghi/trang"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị tối đa 20 dòng",
+    "Số trang được tính lại theo 20 bản ghi/trang",
+    "Quay về trang 1"
+   ],
+   "ghi_chu": "Giả định: đổi số bản ghi/trang thì quay về trang 1.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra đổi số bản ghi/trang sang 50",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, chọn 50 tại ô số bản ghi/trang"
+   ],
+   "ket_qua": [
+    "Bảng hiển thị toàn bộ camera (≤50) trên 1 trang",
+    "Chỉ còn 1 số trang"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #8"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Có camera CAM-TEST-02 gán cho TK chính với Thời hạn hiệu lực đã kết thúc hôm qua",
+   "mo_ta": "Kiểm tra cột Thông tin mẹ không hiển thị TK chính có lượt gán đã hết hiệu lực",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, tìm dòng camera CAM-TEST-02 trong Danh sách camera"
+   ],
+   "ket_qua": [
+    "Cột Thông tin mẹ của CAM-TEST-02 trống",
+    "Cột Bé được gán và Tài khoản người thân trống"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.4 #3 (TK chính có lượt gán đang hiệu lực)"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Có camera CAM-TEST-03 gán cho TK chính với Ngày bắt đầu là ngày mai",
+   "mo_ta": "Kiểm tra cột Thông tin mẹ không hiển thị lượt gán chưa tới ngày hiệu lực",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, tìm dòng camera CAM-TEST-03"
+   ],
+   "ket_qua": [
+    "Cột Thông tin mẹ của CAM-TEST-03 trống"
+   ],
+   "ghi_chu": "Giả định: lượt gán có Ngày bắt đầu trong tương lai chưa \"đang hiệu lực\".",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #3"
+  },
+  {
+   "nhom": "Chức năng",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. TK chính có đúng 5 TK phụ, đang được gán camera hiệu lực",
+   "mo_ta": "Kiểm tra cột Tài khoản người thân hiển thị đủ 5 avatar khi TK chính có 5 TK phụ",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, tìm dòng camera của TK chính này"
+   ],
+   "ket_qua": [
+    "Hiển thị đủ 5 avatar TK phụ",
+    "Tooltip liệt kê đủ 5 họ tên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #5; SRS QLTK 2.3 (tối đa 5 TK phụ)"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. TK chính kh.chinh02 đang Hoạt động. Mở thêm 1 tab Danh sách khách hàng",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng giảm khi khóa 1 TK chính",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Ghi nhận số liệu card Tài khoản khách hàng (N)",
+    "Tại tab Danh sách khách hàng, khóa TK chính kh.chinh02",
+    "Quay lại Trang chủ"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng hiển thị N-1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.4 Thống kê #1; SRS QLTK 2.5"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. TK chính kh.chinh02 đang Đã khóa",
+   "mo_ta": "Kiểm tra card Tài khoản khách hàng tăng khi mở khóa 1 TK chính",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Ghi nhận số liệu card (N)",
+    "Mở khóa TK chính kh.chinh02 tại Danh sách khách hàng",
+    "Quay lại Trang chủ"
+   ],
+   "ket_qua": [
+    "Card Tài khoản khách hàng hiển thị N+1"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 Thống kê #1; SRS QLTK 2.6"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Camera CAM-TEST-04 Active chưa gán. TK chính kh.chinh03 Hoạt động",
+   "mo_ta": "Kiểm tra Danh sách camera cập nhật thông tin mẹ sau khi gán camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Click icon Gán tài khoản của CAM-TEST-04",
+    "Gán cho kh.chinh03 với thời hạn từ hôm nay, khung giờ hợp lệ và lưu",
+    "Quay lại Trang chủ"
+   ],
+   "ket_qua": [
+    "Dòng CAM-TEST-04 hiển thị Thông tin mẹ của kh.chinh03",
+    "Hiển thị Bé được gán và Tài khoản người thân của kh.chinh03"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.4 #3-#5, #7"
+  },
+  {
+   "nhom": "Luồng nghiệp vụ",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Camera CAM-TEST-05 Active",
+   "mo_ta": "Kiểm tra trạng thái trong Danh sách camera và card thống kê khi chuyển camera sang Bảo trì",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Vào Quản lý camera, chỉnh sửa CAM-TEST-05, chọn trạng thái Bảo trì và lưu",
+    "Quay lại Trang chủ"
+   ],
+   "ket_qua": [
+    "Dòng CAM-TEST-05 hiển thị nhãn \"Bảo trì\" màu cam",
+    "Card Camera hoạt động giảm 1"
+   ],
+   "ghi_chu": "Phụ thuộc câu hỏi camera Bảo trì tính vào card nào.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.4 #6; Ma trận #19"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ",
+   "mo_ta": "Kiểm tra thông báo khi mất kết nối mạng lúc tải Trang chủ",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Ngắt mạng (DevTools > Network > Offline)",
+    "Nhấn F5 hoặc click menu Trang chủ"
+   ],
+   "ket_qua": [
+    "Hiển thị toast góc trên bên phải: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Toast tự đóng sau 3 giây"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Giả lập API thống kê trả lỗi 500",
+   "mo_ta": "Kiểm tra thông báo khi máy chủ lỗi lúc tải số liệu thống kê",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, tải lại Trang chủ"
+   ],
+   "ket_qua": [
+    "Hiển thị toast: \"Đã có lỗi xảy ra. Vui lòng thử lại sau.\"",
+    "Trang không bị trắng, Sidebar vẫn dùng được"
+   ],
+   "ghi_chu": "Cần Dev hỗ trợ giả lập lỗi máy chủ.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung - Thông báo hệ thống"
+  },
+  {
+   "nhom": "Ngoại lệ",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Camera CAM-TEST-06 đang hiển thị trên Trang chủ; một Super Admin khác xóa camera này",
+   "mo_ta": "Kiểm tra click vào camera vừa bị xóa bởi người khác",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Tại Trang chủ, click Tên camera CAM-TEST-06 trên Trang chủ (chưa tải lại trang)"
+   ],
+   "ket_qua": [
+    "Hệ thống báo camera không còn tồn tại hoặc tải lại danh sách; không hiển thị trang lỗi kỹ thuật"
+   ],
+   "ghi_chu": "SRS chưa có câu thông báo; ghi nhận thực tế.",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Checklist hướng dẫn mục 3 (tài nguyên đã bị xóa)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò tùy chỉnh ĐƯỢC cấp quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+   "mo_ta": "Kiểm tra hiển thị menu Quản lý tài khoản > Tài khoản nhân viên khi vai trò có quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò tùy chỉnh ĐƯỢC cấp quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+    "Tại Trang chủ, quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu Quản lý tài khoản > Tài khoản nhân viên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận #1"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò tùy chỉnh KHÔNG được cấp quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+   "mo_ta": "Kiểm tra ẩn menu Quản lý tài khoản > Tài khoản nhân viên khi vai trò không có quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò tùy chỉnh KHÔNG được cấp quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+    "Tại Trang chủ, quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar không hiển thị menu Quản lý tài khoản > Tài khoản nhân viên"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận #1"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò KHÔNG được cấp quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+   "mo_ta": "Kiểm tra chặn truy cập trực tiếp URL của menu Quản lý tài khoản > Tài khoản nhân viên khi không có quyền",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò KHÔNG được cấp quyền \"Xem danh sách và chi tiết tài khoản nhân viên\"",
+    "Tại Trang chủ, nhập trực tiếp URL màn hình Quản lý tài khoản > Tài khoản nhân viên vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Không hiển thị dữ liệu của màn hình",
+    "Hệ thống chặn truy cập (chuyển về Trang chủ hoặc trang báo không có quyền)"
+   ],
+   "ghi_chu": "SRS chưa mô tả màn hình/câu thông báo khi không có quyền; ghi nhận thực tế.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung; Ma trận #1"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò tùy chỉnh ĐƯỢC cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+   "mo_ta": "Kiểm tra hiển thị menu Quản lý tài khoản > Tài khoản khách hàng khi vai trò có quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò tùy chỉnh ĐƯỢC cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+    "Tại Trang chủ, quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu Quản lý tài khoản > Tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận #6"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò tùy chỉnh KHÔNG được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+   "mo_ta": "Kiểm tra ẩn menu Quản lý tài khoản > Tài khoản khách hàng khi vai trò không có quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò tùy chỉnh KHÔNG được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+    "Tại Trang chủ, quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar không hiển thị menu Quản lý tài khoản > Tài khoản khách hàng"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận #6"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò KHÔNG được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+   "mo_ta": "Kiểm tra chặn truy cập trực tiếp URL của menu Quản lý tài khoản > Tài khoản khách hàng khi không có quyền",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò KHÔNG được cấp quyền \"Xem danh sách và chi tiết tài khoản khách hàng\"",
+    "Tại Trang chủ, nhập trực tiếp URL màn hình Quản lý tài khoản > Tài khoản khách hàng vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Không hiển thị dữ liệu của màn hình",
+    "Hệ thống chặn truy cập (chuyển về Trang chủ hoặc trang báo không có quyền)"
+   ],
+   "ghi_chu": "SRS chưa mô tả màn hình/câu thông báo khi không có quyền; ghi nhận thực tế.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung; Ma trận #6"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò tùy chỉnh ĐƯỢC cấp quyền \"Xem danh sách vai trò\"",
+   "mo_ta": "Kiểm tra hiển thị menu Quản lý vai trò khi vai trò có quyền \"Xem danh sách vai trò\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò tùy chỉnh ĐƯỢC cấp quyền \"Xem danh sách vai trò\"",
+    "Tại Trang chủ, quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu Quản lý vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận #11"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò tùy chỉnh KHÔNG được cấp quyền \"Xem danh sách vai trò\"",
+   "mo_ta": "Kiểm tra ẩn menu Quản lý vai trò khi vai trò không có quyền \"Xem danh sách vai trò\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò tùy chỉnh KHÔNG được cấp quyền \"Xem danh sách vai trò\"",
+    "Tại Trang chủ, quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar không hiển thị menu Quản lý vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận #11"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò KHÔNG được cấp quyền \"Xem danh sách vai trò\"",
+   "mo_ta": "Kiểm tra chặn truy cập trực tiếp URL của menu Quản lý vai trò khi không có quyền",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò KHÔNG được cấp quyền \"Xem danh sách vai trò\"",
+    "Tại Trang chủ, nhập trực tiếp URL màn hình Quản lý vai trò vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Không hiển thị dữ liệu của màn hình",
+    "Hệ thống chặn truy cập (chuyển về Trang chủ hoặc trang báo không có quyền)"
+   ],
+   "ghi_chu": "SRS chưa mô tả màn hình/câu thông báo khi không có quyền; ghi nhận thực tế.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung; Ma trận #11"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò tùy chỉnh ĐƯỢC cấp quyền \"Xem danh sách và chi tiết camera\"",
+   "mo_ta": "Kiểm tra hiển thị menu Quản lý camera khi vai trò có quyền \"Xem danh sách và chi tiết camera\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò tùy chỉnh ĐƯỢC cấp quyền \"Xem danh sách và chi tiết camera\"",
+    "Tại Trang chủ, quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar hiển thị menu Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận #16"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò tùy chỉnh KHÔNG được cấp quyền \"Xem danh sách và chi tiết camera\"",
+   "mo_ta": "Kiểm tra ẩn menu Quản lý camera khi vai trò không có quyền \"Xem danh sách và chi tiết camera\"",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò tùy chỉnh KHÔNG được cấp quyền \"Xem danh sách và chi tiết camera\"",
+    "Tại Trang chủ, quan sát Sidebar tại Trang chủ"
+   ],
+   "ket_qua": [
+    "Sidebar không hiển thị menu Quản lý camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận #16"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản có vai trò KHÔNG được cấp quyền \"Xem danh sách và chi tiết camera\"",
+   "mo_ta": "Kiểm tra chặn truy cập trực tiếp URL của menu Quản lý camera khi không có quyền",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản có vai trò KHÔNG được cấp quyền \"Xem danh sách và chi tiết camera\"",
+    "Tại Trang chủ, nhập trực tiếp URL màn hình Quản lý camera vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Không hiển thị dữ liệu của màn hình",
+    "Hệ thống chặn truy cập (chuyển về Trang chủ hoặc trang báo không có quyền)"
+   ],
+   "ghi_chu": "SRS chưa mô tả màn hình/câu thông báo khi không có quyền; ghi nhận thực tế.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung; Ma trận #16"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng vai trò có quyền Xem danh sách camera nhưng KHÔNG có quyền \"Cấu hình xem camera (gán/gỡ camera, khung giờ, thời hạn)\". Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra ẩn icon Gán tài khoản khi vai trò không có quyền cấu hình xem camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản theo tiền điều kiện",
+    "Tại Trang chủ, quan sát cột Tác vụ của Danh sách camera"
+   ],
+   "ket_qua": [
+    "Không hiển thị icon Gán tài khoản ở các dòng camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.1 điều kiện đặc biệt; Ma trận #22"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng vai trò có quyền \"Cấu hình xem camera\". Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra hiển thị icon Gán tài khoản khi vai trò có quyền cấu hình xem camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản theo tiền điều kiện",
+    "Tại Trang chủ, quan sát cột Tác vụ của Danh sách camera"
+   ],
+   "ket_qua": [
+    "Hiển thị icon Gán tài khoản ở các dòng camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.1 điều kiện đặc biệt; Ma trận #22"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng vai trò tùy chỉnh KHÔNG có quyền \"Xem danh sách và chi tiết camera\"",
+   "mo_ta": "Kiểm tra khu vực Danh sách camera trên Trang chủ khi vai trò không có quyền xem camera",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản theo tiền điều kiện",
+    "Tại Trang chủ, quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Không hiển thị dữ liệu camera trong khu vực Danh sách camera"
+   ],
+   "ghi_chu": "SRS chỉ ghi \"Danh sách camera và các tác vụ chỉ hiển thị chức năng được phân quyền\"; cần BA xác nhận ẩn cả khu vực hay chỉ ẩn dữ liệu, và 3 card thống kê có ẩn không.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "SRS ĐN 2.1 điều kiện đặc biệt"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản tự tạo chưa có vai trò (nv.moi03@momora.vn)",
+   "mo_ta": "Kiểm tra Trang chủ của tài khoản chưa được phân quyền",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Google nv.moi03@momora.vn",
+    "Tại Trang chủ, quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "Hiển thị thông báo \"Tài khoản của bạn chưa được phân quyền. Vui lòng liên hệ quản trị viên.\"",
+    "Sidebar không có menu chức năng",
+    "Không hiển thị Danh sách camera"
+   ],
+   "ghi_chu": "Figma chưa có thiết kế cho trạng thái này (Q-24).",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 1.1.1; 1.1.2 quy tắc bổ sung"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản Super Admin",
+   "mo_ta": "Kiểm tra Super Admin thấy đầy đủ menu",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin",
+    "Tại Trang chủ, quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị đủ: Trang chủ; Quản lý tài khoản (Tài khoản nhân viên, Tài khoản khách hàng); Quản lý vai trò; Quản lý camera; Đăng xuất"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Yêu cầu chung - Bố cục chung; Ma trận (Super Admin 22 quyền)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản vai trò mặc định CSKH (quyền theo ma trận)",
+   "mo_ta": "Kiểm tra menu hiển thị với vai trò CSKH",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản vai trò mặc định CSKH (quyền theo ma trận)",
+    "Tại Trang chủ, quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị menu Quản lý tài khoản > Tài khoản khách hàng và Quản lý camera",
+    "Không hiển thị menu Tài khoản nhân viên và Quản lý vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #6, #16 (cột Lễ tân = CSKH)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Đã đăng nhập bằng tài khoản vai trò mặc định IT vận hành (quyền theo ma trận)",
+   "mo_ta": "Kiểm tra menu hiển thị với vai trò IT vận hành",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản vai trò mặc định IT vận hành (quyền theo ma trận)",
+    "Tại Trang chủ, quan sát Sidebar"
+   ],
+   "ket_qua": [
+    "Hiển thị menu Tài khoản nhân viên, Tài khoản khách hàng, Quản lý vai trò, Quản lý camera"
+   ],
+   "ghi_chu": "Chờ xác nhận Q-01: SRS Quản lý TK và Vai trò chỉ ghi Super Admin cho TK nhân viên và Quản lý vai trò.",
+   "uu_tien": "Cao",
+   "tham_chieu": "Ma trận #1, #6, #11, #16 (cột Nhân viên IT = IT vận hành)"
+  },
+  {
+   "nhom": "Phân quyền",
+   "tien_dieu_kien": "Tài khoản vai trò tùy chỉnh A đang đăng nhập, chưa có quyền Xem danh sách vai trò. Super Admin đăng nhập ở trình duyệt khác",
+   "mo_ta": "Kiểm tra menu cập nhật theo quyền mới sau khi tải lại trang",
+   "buoc": [
+    "Super Admin chỉnh sửa vai trò A, bật quyền \"Xem danh sách vai trò\" và lưu",
+    "Tại trình duyệt của tài khoản vai trò A, quan sát Sidebar trước khi tải lại",
+    "Nhấn F5"
+   ],
+   "ket_qua": [
+    "Trước khi tải lại: chưa hiển thị menu Quản lý vai trò",
+    "Sau khi tải lại: hiển thị menu Quản lý vai trò"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS Vai trò 4.1 điều kiện đầu ra"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Chưa đăng nhập",
+   "mo_ta": "Kiểm tra truy cập trực tiếp URL Trang chủ khi chưa đăng nhập",
+   "buoc": [
+    "Nhập trực tiếp URL Trang chủ vào thanh địa chỉ"
+   ],
+   "ket_qua": [
+    "Chuyển về màn hình Đăng nhập",
+    "Không hiển thị số liệu thống kê và Danh sách camera"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Cao",
+   "tham_chieu": "SRS ĐN 2.1 điều kiện đầu vào"
+  },
+  {
+   "nhom": "Bảo mật",
+   "tien_dieu_kien": "Tài khoản nhân viên có Họ và tên \"<script>alert('xss')</script>\" (tạo qua drawer Thêm/Sửa tài khoản)",
+   "mo_ta": "Kiểm tra lời chào không thực thi mã script trong Họ và tên",
+   "buoc": [
+    "Đăng nhập bằng tài khoản này",
+    "Quan sát header Trang chủ"
+   ],
+   "ket_qua": [
+    "Không hiển thị hộp thoại alert",
+    "Lời chào hiển thị nguyên văn chuỗi ký tự dưới dạng text"
+   ],
+   "ghi_chu": "Nếu màn Thêm/Sửa tài khoản chặn ký tự đặc biệt thì đánh dấu Hủy.",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Bước 5 hướng dẫn (XSS)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Dùng trình duyệt Google Chrome bản mới nhất",
+   "mo_ta": "Kiểm tra hiển thị Trang chủ trên trình duyệt Google Chrome",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Quan sát Trang chủ",
+    "Thu gọn rồi mở rộng Sidebar"
+   ],
+   "ket_qua": [
+    "3 card thống kê và bảng Danh sách camera hiển thị đúng bố cục",
+    "Click icon thu gọn: Sidebar chỉ còn icon; click lại: Sidebar hiển thị icon + tên menu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (tương thích)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Dùng trình duyệt Microsoft Edge bản mới nhất",
+   "mo_ta": "Kiểm tra hiển thị Trang chủ trên trình duyệt Microsoft Edge",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Quan sát Trang chủ",
+    "Thu gọn rồi mở rộng Sidebar"
+   ],
+   "ket_qua": [
+    "3 card thống kê và bảng Danh sách camera hiển thị đúng bố cục",
+    "Click icon thu gọn: Sidebar chỉ còn icon; click lại: Sidebar hiển thị icon + tên menu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (tương thích)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Dùng trình duyệt Mozilla Firefox bản mới nhất",
+   "mo_ta": "Kiểm tra hiển thị Trang chủ trên trình duyệt Mozilla Firefox",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Quan sát Trang chủ",
+    "Thu gọn rồi mở rộng Sidebar"
+   ],
+   "ket_qua": [
+    "3 card thống kê và bảng Danh sách camera hiển thị đúng bố cục",
+    "Click icon thu gọn: Sidebar chỉ còn icon; click lại: Sidebar hiển thị icon + tên menu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (tương thích)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Dùng trình duyệt Safari (macOS) bản mới nhất",
+   "mo_ta": "Kiểm tra hiển thị Trang chủ trên trình duyệt Safari (macOS)",
+   "buoc": [
+    "Truy cập Web quản trị Momora, click nút \"Đăng nhập với Google\" và chọn tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\")",
+    "Quan sát Trang chủ",
+    "Thu gọn rồi mở rộng Sidebar"
+   ],
+   "ket_qua": [
+    "3 card thống kê và bảng Danh sách camera hiển thị đúng bố cục",
+    "Click icon thu gọn: Sidebar chỉ còn icon; click lại: Sidebar hiển thị icon + tên menu"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Bước 7 hướng dẫn (tương thích)"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra bố cục Trang chủ ở độ phân giải 1440px",
+   "buoc": [
+    "Đặt cửa sổ trình duyệt rộng 1440px",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "3 card thống kê nằm trên 1 hàng",
+    "Bảng Danh sách camera hiển thị đủ 7 cột, không có thanh cuộn ngang của trang",
+    "Không có phần tử bị chồng lấn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Trung bình",
+   "tham_chieu": "Yêu cầu chung: tối thiểu desktop 1440px"
+  },
+  {
+   "nhom": "Tương thích",
+   "tien_dieu_kien": "Đã đăng nhập Web quản trị bằng tài khoản Super Admin (Họ và tên \"Nguyễn Văn Quản Trị\"), đang ở Trang chủ. Hệ thống có ít nhất 25 camera, gồm camera trạng thái Active, Offline, Bảo trì; có camera đã gán cho TK chính đang hiệu lực và camera chưa gán",
+   "mo_ta": "Kiểm tra bố cục Trang chủ ở độ phân giải 1920px",
+   "buoc": [
+    "Đặt cửa sổ trình duyệt rộng 1920px",
+    "Quan sát Trang chủ"
+   ],
+   "ket_qua": [
+    "3 card thống kê nằm trên 1 hàng",
+    "Bảng Danh sách camera hiển thị đủ 7 cột, không có thanh cuộn ngang của trang",
+    "Không có phần tử bị chồng lấn"
+   ],
+   "ghi_chu": "",
+   "uu_tien": "Thấp",
+   "tham_chieu": "Yêu cầu chung: tối thiểu desktop 1440px"
+  }
+ ]
+}
